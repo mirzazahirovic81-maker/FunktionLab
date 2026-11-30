@@ -69,3 +69,17 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 
 /* Shared brand artwork */
 .brand-logo img{mix-blend-mode:normal}.orbit-core img{width:64px;height:76px;object-fit:contain;justify-self:center;margin-bottom:5px}.fl-footer-wordmark{display:block;width:min(100%,290px);padding:12px;background:#fff;border-radius:10px;box-sizing:border-box}.fl-footer-wordmark img{display:block;width:100%;height:auto}@media(max-width:540px){.orbit-core img{width:46px;height:53px}}
+
+/* Compact AI colleague catalogue: scoped to the team section. */
+#team .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+#team .grid article{min-width:0}
+#team .grid .inside{padding:12px;overflow-wrap:anywhere}
+#team .grid .inside h3{font-size:21px;margin:0;line-height:1.15}
+#team .grid .inside h3 span{font-size:13px;line-height:1.35;min-height:2.7em}
+#team .grid .inside p{font-size:13px;line-height:1.45;margin:9px 0 12px}
+#team .grid .cardfoot{padding-top:8px;margin-top:auto}
+#team .grid .detail{min-height:44px;padding:8px 10px;font-size:13px}
+@media(min-width:480px){#team .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){#team .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1200px){#team .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}}
+@media(max-width:479px){#team .grid .inside{padding:10px}#team .grid .inside h3 span{min-height:0}}
