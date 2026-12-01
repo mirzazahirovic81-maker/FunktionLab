@@ -107,3 +107,8 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 /* Align standalone sections with the main content wrapper. */
 #kontakt.wrap.content,#verktygslada.wrap.content{padding-inline:40px}
 @media(max-width:540px){#kontakt.wrap.content,#verktygslada.wrap.content{padding-inline:20px}}
+
+/* Five-step purchase journey and task catalogue */
+@media(min-width:1000px){.fl-journey-track{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.fl-journey-step{padding:20px 14px}.fl-journey-step h3{font-size:17px}.fl-journey-step:not(:last-child):after{right:-23px}}
+@media(min-width:541px) and (max-width:999px){.fl-journey-track{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-journey-step:nth-child(even):after{display:none}}
+#profilebody .fl-task{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid #d5e5ea;list-style:none}#profilebody .fl-task small{font-size:11px;color:#52666c;letter-spacing:0;text-transform:none}#profilebody ul{padding-left:0}
