@@ -154,3 +154,6 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
  .fl-need-core,.fl-need-rings{margin-bottom:44px}
  .newhero .wrap{gap:16px}
 }
+
+/* Customer benefit list and compact contact section */
+.fl-customer-benefits{display:grid;gap:10px}.fl-customer-benefits>span{display:block}.contact-intro .contact-mail{margin-top:24px}.fl-need small{overflow-wrap:normal}
