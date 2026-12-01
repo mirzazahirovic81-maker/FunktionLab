@@ -112,3 +112,30 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 @media(min-width:1000px){.fl-journey-track{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.fl-journey-step{padding:20px 14px}.fl-journey-step h3{font-size:17px}.fl-journey-step:not(:last-child):after{right:-23px}}
 @media(min-width:541px) and (max-width:999px){.fl-journey-track{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-journey-step:nth-child(even):after{display:none}}
 #profilebody .fl-task{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid #d5e5ea;list-style:none}#profilebody .fl-task small{font-size:11px;color:#52666c;letter-spacing:0;text-transform:none}#profilebody ul{padding-left:0}
+
+/* Compact roadmap and consistent need cards. */
+.fl-need-map{align-items:stretch}
+.fl-need-core{align-self:center}
+.fl-road-panel{padding:clamp(16px,2.5vw,28px);margin-top:32px}
+.fl-road-panel .eyebrow{margin-bottom:6px;font-size:11px}
+.fl-road-panel h2{font-size:clamp(21px,2.5vw,30px);margin:0 0 8px}
+.fl-road-panel>p{font-size:14px;line-height:1.45;margin:0}
+.fl-road-flow{margin-top:16px;gap:10px}
+.fl-road-stage{padding:14px;border-radius:12px}
+.fl-road-stage small{font-size:10px;line-height:1.3}
+.fl-road-version{font-size:32px;margin:4px 0}
+.fl-road-stage h3{font-size:16px;line-height:1.3;margin:0 0 8px}
+.fl-road-stage p{font-size:13px;line-height:1.35;margin:4px 0;padding-left:10px}
+.fl-road-bridge{gap:2px}
+.fl-road-bridge span{font-size:24px;line-height:1}
+.fl-road-bridge b,.fl-road-bridge small{font-size:11px;line-height:1.3}
+.fl-road-panel .fl-road-end{font-size:12px;margin:12px 0 0!important}
+@media(max-width:850px){
+ .fl-need-map{grid-template-rows:auto 1fr 1fr}
+ .fl-need{container-type:inline-size;padding-inline:8px}
+ .fl-need b{font-size:clamp(9px,8.4cqi,14px);white-space:nowrap;overflow-wrap:normal}
+ .fl-need>span:nth-child(2){width:100%;min-width:0}
+ .fl-road-flow{gap:8px}
+ .fl-road-bridge{flex-direction:row;justify-content:center;flex-wrap:wrap;column-gap:6px}
+ .fl-road-bridge small{display:none}
+}
