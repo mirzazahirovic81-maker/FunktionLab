@@ -139,3 +139,18 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
  .fl-road-bridge{flex-direction:row;justify-content:center;flex-wrap:wrap;column-gap:6px}
  .fl-road-bridge small{display:none}
 }
+
+
+/* Concentric orbit rings aligned to the building core on every viewport. */
+.fl-need-rings{position:relative;inset:auto;grid-area:1/2/3/3;align-self:center;justify-self:center;width:min(100%,240px);aspect-ratio:1;padding:0;display:block;z-index:-1}
+.fl-need-rings i,.fl-need-rings i:nth-child(2),.fl-need-rings i:nth-child(3){position:absolute;top:50%;left:50%;translate:-50% -50%;width:114%;height:auto;aspect-ratio:1;border:1px solid #78aab94d;box-sizing:border-box}
+.fl-need-rings i:nth-child(2){width:132%;border-color:#78aab940}
+.fl-need-rings i:nth-child(3){width:150%;border-color:#78aab930}
+.fl-need-rings i:after{top:50%;left:0;translate:-50% -50%;width:7px;height:7px;background:#55b3c2;box-shadow:0 0 9px #55b3c266}
+.fl-need-core{box-shadow:0 12px 30px #102d4926,0 0 0 6px #ffffff90}
+@media(max-width:850px){
+ .fl-need-rings{grid-area:1/1/2/3;width:170px;margin:8px 0 22px}
+ .fl-need-map{padding-top:48px}
+ .fl-need-core,.fl-need-rings{margin-bottom:44px}
+ .newhero .wrap{gap:16px}
+}
