@@ -157,3 +157,31 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 
 /* Customer benefit list and compact contact section */
 .fl-customer-benefits{display:grid;gap:10px}.fl-customer-benefits>span{display:block}.contact-intro .contact-mail{margin-top:24px}.fl-need small{overflow-wrap:normal}
+
+/* Compact customer journey and offer presentations. */
+#utveckling .fl-journey-track{gap:10px;margin:18px 0 0}
+#utveckling .fl-journey-step{padding:12px;border-radius:12px;box-shadow:none}
+#utveckling .fl-journey-top{margin-bottom:8px}
+#utveckling .fl-journey-icon{width:34px;height:34px;border-radius:9px}
+#utveckling .fl-journey-icon svg{width:20px;height:20px}
+#utveckling .fl-journey-step h3{font-size:15px;margin:0 0 4px}
+#utveckling .fl-journey-step p{font-size:13px;line-height:1.4;margin:0}
+#utveckling .fl-journey-step:after{display:none}
+#offertdemo .offer-card{margin:16px 0;border-radius:16px}
+#offertdemo .offer-stage{min-height:0;padding:16px 18px}
+#offertdemo .offer-window{max-width:380px;border-radius:12px;transform:none}
+#offertdemo .offer-window-top{padding:8px 12px}
+#offertdemo .offer-window-body{padding:12px;gap:8px}
+#offertdemo .offer-icon{display:none}
+#offertdemo .offer-window-body strong{font-size:18px}
+#offertdemo .offer-choice{padding:8px 10px;font-size:12px;min-height:36px}
+#offertdemo .offer-float{display:none}
+#offertdemo .fl-product-content{padding:18px}
+#offertdemo .fl-product-content h3{font-size:21px;margin:5px 0}
+#offertdemo .fl-product-content p{font-size:14px;line-height:1.5;margin:6px 0}
+#offertdemo .offer-benefits{font-size:13px;gap:4px;margin:8px 0 12px}
+#offertdemo .fl-product-actions{gap:8px}
+#offertdemo .fl-product-actions a{font-size:13px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+#assistenter .assist-copy{padding:18px}
+#assistenter .assist-art{min-height:180px}
+@media(max-width:760px){#assistenter .assist-art{display:none}#assistenter .assistant-grid>div{grid-template-columns:1fr}#assistenter .assistant-grid{margin-top:14px}#offertdemo .offer-stage{padding:12px}#offertdemo .fl-product-content{padding:14px}#utveckling .fl-journey-track{grid-template-columns:1fr;gap:6px}#utveckling .fl-journey-step{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:10px;padding:9px 10px;align-items:center}#utveckling .fl-journey-top{grid-row:1/3;grid-column:1;margin:0}#utveckling .fl-journey-top small{display:none}#utveckling .fl-journey-step h3,#utveckling .fl-journey-step p{grid-column:2}#utveckling .fl-journey-step h3{margin:0 0 2px}}
