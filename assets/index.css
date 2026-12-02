@@ -189,3 +189,5 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 #utveckling .fl-journey-track{gap:24px}
 #utveckling .fl-journey-step:not(:last-child):after{content:"";display:block;position:absolute;top:50%;right:-18px;width:9px;height:9px;border:solid #087d94;border-width:2px 2px 0 0;border-radius:0;background:none;transform:translateY(-50%) rotate(45deg);z-index:2}
 @media(max-width:999px){#utveckling .fl-journey-track{grid-template-columns:1fr;gap:20px}#utveckling .fl-journey-step:not(:last-child):after{top:auto;bottom:-14px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}}
+
+.portrait .vera-pose img{filter:none!important;}
