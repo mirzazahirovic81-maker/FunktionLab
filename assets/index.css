@@ -206,11 +206,11 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 
 /* Role-specific accents and unfiltered Nora portrait. */
 #kollega-nora .nora-profile-link img{filter:none!important;}
-.fl-team-fin,.fl-need-fin{--area:#b88a55}
+.fl-team-fin,.fl-need-fin{--area:#536b90}
 .fl-team-risk,.fl-need-risk{--area:#9681b1}
-#kollega-hugo .fl-task-status.active{color:#654719;background:#f4ebd9}
-#kollega-hugo .fl-task-status.active:before{background:#a77930}
-#kollega-hugo .fl-active-tasks a{color:#805b20;border-color:#e9dfcc}
-#kollega-hugo .fl-nora-action{background:#805b20}
+#kollega-hugo .fl-task-status.active{color:#263a59;background:#e8eef7}
+#kollega-hugo .fl-task-status.active:before{background:#536b90}
+#kollega-hugo .fl-active-tasks a{color:#293e60;border-color:#d5e0ef}
+#kollega-hugo .fl-nora-action{background:#293e60}
 #kollega-leo .detail{background:#e8f1f8;color:#315d80}
 #kollega-vera .detail{background:#f0ebf7;color:#665184}
