@@ -10,3 +10,5 @@
 
 /* Compact positioning statement on the homepage. */
 .fl-quick .fl-quick-intro{border-left:4px solid #16869a;padding:3px 0 3px 14px;margin:18px 0 16px;display:flex;flex-direction:column;gap:4px;max-width:760px}.fl-quick-intro strong{font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:1.35;color:#102b43;font-weight:700}.fl-quick-intro span{font-size:.98rem;line-height:1.5;color:#52636e}.fl-quick p.fl-quick-demo{font-size:.85rem;color:#52636e;margin-bottom:16px}@media(max-width:650px){.fl-quick .fl-quick-intro{margin:14px 0;padding-left:12px}.fl-quick-intro span{font-size:.92rem}}
+
+@media(max-width:650px){.fl-quick-intro strong{font-size:clamp(.78rem,4vw,1.05rem);white-space:nowrap}}
