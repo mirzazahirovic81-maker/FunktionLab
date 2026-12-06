@@ -215,20 +215,73 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 #kollega-leo .detail{background:#e8f1f8;color:#315d80}
 #kollega-vera .detail{background:#f0ebf7;color:#665184}
 
-
-/* Hero visual fix: constrain the brand mark inside its orbit tile. */
-.newhero .wrap{min-height:480px;padding-top:64px;padding-bottom:64px}
-.newhero .orbit{min-height:360px;min-width:0}
-.newhero .orbit-core{overflow:hidden;z-index:2;grid-template-rows:auto auto;align-content:center;justify-items:center}
-.newhero .orbit-core img{display:block!important;width:64px!important;height:76px!important;max-width:64px!important;max-height:76px!important;object-fit:contain!important;position:relative!important;inset:auto!important;margin:0 auto 5px!important}
-.newhero .orbit-ring{z-index:0}
-.newhero .orbit-card{z-index:3}
-@media(max-width:850px){
-  .newhero .wrap{min-height:0;padding-top:48px;padding-bottom:42px}
-  .newhero .orbit{min-height:330px}
+/* FIX 2026-12-06: Kundnytta-sektionen. Begränsar inline-SVG och återställer kortlayout. */
+.fl-model{
+  box-sizing:border-box;
+  width:100%;
+  max-width:1320px;
+  margin:0 auto;
+  padding:clamp(54px,6vw,82px) 40px!important;
+  background:#f3f8fc;
 }
-@media(max-width:540px){
-  .newhero .orbit{min-height:285px}
-  .newhero .orbit-core{width:105px;height:105px}
-  .newhero .orbit-core img{width:46px!important;height:53px!important;max-width:46px!important;max-height:53px!important}
+.fl-model>.eyebrow{margin:0 0 14px;color:#438f82;font-size:13px;font-weight:750;letter-spacing:.13em}
+.fl-model>h2{max-width:900px;margin:0 0 16px;color:#142943;font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.035em}
+.fl-model>p{max-width:850px;margin:0 0 28px;color:#5a6b75;font-size:clamp(16px,1.5vw,19px);line-height:1.55}
+.fl-model .fl-value-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  width:100%;
+  max-width:1120px;
+  margin:28px 0 0;
+  align-items:stretch;
+}
+.fl-model .fl-value-card{
+  display:flex!important;
+  position:relative;
+  flex-direction:column!important;
+  align-items:flex-start;
+  justify-content:flex-start;
+  box-sizing:border-box;
+  min-width:0;
+  min-height:210px;
+  padding:26px 28px!important;
+  overflow:hidden;
+  color:#172d47;
+  text-decoration:none;
+  background:#fff;
+  border:1px solid #d8e3eb;
+  border-radius:18px;
+  box-shadow:0 5px 18px rgba(20,45,71,.035);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.fl-model .fl-value-card>svg{
+  display:block!important;
+  position:static!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0 0 18px!important;
+  padding:0!important;
+  color:#168b9d;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible;
+}
+.fl-model .fl-value-card h3{margin:0 0 9px!important;color:#172d47;font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.02em}
+.fl-model .fl-value-card p{margin:0 0 18px!important;color:#5b6b76;font-size:16px;line-height:1.5}
+.fl-model .fl-value-card>span{display:block;margin-top:auto;color:#287f91;font-size:14px;font-weight:700}
+.fl-model .fl-value-card>span span{display:inline}
+.fl-model .fl-value-card:hover,.fl-model .fl-value-card:focus-visible{transform:translateY(-2px);border-color:#9fcbd2;box-shadow:0 10px 24px rgba(20,45,71,.08);outline:none}
+.fl-model .fl-need-next{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:#287f91;font-weight:700;text-decoration:none}
+@media(max-width:700px){
+ .fl-model{padding:48px 22px!important}
+ .fl-model .fl-value-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-top:22px}
+ .fl-model .fl-value-card{min-height:0;padding:22px!important}
+ .fl-model .fl-value-card>svg{width:30px!important;height:30px!important;flex-basis:30px!important;min-width:30px!important;max-width:30px!important;min-height:30px!important;max-height:30px!important;margin-bottom:14px!important}
 }
