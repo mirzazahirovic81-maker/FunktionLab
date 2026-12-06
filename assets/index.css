@@ -214,3 +214,21 @@ body{background:#f5f8fc;color:#10243e}.brand i{color:#00a8bd}.cta,button{backgro
 #kollega-hugo .fl-nora-action{background:#293e60}
 #kollega-leo .detail{background:#e8f1f8;color:#315d80}
 #kollega-vera .detail{background:#f0ebf7;color:#665184}
+
+
+/* Hero visual fix: constrain the brand mark inside its orbit tile. */
+.newhero .wrap{min-height:480px;padding-top:64px;padding-bottom:64px}
+.newhero .orbit{min-height:360px;min-width:0}
+.newhero .orbit-core{overflow:hidden;z-index:2;grid-template-rows:auto auto;align-content:center;justify-items:center}
+.newhero .orbit-core img{display:block!important;width:64px!important;height:76px!important;max-width:64px!important;max-height:76px!important;object-fit:contain!important;position:relative!important;inset:auto!important;margin:0 auto 5px!important}
+.newhero .orbit-ring{z-index:0}
+.newhero .orbit-card{z-index:3}
+@media(max-width:850px){
+  .newhero .wrap{min-height:0;padding-top:48px;padding-bottom:42px}
+  .newhero .orbit{min-height:330px}
+}
+@media(max-width:540px){
+  .newhero .orbit{min-height:285px}
+  .newhero .orbit-core{width:105px;height:105px}
+  .newhero .orbit-core img{width:46px!important;height:53px!important;max-width:46px!important;max-height:53px!important}
+}
