@@ -139,6 +139,9 @@ document.addEventListener('click',function(event){const b=event.target.closest('
 // Keep complete task documents isolated from the toolbox's legacy IDs and CSS.
 window.addEventListener('message',event=>{if(event.origin!==(location.protocol==='file:'?'null':location.origin)||!event.data||event.data.type!=='fl-task-height')return;const frame=[...document.querySelectorAll('.fl-workframe')].find(f=>f.contentWindow===event.source);if(frame&&Number.isFinite(event.data.height)&&event.data.height>0&&event.data.height<100000)frame.style.height=Math.max(300,event.data.height)+'px';});document.querySelectorAll('.fl-workframe').forEach(frame=>frame.addEventListener('load',()=>frame.contentWindow.postMessage('fl-task-measure',location.protocol==='file:'?'*':location.origin)));
 
+// Coalesce wheel input into one immediate scroll per animation frame.
+let flWheelDelta=0,flWheelFrame=0;
+function flQueueWheel(dy){flWheelDelta+=dy;if(flWheelFrame)return;flWheelFrame=requestAnimationFrame(()=>{const delta=flWheelDelta;flWheelDelta=0;flWheelFrame=0;window.scrollBy({top:delta,left:0,behavior:'instant'});});}
 // Scroll bridge for the four embedded tools, including local file previews.
 window.addEventListener('message',event=>{
   const data=event.data;
@@ -147,5 +150,5 @@ window.addEventListener('message',event=>{
   if(!frame||!frame.getClientRects().length)return;
   if(event.origin!==location.origin&&event.origin!==window.origin&&!(location.protocol==='file:'&&event.origin==='null'))return;
   if(typeof data.dy!=='number'||!Number.isFinite(data.dy))return;
-  window.scrollBy(0,Math.max(-2000,Math.min(2000,data.dy)));
+  flQueueWheel(Math.max(-2000,Math.min(2000,data.dy)));
 });

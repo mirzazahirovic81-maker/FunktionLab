@@ -30,6 +30,6 @@ window.addEventListener('wheel',e=>{
  if(e.cancelable)e.preventDefault();
  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1);
  // Direct scroll for same-origin frames; message fallback for opaque local previews.
- try{if(parent.document&&parent.document.scrollingElement){parent.scrollBy(0,dy);return;}}catch(err){}
+ try{if(parent.document&&parent.document.scrollingElement){if(typeof parent.flQueueWheel==='function'){parent.flQueueWheel(dy);return;}parent.scrollBy({top:dy,left:0,behavior:'instant'});return;}}catch(err){}
  parent.postMessage({type:'fl-task-wheel',dy},'*');
 },{capture:true,passive:false});})();</script></body></html>
