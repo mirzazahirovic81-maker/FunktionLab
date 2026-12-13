@@ -30,7 +30,7 @@ function flBuildNavigation(){
       const links=document.createElement('div');links.className='fl-tool-group-items';
       for(const t of items){
         const a=document.createElement('a');
-        a.className='nav-btn';a.dataset.go=t.id;a.href='#'+t.id;
+        a.className='nav-btn';if(t.url){a.href=t.url;}else{a.dataset.go=t.id;a.href='#'+t.id;}
         const icon=document.createElement('span');icon.className='nav-tool-icon';icon.setAttribute('aria-hidden','true');
         const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','fl-line-icon');
         const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','#fl-icon-'+t.icon);
@@ -66,7 +66,7 @@ function render(){
   const q=($('search')?.value||'').toLocaleLowerCase('sv-SE').trim();
   const found=tools.filter(t=>(activeFilter==='Alla'||t.category===activeFilter||(activeFilter==='Ekonomi & beslut'&&t.category==='Ekonomi'))&&[t.name,t.category,t.description,t.keywords].join(' ').toLocaleLowerCase('sv-SE').includes(q));
   $('lab-count').textContent=found.length+' av '+tools.length+' verktyg';
-  $('catalog-results').innerHTML=found.map(t=>`<article class="tool-card"><div class="lab-card-top"><div class="tool-icon">${labIcon(t.id)}</div><span>${t.category}</span></div><h3>${t.name}</h3><p>${t.description}</p><div class="card-foot"><span class="tag">● Gratis</span><a class="open-tool" data-go="${t.id}" href="#${t.id}">Öppna ↗</a></div></article>`).join('')||'<div class="empty">Inga publicerade verktyg matchar urvalet ännu. Prova ett annat sökord.</div>';
+  $('catalog-results').innerHTML=found.map(t=>`<article class="tool-card"><div class="lab-card-top"><div class="tool-icon">${labIcon(t.id)}</div><span>${t.category}</span></div><h3>${t.name}</h3><p>${t.description}</p><div class="card-foot"><span class="tag">${t.status||"Gratis"}</span><a class="open-tool" ${t.url?`href="${t.url}"`:`data-go="${t.id}" href="#${t.id}"`}>Öppna ↗</a></div></article>`).join('')||'<div class="empty">Inga publicerade verktyg matchar urvalet ännu. Prova ett annat sökord.</div>';
 }
 function closeMenu(){
   $('sidebar')?.classList.remove('open');$('overlay')?.classList.remove('on');
@@ -74,27 +74,33 @@ function closeMenu(){
   const toggle=$('mobile-nav-toggle');if(toggle)toggle.checked=false;
 }
 function show(view){
-  if(!routes.has(view)||['hem','forslag','om','foretag'].includes(view))view='verktyg';
+  if(view==='om'){location.href='om.html';return;}
+  if(!routes.has(view)||view==='hem')view='verktyg';
+  const target=tools.find(t=>t.id===view);if(target?.url){location.href=target.url;return;}
   const home=['hem','forslag','om','foretag'].includes(view);
   $('home-view').style.display=home?'block':'none';
+  for(const el of $('home-view').children)el.style.display=(view==='forslag'?el.id==='request-section':view==='foretag'?(el.classList.contains('fl-modern-hero')||el.id==='fl-business-demo'):false)?'':'none';
   $('catalog-view').classList.toggle('visible',['verktyg','kategori'].includes(view));
   tools.forEach(t=>$(t.id+'-view')?.classList.toggle('visible',view===t.id));
   if(view==='verktyg'){activeFilter='Alla';$('search').value='';render()}
   if(view==='kategori')render();
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.go===view||(view==='kategori'&&b.dataset.cat===activeFilter)));
+  document.querySelectorAll('.nav-btn').forEach(b=>{const active=b.dataset.go===view||(view==='kategori'&&b.dataset.cat===activeFilter);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='foretag'?'Kundverktyg':view==='forslag'?'Kontakt':'Arbetsverktyg';
+  const frame=document.querySelector('#'+view+'-view .fl-workframe');if(frame){if(!frame.getAttribute('src'))frame.src=frame.dataset.src;else if(frame.contentWindow)frame.contentWindow.postMessage('fl-task-measure',location.origin);}
   closeMenu();
   if(view==='forslag'||view==='om'||view==='foretag'){
-    requestAnimationFrame(()=>$(view==='forslag'?'request-section':view==='foretag'?'fl-business-demo':'about-section')?.scrollIntoView({behavior:'smooth',block:'start'}));
+    window.scrollTo(0,0);
   }else window.scrollTo(0,0);
 }
 function routeHash(){
+  if(['#lab-tools','#fl-business-demo'].includes(location.hash)){const id=location.hash.slice(1);show(id==='lab-tools'?'verktyg':'foretag');requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}));return;}
   let route;try{route=decodeURIComponent(location.hash.slice(1))}catch(e){route='hem'}
   route=({'catalog-view':'verktyg','request-section':'forslag','about-section':'om'})[route]||route;
   show(routes.has(route)?route:'verktyg');
 }
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');
-  if(go){e.preventDefault();const view=go.dataset.go;history.pushState(null,'','#'+view);show(view);return}
+  if(go&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();const view=go.dataset.go;history.pushState(null,'','#'+view);show(view);return}
   const cat=e.target.closest('[data-cat]');
   if(cat){e.preventDefault();activeFilter=cat.dataset.cat;$('search').value='';history.pushState(null,'','#kategori');show('kategori');return}
   const filter=e.target.closest('[data-filter]');
@@ -106,6 +112,7 @@ $('menu')?.addEventListener('click',()=>{
   $('menu').setAttribute('aria-expanded',String(opened));
 });
 $('overlay')?.addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sidebar')?.classList.contains('open')){closeMenu();$('menu')?.focus();}});
 if($('year'))$('year').textContent=new Date().getFullYear();
 window.addEventListener('hashchange',routeHash);
 window.addEventListener('popstate',routeHash);
@@ -121,5 +128,8 @@ function worksheet(rows){let out='<?xml version="1.0" encoding="UTF-8" standalon
 window.flExportWorkbook=function(tabs,name){const files=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+tabs.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'],['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+tabs.map((t,i)=>'<sheet name="'+xml(t[0])+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'],['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+tabs.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>'],...tabs.map((t,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',worksheet(t[1])])];const blob=zipStore(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500)};
 })();
 
-document.addEventListener('click',function(event){const b=event.target.closest('.fl-common-excel');if(!b)return;const scope=b.closest('.tool-view'),table=scope?.querySelector(b.dataset.exportTable);if(!table){alert('Gör analysen först så att det finns ett resultat att exportera.');return}const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>td.textContent.trim())).filter(r=>r.length);if(rows.length<2){alert('Gör analysen först så att det finns ett resultat att exportera.');return}window.flExportWorkbook([['Resultat',rows]],b.dataset.exportName||'analys')});
+document.addEventListener('click',function(event){const b=event.target.closest('.fl-common-excel');if(!b)return;const scope=b.closest('.tool-view'),table=scope?.querySelector(b.dataset.exportTable);if(!table||!table.getClientRects().length||table.closest('[hidden],.flp-hidden')){alert('Gör analysen först så att det finns ett resultat att exportera.');return}const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>td.textContent.trim())).filter(r=>r.length);if(rows.length<2){alert('Gör analysen först så att det finns ett resultat att exportera.');return}window.flExportWorkbook([['Resultat',rows]],b.dataset.exportName||'analys')});
 
+
+// Keep complete task documents isolated from the toolbox's legacy IDs and CSS.
+window.addEventListener('message',event=>{if(event.origin!==location.origin||!event.data||event.data.type!=='fl-task-height')return;const frame=[...document.querySelectorAll('.fl-workframe')].find(f=>f.contentWindow===event.source);if(frame&&Number.isFinite(event.data.height)&&event.data.height>0&&event.data.height<100000)frame.style.height=Math.max(300,event.data.height)+'px';});document.querySelectorAll('.fl-workframe').forEach(frame=>frame.addEventListener('load',()=>frame.contentWindow.postMessage('fl-task-measure',location.origin)));

@@ -30,10 +30,13 @@ for kind, filename, tag in [('VIEW','view.html',''),('STYLE','style.css','style'
         marker=f'<!-- FL_{kind}_{meta["id"]} -->'
         p=folder/filename
         value=p.read_text(encoding='utf-8') if p.is_file() else ''
+        if kind == 'VIEW' and value:
+            value, count = re.subn(r'</section>\s*$', '<div class="fl-mobile-tool-return"><a class="back fl-mobile-return-link" data-go="verktyg" href="#verktyg">← Till alla funktioner</a></div></section>', value, count=1)
+            if count != 1: raise ValueError(f'Saknar avslutande verktygssektion: {folder}')
         if marker in html: replace(marker,value)
         elif value: extra.append(f'<{tag}>\n{value}\n</{tag}>' if tag else value)
     replace(f'<!-- FL_NEW_{kind} -->\n','\n'.join(extra)+ ('\n' if extra else ''))
 if re.search(r'<!-- FL_(?:VIEW|STYLE|SCRIPT)_',html): raise ValueError('Oanvänd modulmarkör')
-(root/'verktygslada.html').write_text(html,encoding='utf-8')
-shutil.copyfile(root/'template.html',root/'index.html')
+(root/'index.html').write_text(html,encoding='utf-8')
+(root/'verktygslada.html').write_text('<!doctype html><html lang="sv"><meta charset="utf-8"><title>FunktionLab</title><script>location.replace("index.html"+location.search+location.hash)</script><a href="index.html">Till FunktionLab</a></html>',encoding='utf-8')
 print(f'Byggde index.html och verktygslada.html: {len(entries)} verktyg')
