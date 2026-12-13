@@ -1,0 +1,39 @@
+/* Shared workspace controls, including embedded tools. Screen only. */
+@media screen {
+:is(.tool-view,body.fl-embedded main){--fl-ink:#102b43;--fl-accent:#087e94;--fl-line:#c8dce5;--fl-surface:#f7fafc}
+:is(.tool-view,body.fl-embedded main) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]),select,textarea){box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;padding:11px 14px;border:1px solid #c8dce5!important;border-radius:11px!important;background:#f8fbfc;color:#102b43;font-family:inherit;font-size:14px;font-weight:500;line-height:1.45;box-shadow:none;transition:border-color .16s,box-shadow .16s,background .16s}
+:is(.tool-view,body.fl-embedded main) select{appearance:none;-webkit-appearance:none;padding-right:38px;background:#f8fbfc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23087e94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center!important;text-overflow:ellipsis}
+:is(.tool-view,body.fl-embedded main) :is(input,select,textarea):focus-visible{outline:2px solid #087e94;outline-offset:2px;border-color:#087e94!important;box-shadow:0 0 0 4px #087e9410}
+:is(.tool-view,body.fl-embedded main) :is(input,textarea)::placeholder{color:#657c8b;font-weight:400;opacity:1}
+:is(.tool-view,body.fl-embedded main) textarea{resize:vertical}
+:is(.tool-view,body.fl-embedded main) :is(input,select,textarea):disabled{opacity:.6;cursor:not-allowed}
+:is(.tool-view,body.fl-embedded main) :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:#087e94}
+:is(.tool-view,body.fl-embedded main) label{color:#29465a;line-height:1.5}
+:is(.tool-view,body.fl-embedded main) button{font-family:inherit;border-radius:10px!important;min-height:38px;line-height:1.35;transition:box-shadow .16s,filter .16s,transform .16s;cursor:pointer}
+:is(.tool-view,body.fl-embedded main) :is(button.primary,.btn-primary,.flchart-primary,button[type=submit]){background:linear-gradient(115deg,#07566e,#087e94)!important;color:white!important;border:1px solid transparent!important;box-shadow:0 3px 8px #102b4318}
+:is(.tool-view,body.fl-embedded main) :is(button.secondary,.btn-secondary,button.subtle){background:#edf6f8!important;color:#12566a!important;border:1px solid #c5dce5!important}
+:is(.tool-view,body.fl-embedded main) button:not(:disabled):hover{filter:brightness(.96);box-shadow:0 3px 10px #102b4318}
+:is(.tool-view,body.fl-embedded main) button:focus-visible{outline:2px solid #087e94;outline-offset:3px}
+:is(.tool-view,body.fl-embedded main) button:disabled{opacity:.55;cursor:not-allowed}
+:is(.tool-view,body.fl-embedded main) :is(.fls-panel,.flp-panel,.fla-panel,.flchart-panel,.peak-panel,.sc-panel,.panel,.wf-editor,.wf-preview-col,.fd-pane,.flr-panel,.tile){border:1px solid #d8e5ec;border-radius:16px;box-shadow:0 5px 20px #102b4308}
+:is(.tool-view,body.fl-embedded main) :is(.fls-upload,.flp-upload,.flchart-upload,.fla-filelabel,.flr-upload){border-radius:11px;}
+:is(.tool-view,body.fl-embedded main) table{font-variant-numeric:tabular-nums}
+:is(.tool-view,body.fl-embedded main) th{background:#edf5f8;color:#23485c}
+:is(.tool-view,body.fl-embedded main) :is(.fls-chart,.flp-chartscroll,.flchart-preview,.wf-preview-scroll){border-radius:12px;}
+@media(max-width:600px){:is(.tool-view,body.fl-embedded main) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea){font-size:16px;min-height:46px}}
+@media(prefers-reduced-motion:reduce){:is(.tool-view,body.fl-embedded main) :is(input,select,textarea,button){transition:none}}
+}
+
+/* Shared action controls: native buttons and file-picker labels. */
+@media screen {
+:is(.tool-view,body.fl-embedded main) :is(button:not(.fls-tab),label.fls-upload,label.flp-upload,label.fla-filelabel,label.flchart-upload,label.flr-upload,label.inv-btn,label.upload-button,label.nora-upload-button){appearance:none;-webkit-appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;font-family:inherit;font-size:14px;font-weight:650;line-height:1.4;text-align:center;border-radius:10px!important;border:1px solid #bfd7df!important;background:#edf6f8!important;color:#12566a!important;box-shadow:none!important;text-decoration:none;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s;}
+:is(.tool-view,body.fl-embedded main) :is(button.primary,button.btn-primary,button.flchart-primary,button.analysis-submit,button[type=submit],#flp-run,#fls-run,#fla-run,#flchart-use-paste,#flchart-suggest,#run,#realRun,#interpret,#inv-add,label.fls-upload,label.flp-upload,label.fla-filelabel,label.flchart-upload,label.flr-upload,label.inv-btn.primary,label.upload-button,label.nora-upload-button){background:#08768a!important;color:#fff!important;border-color:#08768a!important;}
+:is(.tool-view,body.fl-embedded main) :is(button:not(.fls-tab),label.fls-upload,label.flp-upload,label.fla-filelabel,label.flchart-upload,label.flr-upload,label.inv-btn,label.upload-button,label.nora-upload-button):hover{filter:brightness(.94);}
+:is(.tool-view,body.fl-embedded main) button:disabled{opacity:.55!important;cursor:not-allowed;filter:none;}
+:is(.tool-view,body.fl-embedded main) input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;flex:0 0 22px;margin:0 8px 0 0;vertical-align:middle;border:1.5px solid #789ba9!important;border-radius:6px!important;background:#fff!important;box-shadow:none!important;cursor:pointer;}
+:is(.tool-view,body.fl-embedded main) input[type=checkbox]:checked{border-color:#08768a!important;background:#08768a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center/17px 17px no-repeat!important;}
+:is(.tool-view,body.fl-embedded main) input[type=checkbox]:indeterminate{background:#08768a linear-gradient(white,white) center/12px 2px no-repeat!important;border-color:#08768a!important;}
+:is(.tool-view,body.fl-embedded main) input[type=checkbox]:focus-visible{outline:2px solid #08768a;outline-offset:3px;}
+:is(.tool-view,body.fl-embedded main) select{padding-right:38px!important;}
+@media(forced-colors:active){:is(.tool-view,body.fl-embedded main) input[type=checkbox]{appearance:auto!important;-webkit-appearance:auto!important;}}
+}
