@@ -1208,7 +1208,9 @@ function flBuildNavigation(){
       if(!groups.has(category))groups.set(category,[]);
       groups.get(category).push(t);
     }
-    for(const [category,items] of groups){
+    const menuOrder=['Ekonomi & beslut','Miljö & hållbarhet','Inköp','Produktivitet','Energi & fastighet'];
+    const menuRank=category=>menuOrder.includes(category)?menuOrder.indexOf(category):menuOrder.length-1.5;
+    for(const [category,items] of [...groups].sort((a,b)=>menuRank(a[0])-menuRank(b[0]))){
       const group=document.createElement('div');
       group.className='fl-tool-group';
       const heading=document.createElement('div');
