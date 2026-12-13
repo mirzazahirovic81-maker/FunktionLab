@@ -1,1 +1,7 @@
-
+{
+  "id": "offert",
+  "name": "Offertjämförelse",
+  "category": "Inköp",
+  "description": "Jämför leverantörernas priser, leveranstider och villkor med egna eller fiktiva offerter.",
+  "icon": "compare"
+}
