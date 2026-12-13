@@ -7,6 +7,9 @@ for (const id of ['fl-published-hero', 'fl-published-stat']) {
   if (counter) counter.textContent = String(tools.length).padStart(2, '0');
 }
 // Skapa meny och räknare direkt från det automatiskt genererade verktygsregistret.
+const menuOrder=['Ekonomi & beslut','Miljö & hållbarhet','Inköp','Produktivitet','Energi & fastighet'];
+const menuRank=category=>menuOrder.includes(category)?menuOrder.indexOf(category):menuOrder.length-1.5;
+const toolMenuRank=t=>menuRank(t.category==='Ekonomi'?'Ekonomi & beslut':(t.category||'Övrigt'));
 function flBuildNavigation(){
   const sidebar=document.getElementById('sidebar');
   if(!sidebar)return;
@@ -19,8 +22,7 @@ function flBuildNavigation(){
       if(!groups.has(category))groups.set(category,[]);
       groups.get(category).push(t);
     }
-    const menuOrder=['Ekonomi & beslut','Miljö & hållbarhet','Inköp','Produktivitet','Energi & fastighet'];
-    const menuRank=category=>menuOrder.includes(category)?menuOrder.indexOf(category):menuOrder.length-1.5;
+
     for(const [category,items] of [...groups].sort((a,b)=>menuRank(a[0])-menuRank(b[0]))){
       const group=document.createElement('div');
       group.className='fl-tool-group';
@@ -66,7 +68,7 @@ const routes=new Set(['hem','verktyg','om','forslag','foretag','kategori',...too
 function render(){
   document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter===activeFilter));
   const q=($('search')?.value||'').toLocaleLowerCase('sv-SE').trim();
-  const found=tools.filter(t=>(activeFilter==='Alla'||t.category===activeFilter||(activeFilter==='Ekonomi & beslut'&&t.category==='Ekonomi'))&&[t.name,t.category,t.description,t.keywords].join(' ').toLocaleLowerCase('sv-SE').includes(q));
+  const found=tools.filter(t=>(activeFilter==='Alla'||t.category===activeFilter||(activeFilter==='Ekonomi & beslut'&&t.category==='Ekonomi'))&&[t.name,t.category,t.description,t.keywords].join(' ').toLocaleLowerCase('sv-SE').includes(q)).sort((a,b)=>toolMenuRank(a)-toolMenuRank(b));
   $('lab-count').textContent=found.length+' av '+tools.length+' verktyg';
   $('catalog-results').innerHTML=found.map(t=>`<article class="tool-card"><div class="lab-card-top"><div class="tool-icon">${labIcon(t.id)}</div><span>${t.category}</span></div><h3>${t.name}</h3><p>${t.description}</p><div class="card-foot"><span class="tag">${t.status||"Gratis"}</span><a class="open-tool" ${t.url?`href="${t.url}"`:`data-go="${t.id}" href="#${t.id}"`}>Öppna ↗</a></div></article>`).join('')||'<div class="empty">Inga publicerade verktyg matchar urvalet ännu. Prova ett annat sökord.</div>';
 }
