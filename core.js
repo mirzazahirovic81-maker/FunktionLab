@@ -71,7 +71,7 @@ function render(){
   const q=($('search')?.value||'').toLocaleLowerCase('sv-SE').trim();
   const found=tools.filter(t=>(activeFilter==='Alla'||t.category===activeFilter||(activeFilter==='Ekonomi & beslut'&&t.category==='Ekonomi'))&&[t.name,t.category,t.description,t.keywords].join(' ').toLocaleLowerCase('sv-SE').includes(q)).sort((a,b)=>toolMenuRank(a)-toolMenuRank(b));
   $('lab-count').textContent=found.length+' av '+tools.length+' verktyg';
-  $('catalog-results').innerHTML=found.map(t=>`<article class="tool-card fl-photo-card"><div class="lab-card-top">${`<img class="fl-card-photo" alt="" src="${flToolPhotos[t.id]}">`}<div class="tool-icon">${labIcon(t.id)}</div><span>${t.category}</span></div><h3>${t.name}</h3><p>${t.description}</p><div class="card-foot"><span class="tag">${t.status||"Gratis"}</span><a class="open-tool" ${t.url?`href="${t.url}"`:`data-go="${t.id}" href="#${t.id}"`}>Öppna ↗</a></div></article>`).join('')||'<div class="empty">Inga publicerade verktyg matchar urvalet ännu. Prova ett annat sökord.</div>';
+  $('catalog-results').innerHTML=found.map(t=>`<article class="tool-card fl-photo-card"><div class="lab-card-top">${`<img class="fl-card-photo" alt="" src="${flToolPhotos[t.id]}">`}<div class="tool-icon">${labIcon(t.id)}</div><span>${t.category}</span></div><h3>${t.name}</h3><p>${t.description}</p><div class="card-foot"><span class="tag">${t.status==="Demo"?"Demo":""}</span><a class="open-tool" ${t.url?`href="${t.url}"`:`data-go="${t.id}" href="#${t.id}"`}>Öppna ↗</a></div></article>`).join('')||'<div class="empty">Inga publicerade verktyg matchar urvalet ännu. Prova ett annat sökord.</div>';
 }
 function closeMenu(){
   $('sidebar')?.classList.remove('open');$('overlay')?.classList.remove('on');
