@@ -178,3 +178,13 @@
  .tool-view.visible > .fl-mobile-tool-return{display:block;margin:24px 0 0;padding:0;}
 }
 @media print{.fl-mobile-tool-return{display:none!important}}
+
+/* Shared photographic tool introductions, scoped to the header only. */
+.fl-tool-intro.fl-photo-intro{position:relative;overflow:hidden;isolation:isolate}
+.fl-photo-intro .fl-tool-hero-photo{position:absolute;display:block;top:0;right:0;width:46%;height:100%;object-fit:cover;object-position:75% center;z-index:-1;pointer-events:none;border:0}
+.fl-tool-intro.fl-photo-intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0c233b 0%,#102f48 45%,rgba(16,47,72,.35) 58%,transparent 82%)}
+.fl-photo-intro .fl-intro-copy{max-width:65%}
+.fl-photo-intro .fl-intro-symbol{display:none}
+.fl-photo-intro .fl-intro-steps{position:relative;background:rgba(7,29,50,.84)}
+@media(max-width:760px){.fl-photo-intro .fl-tool-hero-photo{position:relative;top:auto;right:auto;width:100%;height:clamp(140px,40vw,220px);object-position:75% center;z-index:auto}.fl-tool-intro.fl-photo-intro::after{display:none}.fl-photo-intro .fl-intro-copy{max-width:100%}}
+@media print{.fl-photo-intro .fl-tool-hero-photo{display:none!important}}

@@ -70,5 +70,8 @@
  $('wf-add-decision').addEventListener('click',()=>{steps.push(newStep('decision','Är villkoret uppfyllt?',''));renderSteps();draw()});
  ['wf-title','wf-subtitle','wf-direction','wf-theme','wf-show-roles'].forEach(id=>$(id).addEventListener(id==='wf-title'||id==='wf-subtitle'?'input':'change',draw));
  
+ $('wf-save-project').onclick=()=>download(new Blob([JSON.stringify({version:1,title:$('wf-title').value,subtitle:$('wf-subtitle').value,direction:$('wf-direction').value,theme:$('wf-theme').value,showRoles:$('wf-show-roles').checked,steps},null,2)],{type:'application/json'}),'json');
+ $('wf-open-project').onclick=()=>$('wf-project-file').click();
+ $('wf-project-file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Filen är för stor.');const p=JSON.parse(await f.text());if(p.version!==1||!Array.isArray(p.steps)||p.steps.length>100||p.steps.some(s=>!s||!['task','decision'].includes(s.type)||typeof s.label!=='string'||typeof s.role!=='string'))throw Error('Ogiltig arbetsflödesfil.');steps=p.steps.map(s=>newStep(s.type,safe(s.label,100),safe(s.role,50)));$('wf-title').value=safe(p.title,90);$('wf-subtitle').value=safe(p.subtitle,130);$('wf-direction').value=p.direction==='horizontal'?'horizontal':'vertical';$('wf-theme').value=['modern','technical','minimal'].includes(p.theme)?p.theme:'modern';$('wf-show-roles').checked=p.showRoles!==false;renderSteps();draw()}catch(err){alert(err.message)}finally{e.target.value=''}};
  preset('purchase');
 })();

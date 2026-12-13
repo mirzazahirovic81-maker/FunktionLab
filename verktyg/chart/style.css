@@ -30,7 +30,7 @@
 <style>.flchart-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.flchart-insight-card{background:#f0f8fa;border:1px solid #d7e9ee;border-radius:14px;padding:15px;min-width:0;display:flex;flex-direction:column;gap:6px}.flchart-insight-card small{font-size:12px;color:#4f6881}.flchart-insight-card strong{font-size:clamp(18px,2.3vw,25px);color:#112440;overflow-wrap:anywhere}.flchart-insight-card span{font-size:12px;color:#4f6881;overflow-wrap:anywhere}.flchart-insight-list{color:#42556e;line-height:1.6;padding-left:22px}.flchart-insight-list li{margin:8px 0}@media(max-width:650px){.flchart-insight-grid{grid-template-columns:1fr}.flchart-insight-card{padding:12px}}
 
 .flpres-panel{min-width:0}.flpres-panel textarea{display:block;width:100%;box-sizing:border-box;min-height:82px;padding:12px;border:1px solid #cbd8e2;border-radius:10px;font:inherit}
-.flpres-frame{margin:18px 0;max-width:100%;overflow:hidden;border-radius:15px;border:1px solid #d7e2e9;background:#0c1d33}
+.flpres-frame{margin:18px 0;max-width:100%;overflow:hidden;border-radius:15px;border:1px solid #d7e2e9;background:#fff}
 #flpres-preview{width:100%;aspect-ratio:16/9}#flpres-preview svg{display:block;width:100%;height:100%}
 @media(max-width:680px){.flpres-panel .flchart-fields{grid-template-columns:1fr}.flpres-panel .flchart-actions button{max-width:100%;white-space:normal}}
 
@@ -48,3 +48,7 @@
 #chart-view .flpres-panel .flchart-actions{display:flex;flex-wrap:wrap;gap:10px}
 #chart-view .flpres-panel .flchart-actions button{min-height:43px}
 @media(max-width:560px){#chart-view .flpres-panel .flchart-actions{display:grid;grid-template-columns:1fr}#chart-view .flpres-panel .flchart-actions button{width:100%}}
+
+#chart-view .flpres-frame:has(#flpres-preview:empty){box-shadow:none;border:1px dashed #bfd5de;background:#f7fafb}
+#chart-view #flpres-preview:empty{aspect-ratio:auto;min-height:150px;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+#chart-view #flpres-preview:empty::before{content:"Förhandsgranskningen visas när du har lagt till data.";color:#526b7a;text-align:center;font-size:15px}

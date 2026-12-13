@@ -1,8 +1,9 @@
 {
   "id": "invest",
-  "name": "Jämför investeringar",
-  "category": "Ekonomi",
-  "description": "Jämför flera investeringar med nettonuvärde, återbetalningstid, LCC och känslighetsanalys.",
+  "name": "Investeringsanalys",
+  "category": "Ekonomi & beslut",
+  "description": "Jämför investeringar med nettonuvärde, återbetalningstid och känslighetsanalys.",
   "icon": "compare",
-  "keywords": "investering investeringsunderlag lönsamhet kalkyl ränta nuvärde NPV återbetalningstid livscykelkostnad LCC jämföra alternativ excel csv beslutsunderlag  jämföra offerter köpa eller hyra lönsam investering återbetalning beslutsstöd"
+  "keywords": "investering investeringsunderlag lönsamhet kalkyl ränta nuvärde NPV återbetalningstid livscykelkostnad LCC jämföra alternativ excel csv beslutsunderlag  jämföra offerter köpa eller hyra lönsam investering återbetalning beslutsstöd",
+  "status": "Demo"
 }

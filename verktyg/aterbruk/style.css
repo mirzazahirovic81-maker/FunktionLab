@@ -33,3 +33,12 @@
 @media print{body *{visibility:hidden!important}#aterbruk-view,#aterbruk-view *{visibility:visible!important}#aterbruk-view{position:absolute;top:0;left:0;width:100%;background:white}#aterbruk-view .ab-shell{display:block}#aterbruk-view .ab-panel:first-child,#aterbruk-view .ab-controls,#aterbruk-view .back{display:none!important}#aterbruk-view .ab-panel{border:0;box-shadow:none}}
 
 .ab-advanced{flex-basis:100%;border:1px solid #d8e7ed;border-radius:12px;padding:12px;background:#f8fbfc}.ab-advanced summary{cursor:pointer;font-weight:700;color:#17445a}.ab-advanced button,.ab-advanced .ab-upload{display:inline-flex;margin:12px 8px 0 0}
+
+/* Återbruk: fotografi integrerat i verktygets introduktion. */
+#aterbruk-view .fl-aterbruk-intro{position:relative;overflow:hidden;isolation:isolate}
+#aterbruk-view .fl-aterbruk-hero-photo{position:absolute;display:block;top:0;right:0;width:46%;height:100%;object-fit:cover;object-position:center;z-index:-1;pointer-events:none;border:0}
+#aterbruk-view .fl-aterbruk-intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0c233b 0%,#102f48 48%,rgba(16,47,72,.72) 61%,rgba(16,47,72,.05) 100%)}
+#aterbruk-view .fl-aterbruk-intro .fl-intro-copy{max-width:65%}
+#aterbruk-view .fl-aterbruk-intro .fl-intro-steps{position:relative;background:rgba(7,29,50,.84)}
+@media(max-width:760px){#aterbruk-view .fl-aterbruk-hero-photo{position:relative;top:auto;right:auto;width:100%;height:clamp(140px,40vw,220px);object-position:center 55%;z-index:auto}#aterbruk-view .fl-aterbruk-intro::after{display:none}#aterbruk-view .fl-aterbruk-intro .fl-intro-copy{max-width:100%}}
+@media print{#aterbruk-view .fl-aterbruk-hero-photo{display:none!important}}
