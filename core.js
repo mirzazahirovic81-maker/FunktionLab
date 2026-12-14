@@ -91,7 +91,6 @@ function show(view){
   if(view==='kategori')render();
   document.querySelectorAll('.nav-btn').forEach(b=>{const active=b.dataset.go===view||(view==='kategori'&&b.dataset.cat===activeFilter);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='foretag'?'Kundverktyg':view==='forslag'?'Kontakt':'Arbetsverktyg';
-  const frame=document.querySelector('#'+view+'-view .fl-workframe');if(frame){if(!frame.hasAttribute('srcdoc')&&!frame.hasAttribute('src')){if(frame.dataset.srcdoc)frame.srcdoc=frame.dataset.srcdoc;else frame.src=frame.dataset.src;}else if(frame.contentWindow)frame.contentWindow.postMessage('fl-task-measure',location.protocol==='file:'?'*':location.origin);}
   closeMenu();
   if(view==='forslag'||view==='om'||view==='foretag'){
     window.scrollTo(0,0);
@@ -136,19 +135,4 @@ window.flExportWorkbook=function(tabs,name){const files=[['[Content_Types].xml',
 document.addEventListener('click',function(event){const b=event.target.closest('.fl-common-excel');if(!b)return;const scope=b.closest('.tool-view'),table=scope?.querySelector(b.dataset.exportTable);if(!table||!table.getClientRects().length||table.closest('[hidden],.flp-hidden')){alert('Gör analysen först så att det finns ett resultat att exportera.');return}const rows=[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>td.textContent.trim())).filter(r=>r.length);if(rows.length<2){alert('Gör analysen först så att det finns ett resultat att exportera.');return}window.flExportWorkbook([['Resultat',rows]],b.dataset.exportName||'analys')});
 
 
-// Keep complete task documents isolated from the toolbox's legacy IDs and CSS.
-window.addEventListener('message',event=>{if(event.origin!==(location.protocol==='file:'?'null':location.origin)||!event.data||event.data.type!=='fl-task-height')return;const frame=[...document.querySelectorAll('.fl-workframe')].find(f=>f.contentWindow===event.source);if(frame&&Number.isFinite(event.data.height)&&event.data.height>0&&event.data.height<100000)frame.style.height=Math.max(300,event.data.height)+'px';});document.querySelectorAll('.fl-workframe').forEach(frame=>frame.addEventListener('load',()=>frame.contentWindow.postMessage('fl-task-measure',location.protocol==='file:'?'*':location.origin)));
 
-// Coalesce wheel input into one immediate scroll per animation frame.
-let flWheelDelta=0,flWheelFrame=0;
-function flQueueWheel(dy){flWheelDelta+=dy;if(flWheelFrame)return;flWheelFrame=requestAnimationFrame(()=>{const delta=flWheelDelta;flWheelDelta=0;flWheelFrame=0;window.scrollBy({top:delta,left:0,behavior:'instant'});});}
-// Scroll bridge for the four embedded tools, including local file previews.
-window.addEventListener('message',event=>{
-  const data=event.data;
-  if(!data||data.type!=='fl-task-wheel')return;
-  const frame=[...document.querySelectorAll('.fl-workframe')].find(f=>f.contentWindow===event.source);
-  if(!frame||!frame.getClientRects().length)return;
-  if(event.origin!==location.origin&&event.origin!==window.origin&&!(location.protocol==='file:'&&event.origin==='null'))return;
-  if(typeof data.dy!=='number'||!Number.isFinite(data.dy))return;
-  flQueueWheel(Math.max(-2000,Math.min(2000,data.dy)));
-});

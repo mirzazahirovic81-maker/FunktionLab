@@ -47,6 +47,7 @@ for kind, filename, tag in [('VIEW','view.html',''),('STYLE','style.css','style'
         elif value: extra.append(f'<{tag}>\n{value}\n</{tag}>' if tag else value)
     replace(f'<!-- FL_NEW_{kind} -->\n','\n'.join(extra)+ ('\n' if extra else ''))
 if re.search(r'<!-- FL_(?:VIEW|STYLE|SCRIPT)_',html): raise ValueError('Oanvänd modulmarkör')
-(root/'index.html').write_text(html,encoding='utf-8')
+from native_tools import integrate_native_tools
+(root/'index.html').write_text(integrate_native_tools(html),encoding='utf-8')
 (root/'verktygslada.html').write_text('<!doctype html><html lang="sv"><meta charset="utf-8"><title>FunktionLab</title><script>location.replace("index.html"+location.search+location.hash)</script><a href="index.html">Till FunktionLab</a></html>',encoding='utf-8')
 print(f'Byggde index.html och verktygslada.html: {len(entries)} verktyg')
