@@ -30,6 +30,9 @@ for kind, filename, tag in [('VIEW','view.html',''),('STYLE','style.css','style'
         marker=f'<!-- FL_{kind}_{meta["id"]} -->'
         p=folder/filename
         value=p.read_text(encoding='utf-8') if p.is_file() else ''
+        # Native workspaces already include their own active logic.
+        if kind == 'SCRIPT' and meta['id'] in {'invest', 'aterbruk'}:
+            value = ''
         if kind == 'VIEW' and value:
             def embed_frame(match):
                 url = match.group(1)

@@ -1,0 +1,8 @@
+# Kvalitetskontroll 2026-12-15
+Kör `python build.py`, `pip install playwright`, `playwright install chromium`, `python tests/smoke.py`.
+12 verktyg öppnades och exempelknappar aktiverades i Chromium med 390 px viewport. Tre initialiseringsfel åtgärdades: dubbla äldre skript för investeringsanalys och återbruk samt ett skript för en borttagen samordningsfunktion. Efter ombyggnad: inga observerade JavaScript-fel i testsekvensen.
+Investeringsanalys: 100000 kr, 25000 kr/år, 10 år, 5 %, utan restvärde/reinvestering: förväntat och faktiskt NPV 93043 kr, återbetalning 4 år. Ogiltig kalkylperiod 0 avvisades. Övriga resultat i results.jsonl är observationer, inte fullständiga numeriska acceptanstest.
+Begränsningar: direkt HTML-inläsning, externa resurser blockerade, externa skript borttagna ur testkopian, programmatisk knappaktivering. Ingen verifiering av livehosting, faktisk pekinteraktion, exportfiler, samtliga importformat, integritet eller backend. Demostatus kvarstår. GitHub-workflow tillagd men inte körd på GitHub.
+
+## Gemensamt kvalitetslyft
+12 verktyg har individuella arbetsinstruktioner och gemensam visuell arbetsgång. Befintliga resultatpaneler och beräkningsmotorer är bevarade. Sju filytor har gemensam filkontroll och dra-och-släpp, inklusive två TXT-ytor för textjämförelse. Offertjämförelse har separat CSV-import med mall och validering. PDF/DOCX-tolkning ingår inte. Kör `python tests/import_lift.py` efter byggning. Grundtest och tre importfall godkända i Chromium med externa nätverksanrop blockerade. Fullständig export-, Excel-, mobil- och beräkningsvalidering återstår. Demostatus bevarad.
