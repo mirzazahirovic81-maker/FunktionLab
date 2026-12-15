@@ -1,8 +1,0 @@
-{
-  "id": "kontering",
-  "name": "Automatisk kontering",
-  "category": "Ekonomi & beslut",
-  "description": "Granska konteringsförslag och exportera bokföringsunderlag. Prova med fiktiva fakturor.",
-  "icon": "compare",
-  "status": "Demo"
-}
