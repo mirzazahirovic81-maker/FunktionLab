@@ -27,5 +27,5 @@ LOGIC
         js=js.replace('</script','<\\/script')
         return '<style>'+reportcss+'</style><div class="fl-native-workspace" style="display:block;min-width:0;width:100%;overflow:visible"></div><script>'+js+'</script>'
     page,n=re.subn(r'<iframe\b(?=[^>]*\bdata-srcdoc=)[^>]*>\s*</iframe>',convert,page,flags=re.S|re.I)
-    if n!=4: raise ValueError(f'Expected four workspaces, got {n}')
+    if n!=3: raise ValueError(f'Expected three workspaces, got {n}')
     return page
