@@ -65,7 +65,7 @@ const labIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const flIcon=name=>`<svg class="fl-line-icon" aria-hidden="true"><use href="#fl-icon-${name}"/></svg>`;
 const $=id=>document.getElementById(id);
 let activeFilter='Alla';
-const routes=new Set(['signal-intelligence','hem','verktyg','om','information','forslag','foretag','kategori',...tools.map(t=>t.id)]);
+const routes=new Set(['effektiviseringsanalys','signal-intelligence','hem','verktyg','om','information','forslag','foretag','kategori',...tools.map(t=>t.id)]);
 function render(){
   document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('selected',b.dataset.filter===activeFilter));
   const q=($('search')?.value||'').toLocaleLowerCase('sv-SE').trim();
@@ -85,16 +85,17 @@ function navigateView(view){
 function show(view){
   if(!routes.has(view))view='hem';
   const target=tools.find(t=>t.id===view);if(target?.url){location.href=target.url;return;}
-  const home=['hem','forslag','om','information','foretag','signal-intelligence'].includes(view);
+  const home=['hem','forslag','om','information','foretag','signal-intelligence','effektiviseringsanalys'].includes(view);
   $('home-view').style.display=home?'block':'none';
-  for(const el of $('home-view').children)el.style.display=(view==='signal-intelligence'?el.id==='signal-section':view==='hem'?el.id==='fl-start':view==='om'?el.id==='about-section':view==='information'?el.id==='information-section':view==='forslag'?el.id==='request-section':view==='foretag'?(el.classList.contains('fl-modern-hero')||el.id==='fl-business-demo'):false)?'':'none';
+  for(const el of $('home-view').children)el.style.display=(view==='signal-intelligence'?el.id==='signal-section':(view==='hem'||view==='effektiviseringsanalys')?el.id==='fl-start':view==='om'?el.id==='about-section':view==='information'?el.id==='information-section':view==='forslag'?el.id==='request-section':view==='foretag'?(el.classList.contains('fl-modern-hero')||el.id==='fl-business-demo'):false)?'':'none';
   $('catalog-view').classList.toggle('visible',['verktyg','kategori'].includes(view));
   tools.forEach(t=>$(t.id+'-view')?.classList.toggle('visible',view===t.id));
   if(view==='verktyg'){activeFilter='Alla';$('search').value='';render()}
   if(view==='kategori')render();
   document.querySelectorAll('.nav-btn').forEach(b=>{const active=b.dataset.go===view||(view==='kategori'&&b.dataset.cat===activeFilter);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='signal-intelligence'?'Signal Intelligence':view==='foretag'?'Digitala assistenter':view==='forslag'?'Kontakt':view==='hem'?'Startsida':view==='om'?'Om FunktionLab':view==='information'?'Informationshantering':'Fria funktioner';
+  const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='effektiviseringsanalys'?'Effektiviseringsanalys':view==='signal-intelligence'?'Marknadsanalys':view==='foretag'?'Digitala assistenter':view==='forslag'?'Kontakt':view==='hem'?'Startsida':view==='om'?'Om FunktionLab':view==='information'?'Informationshantering':'Fria funktioner';
   closeMenu();
+  if(view==='effektiviseringsanalys'){requestAnimationFrame(()=>document.getElementById('effektiviseringsanalys')?.scrollIntoView({block:'start'}));return;}
   if(view==='forslag'||view==='om'||view==='foretag'){
     window.scrollTo(0,0);
   }else window.scrollTo(0,0);

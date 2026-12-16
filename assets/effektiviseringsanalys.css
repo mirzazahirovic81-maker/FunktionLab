@@ -1,0 +1,92 @@
+/* Fristående självanalys på startsidan. Alla regler är lokalt avgränsade. */
+#effektiviseringsanalys{background:#fff;border:1px solid #dce6ef;border-radius:22px;padding:clamp(22px,4vw,42px);color:#102d40;scroll-margin-top:100px;min-width:0}
+#effektiviseringsanalys h2{font-size:clamp(30px,4.2vw,46px);margin:8px 0 12px;line-height:1.13}
+#effektiviseringsanalys p{line-height:1.65;color:#526b7d}
+#effektiviseringsanalys [hidden]{display:none!important}
+.fl-eff-intro{max-width:760px;margin:0 0 24px}
+.fl-eff-intro p{font-size:15px;margin:0}
+.fl-eff-panel{border:1px solid #d8e6ed;border-radius:18px;background:#f6fafc;padding:clamp(16px,3vw,30px);min-width:0}
+.fl-eff-progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;font-weight:700;color:#386b80;margin-bottom:8px}
+.fl-eff-progress{height:5px;border-radius:8px;overflow:hidden;background:#dce9ef;margin-bottom:24px}
+.fl-eff-progress i{height:100%;display:block;background:var(--fl-brand-accent,#d12c82);transition:width .2s}
+.fl-eff-question{margin:0 0 8px;font-size:clamp(19px,2.4vw,24px);line-height:1.25;color:#15394e}
+.fl-eff-help{font-size:13px;margin:0 0 16px}
+.fl-eff-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fl-eff-option{position:relative;display:flex;align-items:center;gap:11px;min-height:54px;padding:12px;border:1px solid #ccdde5;border-radius:11px;background:white;color:#163c51;cursor:pointer;font-size:14px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.fl-eff-option:has(input:checked){border-color:#b32572;background:#fff2f8;box-shadow:inset 0 0 0 1px #b32572}
+.fl-eff-option:focus-within{outline:2px solid #a91a62;outline-offset:2px}
+.fl-eff-option input{appearance:auto!important;width:18px;height:18px;min-width:18px;flex:none;margin:0;accent-color:var(--fl-brand-accent,#d12c82)}
+.fl-eff-option input:focus-visible{outline:0}
+.fl-eff-fieldset{border:0;border-bottom:1px solid #dce8ee;padding:0 0 16px;margin:0 0 17px;min-width:0}
+.fl-eff-fieldset legend{font-weight:750;color:#23495e;line-height:1.4;margin-bottom:10px}
+.fl-eff-compact{display:flex;flex-wrap:wrap;gap:7px}
+.fl-eff-compact .fl-eff-option{min-height:42px;padding:8px 10px;font-size:13px}
+.fl-eff-custom{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:#294e64}
+.fl-eff-custom input,.fl-eff-field input,.fl-eff-field textarea,.fl-eff-field select{border:1px solid #bdd2dd;background:white;border-radius:9px;padding:11px 12px;font:inherit;color:#173b50;min-width:0;max-width:100%}
+.fl-eff-custom input{width:125px}
+.fl-eff-field input:focus,.fl-eff-field textarea:focus,.fl-eff-custom input:focus,.fl-eff-field select:focus{outline:2px solid #087e94;outline-offset:1px}
+.fl-eff-actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center;margin-top:22px}
+.fl-eff-button{border:1px solid #c7dce5;background:#fff;color:#17576b;border-radius:9px;min-height:46px;padding:11px 17px;font-size:14px;font-weight:750;cursor:pointer;text-align:center;line-height:1.4}
+.fl-eff-button.primary{background:var(--fl-brand-accent,#d12c82);border-color:var(--fl-brand-accent,#d12c82);color:white}
+.fl-eff-button.primary:hover{background:var(--fl-brand-accent-hover,#ad1f67)}
+.fl-eff-button:disabled{opacity:.5;cursor:not-allowed}
+.fl-eff-button:focus-visible{outline:2px solid #a91a62;outline-offset:3px}
+.fl-eff-error{font-size:13px!important;color:#a33b55!important;margin:12px 0 0!important}
+.fl-eff-result{display:grid;gap:17px}
+.fl-eff-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.fl-eff-metric{background:#fff;border:1px solid #d8e7ed;border-radius:13px;padding:16px;min-width:0}
+.fl-eff-metric span{display:block;color:#527286;font-size:12px;font-weight:700}
+.fl-eff-metric strong{display:block;margin:7px 0 4px;color:#087e94;font-size:clamp(24px,3.8vw,40px);line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}
+.fl-eff-metric small{font-size:12px;color:#5a7281}
+.fl-eff-result h4{margin:0 0 8px;color:#15394e;font-size:16px}
+.fl-eff-result-list{display:grid;gap:9px}
+.fl-eff-result-item{border-radius:11px;border:1px solid #dde9ee;background:#fff;padding:13px}
+.fl-eff-result-item header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;color:#173b50;font-weight:750;font-size:14px}
+.fl-eff-result-item header span:last-child{text-align:right;white-space:nowrap;color:#087e94}
+.fl-eff-result-item p{font-size:13px;margin:8px 0 0}
+.fl-eff-bar{background:#e8eff3;border-radius:6px;overflow:hidden;height:7px;margin:10px 0;display:block}
+.fl-eff-bar i{display:block;height:100%;background:#087e94;border-radius:6px}
+.fl-eff-note{font-size:12px!important;background:#fff;border-left:3px solid #90cbd5;padding:11px 13px;border-radius:5px;margin:0}
+.fl-eff-contact{background:#fff;border:1px solid #d8e6ed;border-radius:13px;padding:clamp(16px,3vw,24px)}
+.fl-eff-contact h3{margin:0 0 6px;font-size:19px;color:#15394e}
+.fl-eff-contact p{font-size:13px;margin:0 0 13px}
+.fl-eff-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fl-eff-field{display:grid;gap:6px;font-size:13px;font-weight:650;color:#23495e;min-width:0}
+.fl-eff-field.full{grid-column:1/-1}
+.fl-eff-field textarea{resize:vertical;min-height:75px}
+.fl-eff-field input,.fl-eff-field textarea,.fl-eff-field select{width:100%}
+.fl-eff-summary{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8fa;border:1px solid #dce6ec;border-radius:9px;padding:12px;font-family:inherit;font-size:12px;line-height:1.6;color:#31566b;margin:8px 0 15px}
+.fl-eff-disclaimer{font-size:12px!important;color:#617889!important;margin:12px 0 0!important}
+.fl-eff-result-status{font-size:13px!important;margin:10px 0 0!important}
+@media(max-width:550px){.fl-eff-options,.fl-eff-form-grid{grid-template-columns:1fr}.fl-eff-metrics{grid-template-columns:1fr}.fl-eff-actions>.primary{flex:1}.fl-eff-result-item header{flex-wrap:wrap}.fl-eff-compact .fl-eff-option{flex:0 1 auto}.fl-eff-option{font-size:14px}.fl-eff-field input,.fl-eff-field textarea,.fl-eff-field select,.fl-eff-custom input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.fl-eff-progress i{transition:none}}
+
+/* Omfattning, rimlighetskontroll och individuella förutsättningar. */
+.fl-eff-scope{display:grid;gap:4px;padding:15px 17px;border-radius:12px;background:#eaf4f7;border:1px solid #cfe1e8;margin:14px 0 0;color:#15394e}
+.fl-eff-scope>span{font-size:13px;font-weight:700;color:#315d72}
+.fl-eff-scope>strong{font-size:clamp(22px,3vw,30px);line-height:1.2;color:#087e94;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.fl-eff-scope>small{font-size:12px;color:#527286;line-height:1.55}
+.fl-eff-scope-warning{padding:14px 16px;border:1px solid #e6d3ae;background:#fff8e9;border-radius:11px;margin:12px 0 0}
+.fl-eff-scope-warning>strong{display:block;color:#80571b;font-size:14px}
+#effektiviseringsanalys .fl-eff-scope-warning p{font-size:13px;color:#745a32;margin:5px 0 0}
+.fl-eff-confirm{display:flex;align-items:flex-start;gap:9px;margin:12px 0 2px;color:#694819;font-size:13px;font-weight:650;line-height:1.55;cursor:pointer}
+.fl-eff-confirm input{appearance:auto!important;width:18px;height:18px;min-width:18px;flex:none;margin:1px 0 0;accent-color:var(--fl-brand-accent,#d12c82)}
+.fl-eff-adjust,.fl-eff-method{border:1px solid #d5e4eb;background:#fff;border-radius:12px;padding:13px 15px;margin-top:16px;min-width:0}
+.fl-eff-adjust summary,.fl-eff-method summary{font-size:14px;font-weight:750;color:#176277;cursor:pointer;line-height:1.45}
+.fl-eff-adjust summary:focus-visible,.fl-eff-method summary:focus-visible{outline:2px solid #087e94;outline-offset:3px}
+#effektiviseringsanalys .fl-eff-adjust p,#effektiviseringsanalys .fl-eff-method p{font-size:13px;margin:9px 0 0}
+.fl-eff-adjust-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+.fl-eff-adjust-grid select{min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+#effektiviseringsanalys .fl-eff-result .fl-eff-scope-caption{margin:-7px 0 0;font-size:13px}
+#effektiviseringsanalys .fl-eff-coverage{margin:0;font-size:13px;color:#456a7f}
+.fl-eff-metric small{display:block}
+.fl-eff-metric small.fl-eff-scenario-band{padding-top:8px;margin-top:8px;border-top:1px solid #e4edf1;line-height:1.45}
+.fl-eff-area-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:#587486;font-size:12px;line-height:1.45;margin:10px 0 4px}
+.fl-eff-area-status{padding:3px 8px;display:inline-flex;align-items:center;border-radius:5px;font-weight:700;background:#edf3f6;color:#4b6a7d}
+.fl-eff-area-status.ready{background:#e5f4ee;color:#286c55}
+.fl-eff-area-range{display:block;color:#597486;font-size:12px}
+.fl-eff-bar i{position:relative}
+.fl-eff-bar i b{height:100%;display:block;background:#087e94;border-radius:6px}
+.fl-eff-method{margin-top:0}
+.fl-eff-result>.fl-eff-scope-warning{margin-top:0}
+@media(max-width:550px){.fl-eff-adjust-grid{grid-template-columns:1fr}.fl-eff-area-meta{gap:6px 10px}.fl-eff-scope>strong{font-size:24px}.fl-eff-scope-warning{padding:12px}.fl-eff-metric strong{font-size:clamp(24px,6.6vw,34px)}}

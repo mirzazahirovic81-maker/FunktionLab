@@ -1,0 +1,131 @@
+/* FunktionLab: magenta signalerar handling och aktiv navigering.
+   Logotyp, huvudrubriker, illustrationer, blå bakgrunder, ordinarie text-
+   och statusfärger behåller ursprunglig blå och turkos färgskala. */
+:root {
+  --fl-brand-accent: #d12c82;
+  --fl-brand-accent-hover: #ad1f67;
+  --fl-brand-accent-ink: #a91a62;
+  --fl-brand-accent-light: #f6a2cf;
+  --fl-brand-accent-soft: #d12c821c;
+}
+
+/* Primära handlingsknappar i tjänstepresentationer, katalog och kontakt.
+   Varumärkets tokens är separata från verktygens lokala --fl-accent. */
+.fl-modern-hero .fl-modern-cta,
+.fl-home-showcase .fl-modern-cta,
+.fl-start .fl-free-intro a.fl-modern-cta,
+.fl-signal-page-link.fl-signal-cta-refined,
+.fl-product-content .fl-product-primary,
+#catalog-view .tool-card .open-tool,
+#request-section .fl-contact-send,
+#fl-contact-dialog .fl-contact-send,
+.fl-contact-dialog .fl-contact-send,
+#fl-contact-page .fl-contact-send,
+#find-or-request .fl-need-request,
+.sd-head button#sd-play {
+  background: var(--fl-brand-accent);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent);
+}
+
+.fl-modern-hero .fl-modern-cta:hover,
+.fl-home-showcase .fl-modern-cta:hover,
+.fl-start .fl-free-intro a.fl-modern-cta:hover,
+.fl-signal-page-link.fl-signal-cta-refined:hover,
+.fl-product-content .fl-product-primary:hover,
+#catalog-view .tool-card .open-tool:hover,
+#request-section .fl-contact-send:hover,
+#fl-contact-dialog .fl-contact-send:hover,
+.fl-contact-dialog .fl-contact-send:hover,
+#fl-contact-page .fl-contact-send:hover,
+#find-or-request .fl-need-request:hover,
+.sd-head button#sd-play:not(:disabled):hover {
+  background: var(--fl-brand-accent-hover);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent-hover);
+}
+
+.fl-signal-page-link.fl-signal-cta-refined > span,
+.fl-signal-page-link.fl-signal-cta-refined > svg {
+  color: #fff !important;
+}
+
+.fl-modern-cta:focus-visible,
+.fl-signal-cta-refined:focus-visible,
+.fl-product-primary:focus-visible,
+#catalog-view .open-tool:focus-visible,
+.fl-contact-send:focus-visible,
+.fl-need-request:focus-visible,
+#sd-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--fl-brand-accent-hover);
+}
+
+/* Förslagsformuläret ligger i verktygskatalogen. Begränsa överskrivningen
+   av arbetsytans viktigare standardregler till den här handlingsknappen. */
+#catalog-view #fl-idea-form button[type="submit"]:not(:disabled) {
+  background: var(--fl-brand-accent) !important;
+  color: #fff !important;
+  border-color: var(--fl-brand-accent) !important;
+}
+#catalog-view #fl-idea-form button[type="submit"]:not(:disabled):hover {
+  background: var(--fl-brand-accent-hover) !important;
+  border-color: var(--fl-brand-accent-hover) !important;
+}
+#catalog-view #fl-idea-form button[type="submit"]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--fl-brand-accent-hover) !important;
+}
+
+/* Aktiv navigering: blå grund, en smal accent och en ljusare aktiv ikon. */
+.sidebar nav[aria-label="Huvudmeny"] > .nav-btn.active,
+.sidebar .tool-nav .nav-btn.active {
+  box-shadow: inset 3px 0 0 var(--fl-brand-accent-light);
+}
+
+.sidebar .nav-btn.active .fl-main-icon,
+.sidebar .nav-btn.active .nav-tool-icon {
+  color: var(--fl-brand-accent-light);
+  background: #d12c8222;
+}
+
+.sidebar .nav-btn.active .count,
+.sidebar .nav-btn.active .nav-tool-arrow {
+  color: var(--fl-brand-accent-light);
+}
+
+/* Samma accent i den äldre, separat åtkomliga startsidemallen. */
+header .cta,
+.newhero .cta,
+.assist-copy .cta,
+.fl-toolbox .cta,
+.offer-open,
+#kontakt .fl-contact-send,
+#fl-business-demo .fl-product-primary,
+#offertdemo .fl-product-primary {
+  background: var(--fl-brand-accent);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent);
+}
+
+header .cta:hover,
+.newhero .cta:hover,
+.assist-copy .cta:hover,
+.fl-toolbox .cta:hover,
+.offer-open:hover,
+#kontakt .fl-contact-send:hover,
+#fl-business-demo .fl-product-primary:hover,
+#offertdemo .fl-product-primary:hover {
+  background: var(--fl-brand-accent-hover);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent-hover);
+}
+
+.fl-section-links a.is-active {
+  background: var(--fl-brand-accent-soft);
+  color: var(--fl-brand-accent-ink);
+  box-shadow: inset 0 -2px 0 var(--fl-brand-accent);
+}
+
