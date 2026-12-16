@@ -90,3 +90,20 @@
 .fl-eff-method{margin-top:0}
 .fl-eff-result>.fl-eff-scope-warning{margin-top:0}
 @media(max-width:550px){.fl-eff-adjust-grid{grid-template-columns:1fr}.fl-eff-area-meta{gap:6px 10px}.fl-eff-scope>strong{font-size:24px}.fl-eff-scope-warning{padding:12px}.fl-eff-metric strong{font-size:clamp(24px,6.6vw,34px)}}
+
+/* Första insikter och frivilligt, separat räkneexempel. */
+.fl-eff-insight{border:1px solid #cfe1e8;background:#eaf4f7;border-radius:12px;padding:15px 17px}
+#effektiviseringsanalys .fl-eff-insight p{font-size:14px;margin:0}
+.fl-eff-result-item header span:only-child{text-align:left;white-space:normal;color:#173b50}
+.fl-eff-example-values{display:flex;flex-wrap:wrap;gap:14px 28px;margin:14px 0}
+.fl-eff-example-values>div{display:grid;gap:3px}
+.fl-eff-example-values strong{font-size:21px;color:#176277;overflow-wrap:anywhere}
+.fl-eff-example-values span{font-size:12px;color:#527286}
+
+/* Besökaren väljer själv ett hypotetiskt scenario. */
+.fl-eff-slider{padding:15px 0 7px;margin-top:8px}
+.fl-eff-slider-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#23495e;font-size:13px;font-weight:700}
+.fl-eff-slider-heading output{font-size:24px;color:#087e94;font-weight:800;white-space:nowrap;line-height:1.2}
+.fl-eff-slider input[type=range]{appearance:auto!important;-webkit-appearance:auto!important;display:block;width:100%;height:34px;margin:6px 0 0;padding:0;accent-color:var(--fl-brand-accent,#d12c82);cursor:pointer}
+.fl-eff-slider input[type=range]:focus-visible{outline:2px solid #087e94;outline-offset:3px;border-radius:4px}
+.fl-eff-slider-scale{display:flex;justify-content:space-between;color:#527286;font-size:12px}
