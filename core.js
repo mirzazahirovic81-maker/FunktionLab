@@ -93,7 +93,7 @@ function show(view){
   if(view==='verktyg'){activeFilter='Alla';$('search').value='';render()}
   if(view==='kategori')render();
   document.querySelectorAll('.nav-btn').forEach(b=>{const active=b.dataset.go===view||(view==='kategori'&&b.dataset.cat===activeFilter);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='effektiviseringsanalys'?'Effektiviseringsanalys':view==='signal-intelligence'?'Marknadsanalys':view==='foretag'?'Digitala assistenter':view==='forslag'?'Kontakt':view==='hem'?'Startsida':view==='om'?'Om FunktionLab':view==='information'?'Informationshantering':'Fria funktioner';
+  const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='effektiviseringsanalys'?'Effektiviseringsanalys':view==='signal-intelligence'?'Affärsmatchning':view==='foretag'?'Digitala assistenter':view==='forslag'?'Kontakt':view==='hem'?'Startsida':view==='om'?'Om FunktionLab':view==='information'?'Informationshantering':'Kostnadsfria verktyg';
   closeMenu();
   if(view==='effektiviseringsanalys'){requestAnimationFrame(()=>document.getElementById('effektiviseringsanalys')?.scrollIntoView({block:'start'}));return;}
   if(view==='forslag'||view==='om'||view==='foretag'){

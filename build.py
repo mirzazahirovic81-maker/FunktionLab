@@ -44,7 +44,7 @@ for kind, filename, tag in [('VIEW','view.html',''),('STYLE','style.css','style'
                 page = page.replace("location.protocol==='file:'?'*':location.origin", "window.origin==='null'?'*':window.origin").replace("location.protocol==='file:'?'null':location.origin", "window.origin")
                 return match.group(0) + ' data-srcdoc="' + html_lib.escape(page, quote=True) + '"'
             value = re.sub(r'data-src="([^"]+)"', embed_frame, value)
-            value, count = re.subn(r'</section>\s*$', '<nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="verktyg" href="#verktyg">← Till alla gratisverktyg</a><a data-go="hem" href="#hem">Till startsidan →</a></nav></section>', value, count=1)
+            value, count = re.subn(r'</section>\s*$', '<nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="verktyg" href="#verktyg">← Till alla kostnadsfria verktyg</a><a data-go="hem" href="#hem">Till startsidan →</a></nav></section>', value, count=1)
             if count != 1: raise ValueError(f'Saknar avslutande verktygssektion: {folder}')
         if marker in html: replace(marker,value)
         elif value: extra.append(f'<{tag}>\n{value}\n</{tag}>' if tag else value)

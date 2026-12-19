@@ -129,3 +129,21 @@ header .cta:hover,
   box-shadow: inset 0 -2px 0 var(--fl-brand-accent);
 }
 
+
+/* Primary actions: override legacy gradients and workspace theme rules. */
+body .fl-modern-cta, body .fl-signal-page-link.fl-signal-cta-refined,
+body .fl-product-primary, body #catalog-view .open-tool,
+body .fl-contact-send, body .fl-need-request, body #sd-play:not(:disabled),
+body header .cta, body .newhero .cta, body .assist-copy .cta,
+body .fl-toolbox .cta, body .offer-open {
+ background: #d12c82 !important; color: #fff !important; border-color: #d12c82 !important;
+}
+body .fl-modern-cta:hover, body .fl-signal-page-link.fl-signal-cta-refined:hover,
+body .fl-product-primary:hover, body #catalog-view .open-tool:hover,
+body .fl-contact-send:hover, body .fl-need-request:hover, body #sd-play:not(:disabled):hover,
+body header .cta:hover, body .newhero .cta:hover, body .assist-copy .cta:hover,
+body .fl-toolbox .cta:hover, body .offer-open:hover {
+ background: #ad1f67 !important; border-color: #ad1f67 !important;
+}
+.fl-founder-link { color: #a91a62; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.fl-about-popup-copy .fl-founder { margin: 24px 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
