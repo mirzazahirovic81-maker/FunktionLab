@@ -1,4 +1,4 @@
-/* Fristående självanalys på startsidan. Alla regler är lokalt avgränsade. */
+/* Fristående självanalys. Alla regler är lokalt avgränsade. */
 #effektiviseringsanalys{background:#fff;border:1px solid #dce6ef;border-radius:22px;padding:clamp(22px,4vw,42px);color:#102d40;scroll-margin-top:100px;min-width:0}
 #effektiviseringsanalys h2{font-size:clamp(30px,4.2vw,46px);margin:8px 0 12px;line-height:1.13}
 #effektiviseringsanalys p{line-height:1.65;color:#526b7d}
@@ -310,53 +310,57 @@
   #effektiviseringsanalys .fl-eff-option {transition:none}
 }
 
-/* Signaturbild: en integrerad övergång mellan introduktion och analys. */
-#effektiviseringsanalys>.fl-eff-intro.fl-eff-intro-illustrated {
-  display:grid;
-  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-  align-items:stretch;
-  gap:0;
-  padding:0;
+/* Startsidan: en kompakt tjänstepresentation, utan själva frågeformuläret. */
+#fl-start .fl-eff-home {
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:0!important;
+  padding:0!important;
+  border:1px solid #dce6ef;
+  border-radius:22px;
+  background:#fff;
   overflow:hidden;
+  color:#102d40;
 }
-#effektiviseringsanalys .fl-eff-intro-text {
+#fl-start .fl-eff-home-copy {
+  padding:clamp(22px,3.8vw,42px);
+  align-self:center;
   min-width:0;
-  padding:clamp(23px,3.8vw,42px);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:22px;
 }
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy {
-  flex:none;
-}
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy h2 {
-  font-size:clamp(25px,3.45vw,42px);
+#fl-start .fl-eff-home-copy h2 {
+  margin:8px 0 12px;
+  font-size:clamp(23px,3vw,34px);
+  line-height:1.16;
+  letter-spacing:-.03em;
   overflow-wrap:anywhere;
 }
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta {
+#fl-start .fl-eff-home-copy p {
+  margin:0 0 16px;
+  color:#476174;
+}
+#fl-start .fl-eff-home-meta {
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  flex:none;
-  gap:6px 12px;
-  padding:14px 0 0;
-  border:0;
-  border-top:1px solid #a5e5e840;
+  gap:4px 12px;
+  font-size:13px;
+  color:#416477;
 }
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta strong {
+#fl-start .fl-eff-home-meta strong {
+  color:#176277;
   white-space:nowrap;
-  font-size:17px;
 }
-#effektiviseringsanalys .fl-eff-intro-figure {
+#fl-start .fl-eff-home-copy .fl-modern-cta {
+  margin-top:0;
+  white-space:normal;
+}
+#fl-start .fl-eff-home-photo {
   position:relative;
-  margin:0;
   min-width:0;
-  min-height:260px;
+  min-height:240px;
   overflow:hidden;
-  background:#173f4e;
 }
-#effektiviseringsanalys .fl-eff-intro-figure img {
+#fl-start .fl-eff-home-photo img {
   position:absolute;
   inset:0;
   display:block;
@@ -364,35 +368,148 @@
   height:100%;
   max-width:none;
   object-fit:cover;
-  object-position:50% 50%;
+  object-position:center;
+}
+
+/* Egen undersida: samma fullbreda bildformat och heropresentation som Interaktiva webblösningar. */
+#effektiviseringsanalys.fl-eff-page {
+  margin:24px 0 42px;
+  padding:clamp(12px,2.5vw,28px);
+  background:#f8fbfc;
+  border-color:#e0e9ec;
+  border-radius:22px;
+  box-shadow:none;
+}
+#effektiviseringsanalys>.fl-eff-intro.fl-eff-intro-illustrated {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  padding:0;
+  border-radius:20px;
+  background:linear-gradient(125deg,#0f2c3e,#165362);
+  color:#fff;
+}
+#effektiviseringsanalys .fl-eff-intro-figure {
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  aspect-ratio:2.1 / 1;
+  background:#173f4e;
+}
+#effektiviseringsanalys .fl-eff-intro-figure img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center 49%;
 }
 #effektiviseringsanalys .fl-eff-intro-figure::after {
   content:"";
   position:absolute;
-  inset:0;
+  inset:auto 0 0;
+  height:32%;
+  background:linear-gradient(transparent,#113344);
   pointer-events:none;
-  background:linear-gradient(90deg,rgba(17,48,62,.42),transparent 22%);
+}
+#effektiviseringsanalys .fl-eff-intro-text {
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(0,.8fr);
+  gap:clamp(24px,4vw,48px);
+  align-items:end;
+  min-width:0;
+  position:relative;
+  padding:clamp(24px,4vw,46px);
+  margin-top:clamp(-25px,-2vw,-12px);
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy h2 {
+  margin:0 0 18px;
+  font-size:clamp(27px,4vw,48px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  overflow-wrap:anywhere;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy .fl-eff-intro-kicker {
+  margin-bottom:12px;
+  font-size:12px;
+  letter-spacing:.13em;
+  font-weight:800;
+  color:#92e2e4;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy p {
+  font-size:clamp(16px,1.7vw,19px);
+  line-height:1.65;
+  color:#deedf1;
+}
+#effektiviseringsanalys .fl-eff-intro-actions {
+  display:grid;
+  gap:16px;
+  min-width:0;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta {
+  display:grid;
+  gap:5px;
+  padding:0;
+  border:0;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta strong {
+  font-size:20px;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta span {
+  font-size:14px;
+  color:#c5e0e6;
+}
+#effektiviseringsanalys .fl-eff-open-analysis {
+  min-height:48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:0;
+  padding:13px 18px;
+  border-radius:11px;
+  white-space:normal;
+  font-size:15px;
+}
+#effektiviseringsanalys.fl-eff-page #fl-eff-app {
+  padding:clamp(18px,3vw,28px) 0 0;
+}
+#effektiviseringsanalys.fl-eff-page #fl-eff-app:focus-visible {
+  outline:2px solid #147d84;
+  outline-offset:3px;
+  border-radius:14px;
+}
+#effektiviseringsanalys.fl-eff-page #fl-eff-early-inquiry {
+  margin:22px 0 12px;
+}
+#effektiviseringsanalys.fl-eff-page>.fl-eff-disclaimer {
+  padding:0 0 15px!important;
+}
+/* Browser fallback for older Safari: a natural aspect ratio even without aspect-ratio. */
+@supports not (aspect-ratio: 2.1 / 1) {
+  #effektiviseringsanalys .fl-eff-intro-figure {
+    height:0;
+    padding-top:47.619%;
+  }
+  #effektiviseringsanalys .fl-eff-intro-figure img {
+    position:absolute;
+    inset:0;
+  }
 }
 @media(max-width:850px) {
-  #effektiviseringsanalys>.fl-eff-intro.fl-eff-intro-illustrated {
-    grid-template-columns:minmax(0,1fr);
-  }
+  #fl-start .fl-eff-home {grid-template-columns:minmax(0,1fr)!important}
+  #fl-start .fl-eff-home-photo {min-height:0;grid-row:1}
+  #fl-start .fl-eff-home-photo img {position:static;height:auto}
+  #effektiviseringsanalys .fl-eff-intro-figure {aspect-ratio:16 / 9}
   #effektiviseringsanalys .fl-eff-intro-text {
-    padding:clamp(18px,4.2vw,32px);
-    gap:16px;
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
   }
   #effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy h2 {
-    font-size:clamp(25px,5.7vw,39px);
+    font-size:clamp(25px,5.7vw,42px);
   }
-  #effektiviseringsanalys .fl-eff-intro-figure {min-height:0}
-  #effektiviseringsanalys .fl-eff-intro-figure img {
-    position:static;
-    width:100%;
-    height:auto;
-    max-height:310px;
-    object-fit:cover;
-  }
-  #effektiviseringsanalys .fl-eff-intro-figure::after {
-    background:linear-gradient(180deg,rgba(18,53,66,.23),transparent 18%);
+  #effektiviseringsanalys .fl-eff-intro-actions {max-width:440px;width:100%}
+  @supports not (aspect-ratio: 16 / 9) {
+    #effektiviseringsanalys .fl-eff-intro-figure {padding-top:56.25%}
   }
 }

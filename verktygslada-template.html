@@ -546,7 +546,7 @@ body.fl-modal-open{overflow:hidden}
 .fl-start .fl-hero-benefits li>span:last-child{min-width:0}
 .fl-start .fl-hero-check{flex:0 0 21px;display:inline-grid;place-items:center;width:21px;height:21px;margin-top:3px;border:1.5px solid #91e1e4;border-radius:50%;font-size:13px;font-weight:800;line-height:1;color:#91e1e4}
 @media(max-width:550px){.fl-start .fl-start-hero h1{font-size:clamp(29px,7vw,36px)}.fl-start .fl-hero-benefits{gap:10px;margin-bottom:22px}}
-</style><style id="fl-eff-inline-css">/* Fristående självanalys på startsidan. Alla regler är lokalt avgränsade. */
+</style><style id="fl-eff-inline-css">/* Fristående självanalys. Alla regler är lokalt avgränsade. */
 #effektiviseringsanalys{background:#fff;border:1px solid #dce6ef;border-radius:22px;padding:clamp(22px,4vw,42px);color:#102d40;scroll-margin-top:100px;min-width:0}
 #effektiviseringsanalys h2{font-size:clamp(30px,4.2vw,46px);margin:8px 0 12px;line-height:1.13}
 #effektiviseringsanalys p{line-height:1.65;color:#526b7d}
@@ -858,53 +858,57 @@ body.fl-modal-open{overflow:hidden}
   #effektiviseringsanalys .fl-eff-option {transition:none}
 }
 
-/* Signaturbild: en integrerad övergång mellan introduktion och analys. */
-#effektiviseringsanalys>.fl-eff-intro.fl-eff-intro-illustrated {
-  display:grid;
-  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-  align-items:stretch;
-  gap:0;
-  padding:0;
+/* Startsidan: en kompakt tjänstepresentation, utan själva frågeformuläret. */
+#fl-start .fl-eff-home {
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:0!important;
+  padding:0!important;
+  border:1px solid #dce6ef;
+  border-radius:22px;
+  background:#fff;
   overflow:hidden;
+  color:#102d40;
 }
-#effektiviseringsanalys .fl-eff-intro-text {
+#fl-start .fl-eff-home-copy {
+  padding:clamp(22px,3.8vw,42px);
+  align-self:center;
   min-width:0;
-  padding:clamp(23px,3.8vw,42px);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:22px;
 }
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy {
-  flex:none;
-}
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy h2 {
-  font-size:clamp(25px,3.45vw,42px);
+#fl-start .fl-eff-home-copy h2 {
+  margin:8px 0 12px;
+  font-size:clamp(23px,3vw,34px);
+  line-height:1.16;
+  letter-spacing:-.03em;
   overflow-wrap:anywhere;
 }
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta {
+#fl-start .fl-eff-home-copy p {
+  margin:0 0 16px;
+  color:#476174;
+}
+#fl-start .fl-eff-home-meta {
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  flex:none;
-  gap:6px 12px;
-  padding:14px 0 0;
-  border:0;
-  border-top:1px solid #a5e5e840;
+  gap:4px 12px;
+  font-size:13px;
+  color:#416477;
 }
-#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta strong {
+#fl-start .fl-eff-home-meta strong {
+  color:#176277;
   white-space:nowrap;
-  font-size:17px;
 }
-#effektiviseringsanalys .fl-eff-intro-figure {
+#fl-start .fl-eff-home-copy .fl-modern-cta {
+  margin-top:0;
+  white-space:normal;
+}
+#fl-start .fl-eff-home-photo {
   position:relative;
-  margin:0;
   min-width:0;
-  min-height:260px;
+  min-height:240px;
   overflow:hidden;
-  background:#173f4e;
 }
-#effektiviseringsanalys .fl-eff-intro-figure img {
+#fl-start .fl-eff-home-photo img {
   position:absolute;
   inset:0;
   display:block;
@@ -912,36 +916,149 @@ body.fl-modal-open{overflow:hidden}
   height:100%;
   max-width:none;
   object-fit:cover;
-  object-position:50% 50%;
+  object-position:center;
+}
+
+/* Egen undersida: samma fullbreda bildformat och heropresentation som Interaktiva webblösningar. */
+#effektiviseringsanalys.fl-eff-page {
+  margin:24px 0 42px;
+  padding:clamp(12px,2.5vw,28px);
+  background:#f8fbfc;
+  border-color:#e0e9ec;
+  border-radius:22px;
+  box-shadow:none;
+}
+#effektiviseringsanalys>.fl-eff-intro.fl-eff-intro-illustrated {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  padding:0;
+  border-radius:20px;
+  background:linear-gradient(125deg,#0f2c3e,#165362);
+  color:#fff;
+}
+#effektiviseringsanalys .fl-eff-intro-figure {
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  aspect-ratio:2.1 / 1;
+  background:#173f4e;
+}
+#effektiviseringsanalys .fl-eff-intro-figure img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center 49%;
 }
 #effektiviseringsanalys .fl-eff-intro-figure::after {
   content:"";
   position:absolute;
-  inset:0;
+  inset:auto 0 0;
+  height:32%;
+  background:linear-gradient(transparent,#113344);
   pointer-events:none;
-  background:linear-gradient(90deg,rgba(17,48,62,.42),transparent 22%);
+}
+#effektiviseringsanalys .fl-eff-intro-text {
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(0,.8fr);
+  gap:clamp(24px,4vw,48px);
+  align-items:end;
+  min-width:0;
+  position:relative;
+  padding:clamp(24px,4vw,46px);
+  margin-top:clamp(-25px,-2vw,-12px);
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy h2 {
+  margin:0 0 18px;
+  font-size:clamp(27px,4vw,48px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  overflow-wrap:anywhere;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy .fl-eff-intro-kicker {
+  margin-bottom:12px;
+  font-size:12px;
+  letter-spacing:.13em;
+  font-weight:800;
+  color:#92e2e4;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy p {
+  font-size:clamp(16px,1.7vw,19px);
+  line-height:1.65;
+  color:#deedf1;
+}
+#effektiviseringsanalys .fl-eff-intro-actions {
+  display:grid;
+  gap:16px;
+  min-width:0;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta {
+  display:grid;
+  gap:5px;
+  padding:0;
+  border:0;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta strong {
+  font-size:20px;
+}
+#effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-meta span {
+  font-size:14px;
+  color:#c5e0e6;
+}
+#effektiviseringsanalys .fl-eff-open-analysis {
+  min-height:48px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:0;
+  padding:13px 18px;
+  border-radius:11px;
+  white-space:normal;
+  font-size:15px;
+}
+#effektiviseringsanalys.fl-eff-page #fl-eff-app {
+  padding:clamp(18px,3vw,28px) 0 0;
+}
+#effektiviseringsanalys.fl-eff-page #fl-eff-app:focus-visible {
+  outline:2px solid #147d84;
+  outline-offset:3px;
+  border-radius:14px;
+}
+#effektiviseringsanalys.fl-eff-page #fl-eff-early-inquiry {
+  margin:22px 0 12px;
+}
+#effektiviseringsanalys.fl-eff-page>.fl-eff-disclaimer {
+  padding:0 0 15px!important;
+}
+/* Browser fallback for older Safari: a natural aspect ratio even without aspect-ratio. */
+@supports not (aspect-ratio: 2.1 / 1) {
+  #effektiviseringsanalys .fl-eff-intro-figure {
+    height:0;
+    padding-top:47.619%;
+  }
+  #effektiviseringsanalys .fl-eff-intro-figure img {
+    position:absolute;
+    inset:0;
+  }
 }
 @media(max-width:850px) {
-  #effektiviseringsanalys>.fl-eff-intro.fl-eff-intro-illustrated {
-    grid-template-columns:minmax(0,1fr);
-  }
+  #fl-start .fl-eff-home {grid-template-columns:minmax(0,1fr)!important}
+  #fl-start .fl-eff-home-photo {min-height:0;grid-row:1}
+  #fl-start .fl-eff-home-photo img {position:static;height:auto}
+  #effektiviseringsanalys .fl-eff-intro-figure {aspect-ratio:16 / 9}
   #effektiviseringsanalys .fl-eff-intro-text {
-    padding:clamp(18px,4.2vw,32px);
-    gap:16px;
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
   }
   #effektiviseringsanalys .fl-eff-intro-illustrated .fl-eff-intro-copy h2 {
-    font-size:clamp(25px,5.7vw,39px);
+    font-size:clamp(25px,5.7vw,42px);
   }
-  #effektiviseringsanalys .fl-eff-intro-figure {min-height:0}
-  #effektiviseringsanalys .fl-eff-intro-figure img {
-    position:static;
-    width:100%;
-    height:auto;
-    max-height:310px;
-    object-fit:cover;
-  }
-  #effektiviseringsanalys .fl-eff-intro-figure::after {
-    background:linear-gradient(180deg,rgba(18,53,66,.23),transparent 18%);
+  #effektiviseringsanalys .fl-eff-intro-actions {max-width:440px;width:100%}
+  @supports not (aspect-ratio: 16 / 9) {
+    #effektiviseringsanalys .fl-eff-intro-figure {padding-top:56.25%}
   }
 }
 </style><style id="fl-positioning-20261219">.fl-start .fl-start-hero .fl-hero-promise{font-weight:750;color:#fff;margin:0 0 20px;font-size:clamp(16px,1.5vw,20px)}.fl-market-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.fl-market-directions>div{padding:20px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff09;min-width:0}.fl-market-directions h3{color:#fff;font-size:19px;margin:8px 0}.fl-market-directions p{margin:0 0 10px!important;font-size:15px;line-height:1.55}.fl-market-price{font-size:clamp(24px,3vw,34px)!important;font-weight:750;color:white}.fl-market-price small{display:block;font-weight:400}.fl-founder{margin-top:24px}.fl-founder p{max-width:76ch}.fl-founder-kicker{font-size:12px;font-weight:750;letter-spacing:.12em;color:#a62370}@media(max-width:600px){.fl-market-directions{grid-template-columns:1fr}.fl-market-directions>div{padding:15px}}</style><style>.fl-founder-signature{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:15px;border-top:1px solid #8296a744;font-weight:650;font-size:16px;line-height:1.5}.fl-founder-signature .fl-linkedin-icon{flex:none}.fl-linkedin-icon{display:inline-flex;vertical-align:middle;line-height:1;text-decoration:none}.fl-linkedin-icon:focus-visible{outline:2px solid #0a66c2;outline-offset:3px}</style><style id="fl-inquiry-style">.fl-inquiry-cta,.fl-product-content .fl-product-secondary[data-contact-trigger]{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid #d12c82;border-radius:10px;background:#d12c82;color:#fff!important;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin:6px 0}.fl-inquiry-cta:hover,.fl-product-content .fl-product-secondary[data-contact-trigger]:hover{background:#a91f68;border-color:#a91f68}.fl-inquiry-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px}.fl-inquiry-panel{margin-top:20px;padding:20px;border:1px solid #8296a766;border-radius:12px}.fl-inquiry-panel h3{margin:0 0 8px}.fl-inquiry-panel p{margin:0 0 12px;line-height:1.55}</style><style id="fl-signal-signature-20261220">
@@ -1330,16 +1447,16 @@ body.fl-modal-open{overflow:hidden}
     <p>Identifiera företag som kan erbjuda det er verksamhet behöver.</p>
     <small class="fl-match-state">Planerad vidareutveckling</small>
   </div>
-</div><a class="fl-signal-page-link fl-signal-cta-refined" data-go="signal-intelligence" href="#signal-intelligence"><span>Utforska Affärsmatchning</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button></article><section id="effektiviseringsanalys" aria-labelledby="fl-eff-title">
-<div class="fl-eff-intro fl-eff-intro-illustrated">
-  <div class="fl-eff-intro-text"><div class="fl-eff-intro-copy"><span class="fl-eff-intro-kicker">KOSTNADSFRI SJÄLVANALYS</span><h2 id="fl-eff-title">Effektiviseringsanalys</h2><p>Kartlägg var den manuella arbetstiden går åt och vilka arbetsmoment som kan förenklas. Få ett individuellt underlag med konkreta förslag att undersöka närmare.</p></div>
-  <div class="fl-eff-intro-meta"><strong>6 frågor</strong><span>Resultat direkt, utan registrering</span></div></div>
-  <figure class="fl-eff-intro-figure">
-    <img src="assets/images/effektiviseringsanalys-signaturbild.webp" alt="Illustration av hur manuella arbetsuppgifter och dokument kan bli ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async">
-  </figure>
-</div>
-<div id="fl-eff-app"><noscript>Aktivera JavaScript i webbläsaren för att göra analysen.</noscript></div>
-<div id="fl-eff-early-inquiry" class="fl-inquiry-panel"><div><h3>Har ni redan ett definierat behov?</h3><p>Skicka en förfrågan om en fördjupad effektiviseringsanalys.</p></div><button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Fördjupad effektiviseringsanalys">Skicka förfrågan</button></div><p class="fl-eff-disclaimer">Svaren skickas inte från analysen om ni inte själva väljer att kontakta FunktionLab.</p></section><article class="fl-free-intro fl-home-showcase"><div class="fl-showcase-copy"><span class="fl-start-kicker">ÖPPET FÖR ALLA</span><h2>Kostnadsfria verktyg</h2><p>Behöver ni jämföra investeringar, analysera data eller ta fram ett beslutsunderlag? Använd de 12 kostnadsfria arbetsverktygen när ni behöver dem, utan konto.</p><a class="fl-modern-cta" data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></div><div class="fl-tool-preview" aria-label="Illustrativ förhandsvisning av arbetsverktygen"><div class="fl-preview-top"><span>FUNKTIONLAB / ARBETSVERKTYG</span><small>Exempelresultat</small></div><div class="fl-preview-tabs"><span>Investering</span><span>Återbruk</span></div><div class="fl-preview-grid"><div class="fl-preview-panel"><small>Investeringsanalys</small><strong>93 043 kr</strong><span>Nettonuvärde</span><div class="fl-preview-bars"><label>Investering</label><div><i style="width:52%"></i></div><label>Nuvärde av besparingar</label><div><i style="width:100%"></i></div></div><small>Återbetalningstid · 4 år</small></div><div class="fl-preview-panel"><small>Livscykelkostnad (LCC)</small><strong style="font-size:clamp(16px,1.35vw,22px);line-height:1.2;overflow-wrap:normal">Återbruka eller köpa nytt?</strong><div class="fl-preview-bars"><label>Köpa nytt · 572 tkr</label><div><i style="width:86%"></i></div><label>Reparera · 593 tkr</label><div><i style="width:89%"></i></div><label>Köpa återbrukat · 667 tkr</label><div><i style="width:100%"></i></div></div><small>Jämför kostnaden över tid</small></div></div><div class="fl-preview-foot">12 kostnadsfria verktyg · Egna underlag eller exempeldata</div></div></article><div class="fl-start-products"><article class="fl-home-showcase fl-web-home">
+</div><a class="fl-signal-page-link fl-signal-cta-refined" data-go="signal-intelligence" href="#signal-intelligence"><span>Utforska Affärsmatchning</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button></article><article class="fl-home-showcase fl-eff-home" aria-labelledby="fl-eff-home-title">
+  <div class="fl-showcase-copy fl-eff-home-copy">
+    <span class="fl-start-kicker">KOSTNADSFRI SJÄLVANALYS</span>
+    <h2 id="fl-eff-home-title">Effektiviseringsanalys</h2>
+    <p>Se vilka arbetsuppgifter som tar mest tid. Få en första bedömning av vilka moment som kan förenklas och konkreta förslag att undersöka närmare.</p>
+    <p class="fl-eff-home-meta"><strong>6 frågor</strong><span>Resultat direkt, utan registrering</span></p>
+    <a class="fl-modern-cta" data-go="effektiviseringsanalys" href="#effektiviseringsanalys">Gör en kostnadsfri självanalys →</a>
+  </div>
+  <div class="fl-eff-home-photo"><img src="assets/images/effektiviseringsanalys-signaturbild.webp" alt="Manuellt arbete som övergår till ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async"></div>
+</article><article class="fl-free-intro fl-home-showcase"><div class="fl-showcase-copy"><span class="fl-start-kicker">ÖPPET FÖR ALLA</span><h2>Kostnadsfria verktyg</h2><p>Behöver ni jämföra investeringar, analysera data eller ta fram ett beslutsunderlag? Använd de 12 kostnadsfria arbetsverktygen när ni behöver dem, utan konto.</p><a class="fl-modern-cta" data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></div><div class="fl-tool-preview" aria-label="Illustrativ förhandsvisning av arbetsverktygen"><div class="fl-preview-top"><span>FUNKTIONLAB / ARBETSVERKTYG</span><small>Exempelresultat</small></div><div class="fl-preview-tabs"><span>Investering</span><span>Återbruk</span></div><div class="fl-preview-grid"><div class="fl-preview-panel"><small>Investeringsanalys</small><strong>93 043 kr</strong><span>Nettonuvärde</span><div class="fl-preview-bars"><label>Investering</label><div><i style="width:52%"></i></div><label>Nuvärde av besparingar</label><div><i style="width:100%"></i></div></div><small>Återbetalningstid · 4 år</small></div><div class="fl-preview-panel"><small>Livscykelkostnad (LCC)</small><strong style="font-size:clamp(16px,1.35vw,22px);line-height:1.2;overflow-wrap:normal">Återbruka eller köpa nytt?</strong><div class="fl-preview-bars"><label>Köpa nytt · 572 tkr</label><div><i style="width:86%"></i></div><label>Reparera · 593 tkr</label><div><i style="width:89%"></i></div><label>Köpa återbrukat · 667 tkr</label><div><i style="width:100%"></i></div></div><small>Jämför kostnaden över tid</small></div></div><div class="fl-preview-foot">12 kostnadsfria verktyg · Egna underlag eller exempeldata</div></div></article><div class="fl-start-products"><article class="fl-home-showcase fl-web-home">
   <div class="fl-showcase-copy fl-web-home-copy">
     <h2>Interaktiva webblösningar</h2>
     <p class="fl-web-home-lead">Webbplatser som gör mer än att informera.</p>
@@ -1407,7 +1524,22 @@ body.fl-modal-open{overflow:hidden}
   </div>
   <progress id="sd-progress-bar" max="10" value="0" aria-label="Demonstrationens förlopp"></progress>
 </div>
-<div class="sd-grid" id="sd-workspace"><div class="sd-panel"><span class="sd-kicker">01 / SÖKPROFIL</span><h3>Berätta om ert företag</h3><label>Företagets namn<div class="sd-field" data-example="Exempel Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder ni?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vad söker ni?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Tryck på Starta interaktiv demo ovan. Exempeluppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Identifierade matchningar</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article><article class="sd-result" hidden><span class="sd-num">04</span><div><h4>Ängsbro Förvaltning AB</h4><small>Bostadsförvaltning</small><p>Behöver identifiera avvikande värmeanvändning.</p><span class="sd-match">✓ Avvikelseanalys</span></div></article><article class="sd-result" hidden><span class="sd-num">05</span><div><h4>Västlunden Logistik AB</h4><small>Lager och logistik</small><p>Planerar energieffektivisering av lagerbyggnader.</p><span class="sd-match">✓ Energieffektivisering</span></div></article></div></div></div><p class="sd-note">Fiktiva företag och behov. Demonstrationen visar principen, inte en verklig marknadsskanning. Ingen information skickas.</p></div><nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="hem" href="#hem">← Till startsidan</a><a data-go="forslag" href="#forslag">Kontakta FunktionLab →</a></nav></section><section aria-label="Interaktiva webblösningar" class="fl-business-catalog" id="fl-business-demo">
+<div class="sd-grid" id="sd-workspace"><div class="sd-panel"><span class="sd-kicker">01 / SÖKPROFIL</span><h3>Berätta om ert företag</h3><label>Företagets namn<div class="sd-field" data-example="Exempel Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder ni?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vad söker ni?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Tryck på Starta interaktiv demo ovan. Exempeluppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Identifierade matchningar</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article><article class="sd-result" hidden><span class="sd-num">04</span><div><h4>Ängsbro Förvaltning AB</h4><small>Bostadsförvaltning</small><p>Behöver identifiera avvikande värmeanvändning.</p><span class="sd-match">✓ Avvikelseanalys</span></div></article><article class="sd-result" hidden><span class="sd-num">05</span><div><h4>Västlunden Logistik AB</h4><small>Lager och logistik</small><p>Planerar energieffektivisering av lagerbyggnader.</p><span class="sd-match">✓ Energieffektivisering</span></div></article></div></div></div><p class="sd-note">Fiktiva företag och behov. Demonstrationen visar principen, inte en verklig marknadsskanning. Ingen information skickas.</p></div><nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="hem" href="#hem">← Till startsidan</a><a data-go="forslag" href="#forslag">Kontakta FunktionLab →</a></nav></section><section id="effektiviseringsanalys" class="fl-eff-page" aria-labelledby="fl-eff-title" style="display:none">
+<div class="fl-eff-intro fl-eff-intro-illustrated">
+  <figure class="fl-eff-intro-figure">
+    <img src="assets/images/effektiviseringsanalys-signaturbild.webp" alt="Illustration av hur manuella arbetsuppgifter och dokument kan bli ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+  <div class="fl-eff-intro-text">
+    <div class="fl-eff-intro-copy"><span class="fl-eff-intro-kicker">KOSTNADSFRI SJÄLVANALYS</span><h2 id="fl-eff-title">Effektiviseringsanalys</h2><p>Kartlägg var den manuella arbetstiden går åt och vilka arbetsmoment som kan förenklas. Få ett individuellt underlag med konkreta förslag att undersöka närmare.</p></div>
+    <div class="fl-eff-intro-actions">
+      <div class="fl-eff-intro-meta"><strong>6 frågor</strong><span>Resultat direkt, utan registrering</span></div>
+      <button type="button" class="fl-eff-button primary fl-eff-open-analysis" data-eff-scroll>Till självanalysen <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</div>
+<div id="fl-eff-app" tabindex="-1"><noscript>Aktivera JavaScript i webbläsaren för att göra analysen.</noscript></div>
+<div id="fl-eff-early-inquiry" class="fl-inquiry-panel"><div><h3>Har ni redan ett definierat behov?</h3><p>Skicka en förfrågan om en fördjupad effektiviseringsanalys.</p></div><button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Fördjupad effektiviseringsanalys">Skicka förfrågan</button></div><p class="fl-eff-disclaimer">Svaren skickas inte från analysen om ni inte själva väljer att kontakta FunktionLab.</p><nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="hem" href="#hem">← Till startsidan</a><a data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></nav></section>
+<section aria-label="Interaktiva webblösningar" class="fl-business-catalog" id="fl-business-demo">
 <div class="fl-web-hero">
   <figure class="fl-web-hero-photo"><img src="assets/images/interaktiva-webblosningar-signaturbild.webp" alt="Illustration av en interaktiv webbplats där kunder kan utforska material och göra egna val på dator och mobil" width="1672" height="941" loading="lazy" decoding="async"></figure>
   <div class="fl-web-hero-content">
