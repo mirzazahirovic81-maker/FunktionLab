@@ -107,3 +107,205 @@
 .fl-eff-slider input[type=range]{appearance:auto!important;-webkit-appearance:auto!important;display:block;width:100%;height:34px;margin:6px 0 0;padding:0;accent-color:var(--fl-brand-accent,#d12c82);cursor:pointer}
 .fl-eff-slider input[type=range]:focus-visible{outline:2px solid #087e94;outline-offset:3px;border-radius:4px}
 .fl-eff-slider-scale{display:flex;justify-content:space-between;color:#527286;font-size:12px}
+
+/* Effektiviseringsanalys: sammanhållen tjänstepresentation, arbetsyta och individuell rapport. */
+#effektiviseringsanalys {
+  padding:0;background:#f5f8fa;border-color:#d6e3eb;overflow:hidden;
+  box-shadow:0 12px 30px #102d400a;
+}
+#effektiviseringsanalys>.fl-eff-intro {
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;
+  max-width:none;margin:0;padding:clamp(23px,4vw,40px);
+  color:#fff;background:radial-gradient(ellipse at 87% 2%,#24717b85,transparent 58%),linear-gradient(135deg,#102d40,#164a5b);
+}
+#effektiviseringsanalys .fl-eff-intro-copy {flex:1 1 400px;min-width:0}
+#effektiviseringsanalys .fl-eff-intro-copy .fl-eff-intro-kicker {
+  display:block;color:#a5e5e8;font-size:11px;font-weight:750;letter-spacing:.11em;line-height:1.35;
+}
+#effektiviseringsanalys .fl-eff-intro-copy h2 {
+  margin:8px 0 11px;color:#fff;font-size:clamp(27px,4.2vw,45px);line-height:1.1;
+  letter-spacing:-.035em;overflow-wrap:anywhere;
+}
+#effektiviseringsanalys .fl-eff-intro-copy p {
+  margin:0;max-width:69ch;color:#e0f3f5;font-size:14px;line-height:1.6;
+}
+#effektiviseringsanalys .fl-eff-intro-meta {
+  flex:0 1 165px;display:grid;gap:4px;padding-left:16px;border-left:1px solid #a5e5e855;
+}
+#effektiviseringsanalys .fl-eff-intro-meta strong {
+  color:#fff;font-size:20px;letter-spacing:-.025em;line-height:1.15;
+}
+#effektiviseringsanalys .fl-eff-intro-meta span {font-size:12px;color:#b9e0e6;line-height:1.5}
+#fl-eff-app {padding:clamp(14px,2.7vw,26px);scroll-margin-top:96px}
+#effektiviseringsanalys .fl-eff-wizard {
+  display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:17px;align-items:start;
+}
+#effektiviseringsanalys .fl-eff-journey {
+  padding:18px 12px;border:1px solid #d9e5ec;background:#edf3f6;border-radius:14px;min-width:0;
+}
+#effektiviseringsanalys .fl-eff-journey-heading {padding:0 7px 12px}
+#effektiviseringsanalys .fl-eff-journey-heading strong {font-size:13px;font-weight:750;color:#23495e}
+#effektiviseringsanalys .fl-eff-journey ol {padding:0;margin:0;list-style:none;display:grid;gap:5px}
+#effektiviseringsanalys .fl-eff-journey li {margin:0;padding:0;min-width:0}
+#effektiviseringsanalys .fl-eff-journey li>div,#effektiviseringsanalys .fl-eff-journey li>button {
+  display:flex;align-items:center;text-align:left;gap:8px;min-width:0;width:100%;padding:8px 7px;
+  border:1px solid transparent;border-radius:9px;color:#527286;font-size:12px;font-weight:650;
+  line-height:1.35;background:none;
+}
+#effektiviseringsanalys .fl-eff-journey li>button {cursor:pointer}
+#effektiviseringsanalys .fl-eff-journey .fl-eff-step-number {
+  display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;
+  border:1px solid #c7d7df;color:#597486;font-weight:750;font-size:11px;
+}
+#effektiviseringsanalys .fl-eff-journey .active>div {border-color:#d5e0e8;background:#fff;color:#123247;box-shadow:0 2px 6px #17394e0b}
+#effektiviseringsanalys .fl-eff-journey .active .fl-eff-step-number {
+  background:#d12c82;border-color:#d12c82;color:#fff;
+}
+#effektiviseringsanalys .fl-eff-journey .done .fl-eff-step-number {
+  background:#deefeb;border-color:#c3e1d9;color:#287767;
+}
+#effektiviseringsanalys .fl-eff-journey .done button:hover {background:#fff;border-color:#cedfe5}
+#effektiviseringsanalys .fl-eff-journey button:focus-visible {outline:2px solid #ad1f67;outline-offset:1px}
+#effektiviseringsanalys .fl-eff-panel {
+  background:#fff;border:1px solid #d6e3eb;border-radius:14px;padding:clamp(16px,2.7vw,27px);
+  box-shadow:0 4px 12px #163c5106;
+}
+#effektiviseringsanalys .fl-eff-progress-head {font-size:12px;color:#426b7c;font-weight:700;margin-bottom:9px}
+#effektiviseringsanalys .fl-eff-progress {height:5px;margin-bottom:22px;background:#dce8ed}
+#effektiviseringsanalys .fl-eff-question {
+  font-size:clamp(20px,2.8vw,28px);line-height:1.22;letter-spacing:-.022em;color:#123247;
+  margin:0 0 10px;overflow-wrap:anywhere;
+}
+#effektiviseringsanalys .fl-eff-help {font-size:14px;line-height:1.55;margin-bottom:20px;color:#526b7d}
+#effektiviseringsanalys .fl-eff-options {gap:9px}
+#effektiviseringsanalys .fl-eff-option {
+  background:#f8fafb;border:1px solid #d3e2e9;border-radius:9px;min-height:50px;
+  padding:10px 12px;font-size:13px;font-weight:650;
+  transition:background .15s,border-color .15s;
+}
+#effektiviseringsanalys .fl-eff-option:hover {background:#f0f7f8;border-color:#92bec9}
+#effektiviseringsanalys .fl-eff-option:has(input:checked) {background:#fff3f9;border-color:#bc2b7c;box-shadow:inset 0 0 0 1px #bc2b7c;color:#163c51}
+#effektiviseringsanalys .fl-eff-compact .fl-eff-option {min-height:41px;padding:8px 9px;font-size:12px}
+#effektiviseringsanalys .fl-eff-actions {
+  border-top:1px solid #e0e9ee;margin-top:22px;padding-top:16px;justify-content:space-between;
+}
+#effektiviseringsanalys .fl-eff-button {border-radius:10px;min-height:43px;line-height:1.3}
+#effektiviseringsanalys .fl-eff-button:not(.primary):hover {background:#edf5f7;border-color:#91bbc7}
+#effektiviseringsanalys .fl-eff-button.primary {background:#d12c82;color:white;border-color:#d12c82}
+#effektiviseringsanalys .fl-eff-button.primary:hover {background:#ad1f67;border-color:#ad1f67}
+#effektiviseringsanalys #fl-eff-early-inquiry {
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0 clamp(14px,2.7vw,26px) 20px;padding:15px 18px;
+  border:1px solid #d8e6ed;border-radius:12px;background:#fff;
+}
+#effektiviseringsanalys #fl-eff-early-inquiry>div {flex:1 1 320px;min-width:0}
+#effektiviseringsanalys #fl-eff-early-inquiry h3 {font-size:15px;line-height:1.2;margin:0 0 5px}
+#effektiviseringsanalys #fl-eff-early-inquiry p {font-size:12px;line-height:1.45;margin:0}
+#effektiviseringsanalys #fl-eff-early-inquiry button {margin:0;font-size:13px}
+#effektiviseringsanalys>.fl-eff-disclaimer {margin:0!important;padding:0 clamp(16px,2.7vw,26px) 19px!important;line-height:1.5}
+#effektiviseringsanalys .fl-eff-report-panel {background:#fff}
+#effektiviseringsanalys .fl-eff-result {display:grid;gap:19px}
+#effektiviseringsanalys .fl-eff-report-heading {
+  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:13px 20px;
+}
+#effektiviseringsanalys .fl-eff-report-heading>div {flex:1 1 350px;min-width:0}
+#effektiviseringsanalys .fl-eff-report-kicker {
+  display:block;color:#287a87;font-size:10px;font-weight:750;letter-spacing:.13em;margin-bottom:6px;
+}
+#effektiviseringsanalys .fl-eff-report-heading .fl-eff-question {margin:0 0 8px}
+#effektiviseringsanalys .fl-eff-report-heading .fl-eff-help {margin:0;font-size:13px}
+#effektiviseringsanalys .fl-eff-download {font-size:12px;min-height:38px;padding:9px 13px}
+#effektiviseringsanalys .fl-eff-report-overview {
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:stretch;
+}
+#effektiviseringsanalys .fl-eff-insight {
+  padding:clamp(17px,2.6vw,24px);border:1px solid #285767;border-radius:13px;
+  background:radial-gradient(ellipse at 95% 0%,#236d796b,transparent 65%),#112f42;color:#fff;
+}
+#effektiviseringsanalys .fl-eff-insight-label {display:block;color:#a5e5e8;font-size:11px;font-weight:750;letter-spacing:.045em;margin-bottom:9px}
+#effektiviseringsanalys .fl-eff-insight h4 {color:#fff;font-size:clamp(18px,2.35vw,25px);letter-spacing:-.025em;line-height:1.25;margin:0 0 10px}
+#effektiviseringsanalys .fl-eff-insight p {color:#d9eef2;font-size:13px;line-height:1.55;margin:0}
+#effektiviseringsanalys .fl-eff-metrics {display:grid;grid-template-columns:1fr;gap:10px}
+#effektiviseringsanalys .fl-eff-metric {
+  padding:14px 16px;border:1px solid #d8e6eb;border-radius:12px;background:#f5f9fa;min-width:0;
+}
+#effektiviseringsanalys .fl-eff-metric>strong {font-size:clamp(23px,3vw,34px);color:#123f53;margin:5px 0;line-height:1.1}
+#effektiviseringsanalys .fl-eff-metric .fl-eff-unit {display:inline;color:#537686;font-weight:650;font-size:14px;letter-spacing:0}
+#effektiviseringsanalys .fl-eff-metric>span {font-size:12px;line-height:1.4;color:#466d7e}
+#effektiviseringsanalys .fl-eff-metric>small {font-size:11px;line-height:1.4}
+#effektiviseringsanalys .fl-eff-scope-caption {font-size:12px;color:#587486}
+#effektiviseringsanalys .fl-eff-area-section-head h4 {font-size:21px;letter-spacing:-.015em;margin:0 0 4px}
+#effektiviseringsanalys .fl-eff-area-section-head p {font-size:13px;margin:0 0 13px;color:#567081}
+#effektiviseringsanalys .fl-eff-result-list {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;
+}
+#effektiviseringsanalys .fl-eff-result-item {
+  display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #d8e5eb;border-radius:12px;
+  background:#fff;box-shadow:0 2px 10px #12324708;
+}
+#effektiviseringsanalys .fl-eff-result-item.fl-eff-result-ready {border-top:3px solid #239b97;padding-top:14px}
+#effektiviseringsanalys .fl-eff-result-item.fl-eff-result-partial {border-top:3px solid #6ab3b7;padding-top:14px}
+#effektiviseringsanalys .fl-eff-result-item header {display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;min-width:0;margin:0}
+#effektiviseringsanalys .fl-eff-result-heading {flex:1 1 155px;min-width:0}
+#effektiviseringsanalys .fl-eff-item-status {
+  display:inline-flex;align-items:center;max-width:100%;font-size:10px;white-space:normal!important;text-align:left!important;
+  font-weight:700;line-height:1.4;padding:4px 7px;border-radius:5px;color:#526b7d!important;background:#edf3f6;
+}
+#effektiviseringsanalys .fl-eff-item-status.ready {background:#e2f4ef;color:#206c61!important}
+#effektiviseringsanalys .fl-eff-result-heading h5 {font-size:17px;line-height:1.2;color:#123247;margin:8px 0 0;letter-spacing:-.015em}
+#effektiviseringsanalys .fl-eff-item-time {
+  flex:0 1 100%;max-width:115px;min-width:0;color:#176277;font-size:13px;font-weight:750;text-align:right;overflow-wrap:anywhere;
+}
+#effektiviseringsanalys .fl-eff-time-track {height:5px;background:#e4edf0;border-radius:5px;overflow:hidden;margin-top:7px}
+#effektiviseringsanalys .fl-eff-time-track i {display:block;height:100%;background:#3599a1;border-radius:5px}
+#effektiviseringsanalys .fl-eff-result-context {display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 8px}
+#effektiviseringsanalys .fl-eff-result-context span {font-size:10px;color:#517181;background:#f0f5f7;border:1px solid #e0e9ee;padding:3px 6px;border-radius:4px;line-height:1.35}
+#effektiviseringsanalys .fl-eff-area-reason {margin:0 0 13px;font-size:13px;line-height:1.57;color:#496777}
+#effektiviseringsanalys .fl-eff-action-block {
+  padding:12px;background:#f0f7f8;border:1px solid #dae9ee;border-radius:8px;margin:0 0 12px;
+}
+#effektiviseringsanalys .fl-eff-action-block strong,#effektiviseringsanalys .fl-eff-measure strong {
+  font-size:12px;color:#17576b;font-weight:750;line-height:1.25;
+}
+#effektiviseringsanalys .fl-eff-action-block p {font-size:13px;line-height:1.5;margin:5px 0 0;color:#254d61}
+#effektiviseringsanalys .fl-eff-measure {margin-top:auto;border-top:1px solid #e1eaef;padding-top:12px}
+#effektiviseringsanalys .fl-eff-measure p {font-size:12px;margin:4px 0 0;line-height:1.5;color:#456a7f}
+#effektiviseringsanalys .fl-eff-example,#effektiviseringsanalys .fl-eff-example-empty {
+  background:#f5f9fa;border-color:#b9dbe0;padding:17px;border-radius:12px;
+}
+#effektiviseringsanalys .fl-eff-example-empty {border:1px solid #d5e4eb}
+#effektiviseringsanalys .fl-eff-example-empty h4 {margin:0 0 6px;color:#15394e;font-size:15px}
+#effektiviseringsanalys .fl-eff-example-empty p {font-size:13px;margin:0}
+#effektiviseringsanalys .fl-eff-example summary {font-size:16px}
+#effektiviseringsanalys .fl-eff-contact {
+  background:linear-gradient(135deg,#edf7f7,#f4f8fa);border:1px solid #cde2e7;padding:clamp(17px,2.7vw,25px);
+}
+#effektiviseringsanalys .fl-eff-contact h3 {font-size:20px;letter-spacing:-.02em}
+#effektiviseringsanalys .fl-eff-result-actions {margin-top:0}
+#effektiviseringsanalys .fl-eff-reset {border-color:transparent;background:transparent}
+@media(max-width:850px) {
+  #effektiviseringsanalys .fl-eff-wizard {grid-template-columns:1fr}
+  #effektiviseringsanalys .fl-eff-journey {display:none}
+}
+@media(max-width:720px) {
+  #effektiviseringsanalys .fl-eff-report-overview {grid-template-columns:1fr}
+  #effektiviseringsanalys .fl-eff-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #effektiviseringsanalys .fl-eff-report-heading>div {flex-basis:100%}
+}
+@media(max-width:550px) {
+  #effektiviseringsanalys>.fl-eff-intro {padding:21px 18px;gap:14px}
+  #effektiviseringsanalys .fl-eff-intro-copy {flex-basis:100%}
+  #effektiviseringsanalys .fl-eff-intro-meta {display:flex;align-items:center;gap:9px;flex:1 1 auto;padding-left:0;border-left:0;border-top:1px solid #a5e5e835;padding-top:12px}
+  #effektiviseringsanalys .fl-eff-intro-meta strong {font-size:15px;white-space:nowrap}
+  #effektiviseringsanalys .fl-eff-intro-copy h2 {font-size:clamp(25px,6.6vw,34px)}
+  #effektiviseringsanalys .fl-eff-panel {padding:15px}
+  #effektiviseringsanalys .fl-eff-option {min-height:48px;font-size:13px}
+  #effektiviseringsanalys .fl-eff-metrics {gap:8px}
+  #effektiviseringsanalys .fl-eff-metric {padding:12px}
+  #effektiviseringsanalys .fl-eff-metric>strong {font-size:24px}
+  #effektiviseringsanalys .fl-eff-item-time {max-width:95px}
+  #effektiviseringsanalys .fl-eff-download {width:100%}
+  #effektiviseringsanalys #fl-eff-early-inquiry button {width:100%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #effektiviseringsanalys .fl-eff-option {transition:none}
+}

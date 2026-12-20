@@ -2,15 +2,192 @@
   'use strict';
   const root = document.getElementById('fl-eff-app');
   if (!root) return;
+  // Varje område har ett eget bedömningsspråk och konkreta förslag till mätning.
   const areas = [
-    {id:'admin',label:'Administration och registrering',action:'Kartlägg återkommande registreringar och överföringar mellan system.'},
-    {id:'ekonomi',label:'Ekonomi och fakturahantering',action:'Undersök digital tolkning, kontroll och konteringsförslag för underlag.'},
-    {id:'offert',label:'Offerter och kundförfrågningar',action:'Standardisera insamling av uppgifter och framtagning av pris- eller offertunderlag.'},
-    {id:'dokument',label:'Dokument och rapportering',action:'Undersök automatiserad sammanställning och dokumentkontroll från befintliga data.'},
-    {id:'kund',label:'Kundservice och kommunikation',action:'Kartlägg återkommande frågor, svar och uppföljningar som kan standardiseras.'},
-    {id:'planering',label:'Planering och samordning',action:'Undersök hur återkommande planering, påminnelser och statusuppföljning kan förenklas.'},
-    {id:'analys',label:'Dataanalys och uppföljning',action:'Undersök automatisk insamling, jämförelse och visualisering av återkommande nyckeltal.'},
-    {id:'annat',label:'Andra återkommande arbetsuppgifter',action:'Avgränsa ett återkommande arbetsmoment och mät dagens arbetsinsats.'}
+    {
+      id:'admin',label:'Administration och registrering',short:'administration och registrering',
+      patternText:{
+        high:'Likartade registreringar gör det rimligt att undersöka om fält och kontroller kan standardiseras.',
+        mixed:'Skilj de återkommande registreringsstegen från ärenden som behöver särskild hantering.',
+        low:'När administrativa ärenden skiljer sig mycket från varandra är vägledning mer relevant än helautomatisering.',
+        unknown:'Det är ännu oklart vilka administrativa moment som följer en gemensam rutin.'
+      },
+      digitalText:{
+        high:'Digitala register och filer kan användas som utgångspunkt, förutsatt att fält och behörigheter kan hanteras.',
+        mixed:'Informationen behöver samlas från både digitala och manuella källor innan dubbelregistrering kan bedömas.',
+        low:'Pappersblanketter och muntliga uppgifter gör ett enhetligt registreringsunderlag till första uppgiften.',
+        unknown:'Inventera vilka register, blanketter och system som informationen faktiskt finns i.'
+      },
+      pilot:'Testa förifyllnad och överföring av återkommande uppgifter mellan två befintliga system eller mallar.',
+      split:'Välj en typ av standardärende och avgränsa ifyllnad, dubblettkontroll och manuell avvikelsehantering.',
+      bridge:'Samla de obligatoriska fälten i en digital inmatningsmall; behåll en tydlig väg för undantag.',
+      paper:'Ersätt en ofta använd manuell blankett med ett strukturerat digitalt formulär.',
+      review:'Pröva en checklista som vägleder handläggaren och föreslår nästa steg utan att fatta beslut åt personen.',
+      map:'Följ ett vanligt ärende från inkommande uppgift till registrering och notera var informationen skrivs om.',
+      source:'Lista var ärendedata lagras, vem som får läsa uppgifterna och vilka fält som måste kontrolleras.',
+      metric:'Mät minuter per registrering, antal dubbelregistreringar och rättelser.'
+    },
+    {
+      id:'ekonomi',label:'Ekonomi och fakturahantering',short:'ekonomi och fakturahantering',
+      patternText:{
+        high:'En likartad hantering av ekonomiska underlag ger skäl att granska vilka kontrollsteg som kan förberedas automatiskt.',
+        mixed:'Fakturor med tydliga uppgifter kan följa ett standardflöde, medan avvikelser behöver särskild granskning.',
+        low:'Varierande konterings- och attestbeslut talar för beslutsstöd med ekonomisk kontroll före varje bokföring.',
+        unknown:'Kartlägg hur underlag faktiskt tas emot, kontrolleras, konteras och godkänns.'
+      },
+      digitalText:{
+        high:'Digitala fakturor och ekonomidata kan underlätta maskinell avläsning om kvalitet och åtkomst verifieras.',
+        mixed:'Skannade, digitala och manuella underlag behöver nå samma kontrollerade mottagningsflöde.',
+        low:'Pappersbaserade verifikationer behöver först tas emot i ett användbart digitalt format.',
+        unknown:'Det saknas information om fakturornas format, ekonomisystemets importmöjligheter och åtkomst.'
+      },
+      pilot:'Prova avläsning av en avgränsad fakturatyp, kontroll av obligatoriska uppgifter och konteringsförslag för manuell granskning.',
+      split:'Separera enkla underlag från kreditnotor, oklara projektkoder och andra avvikelser.',
+      bridge:'Inför ett gemensamt mottagningsformat för fakturor och kvitton med tydliga krav på läsbarhet.',
+      paper:'Digitalisera ett representativt urval verifikationer och kontrollera att belopp, datum och leverantör kan läsas korrekt.',
+      review:'Ge den ansvariga förslag på konto och kontrollpunkter, med dokumenterat godkännande före bokföring.',
+      map:'Följ en faktura från ankomst till attest och registrera vilka moment som kräver upprepade manuella kontroller.',
+      source:'Undersök vilka underlag ekonomisystemet kan exportera eller importera utan att kringgå attest eller behörighet.',
+      metric:'Mät handläggningstid per underlag och andelen förslag som behöver rättas före godkännande.'
+    },
+    {
+      id:'offert',label:'Offerter och kundförfrågningar',short:'offerter och kundförfrågningar',
+      patternText:{
+        high:'När liknande kundfrågor leder till samma offertsteg finns ett konkret skäl att pröva strukturerad behovsinsamling.',
+        mixed:'Standardiserbara produktval och mängduppgifter kan skiljas från kundunika villkor.',
+        low:'Kundanpassade förhandlingar och bedömningar gör ett komplett automatiskt offertbeslut olämpligt som första steg.',
+        unknown:'Det behövs en bild av vilka delar av en offert som återkommer mellan olika kundförfrågningar.'
+      },
+      digitalText:{
+        high:'Digitala prislistor, kunduppgifter och offertmallar ger möjlighet att undersöka ett sammanhängande underlag.',
+        mixed:'Förfrågningar som kommer via formulär, telefon och mejl behöver översättas till samma uppsättning uppgifter.',
+        low:'Muntliga behov och handskrivna mängder behöver dokumenteras konsekvent innan priser kan räknas fram digitalt.',
+        unknown:'Kontrollera var prisregler, mått och kundens krav dokumenteras samt vem som underhåller dem.'
+      },
+      pilot:'Bygg en avgränsad offertassistent för ett vanligt uppdrag som samlar obligatoriska kundval och tar fram ett granskningsbart offertunderlag.',
+      split:'Automatisera endast ett standardiserat delmoment, exempelvis mängdberäkning, och lämna specialpriser till ansvarig.',
+      bridge:'Använd ett gemensamt frågeformulär för krav, omfattning och mängder oavsett kontaktväg.',
+      paper:'Dokumentera en standardiserad offertförfrågan digitalt och kontrollera att de nödvändiga mått- och prisuppgifterna följer med.',
+      review:'Låt ett offertstöd samla krav och föreslå kalkylposter; låt säljaren avgöra pris, leverans och avtalsvillkor.',
+      map:'Följ en vanlig förfrågan till färdig offert och identifiera vilka kompletteringar som orsakar extra kontakt.',
+      source:'Kontrollera aktualiteten i prislistor, offertmallar och eventuella produkt- eller kundregister.',
+      metric:'Mät tid till komplett offertunderlag och hur många kompletteringar som krävs från kunden.'
+    },
+    {
+      id:'dokument',label:'Dokument och rapportering',short:'dokument och rapportering',
+      patternText:{
+        high:'Rapporter med samma disposition och återkommande nyckeluppgifter lämpar sig för en avgränsad mallbaserad undersökning.',
+        mixed:'Återkommande tabeller och rubriker kan hanteras separat från slutsatser som behöver författarens bedömning.',
+        low:'Unika rapporter behöver främst stöd med struktur och faktakontroll, inte automatiskt formulerade slutsatser.',
+        unknown:'Jämför ett urval dokument för att se vilka moment som faktiskt återkommer.'
+      },
+      digitalText:{
+        high:'Digitala källfiler kan göra det möjligt att återanvända information utan att kopiera den mellan dokument.',
+        mixed:'En kombination av filer och manuella anteckningar kräver en tydlig rutin för vad som får ingå i rapporten.',
+        low:'Om källorna främst är analoga behöver uppgifterna först samlas i ett spårbart digitalt underlag.',
+        unknown:'Identifiera var uppgifter till rapporterna hämtas och om källversionen kan följas upp.'
+      },
+      pilot:'Testa automatisk sammanställning av återkommande data i en befintlig rapportmall med källhänvisningar och manuell slutgranskning.',
+      split:'Automatisera ifyllnad av fasta tabeller och metadata, men behåll redaktionella bedömningar hos dokumentansvarig.',
+      bridge:'Definiera en gemensam källmall med obligatoriska värden och datum för manuellt inlämnad information.',
+      paper:'Digitalisera en återkommande rapportbilaga och kontrollera uppgifterna mot originalet.',
+      review:'Använd en dokumentchecklista för saknade avsnitt, felaktiga versioner och inkonsekventa uppgifter.',
+      map:'Jämför två eller flera versioner av en vanligt förekommande rapport för att hitta upprepade sammanställningssteg.',
+      source:'Förteckna dokumentmallar, källfiler och ansvarig för respektive uppgift.',
+      metric:'Mät sammanställningstid per rapport samt antal fel eller saknade uppgifter vid granskning.'
+    },
+    {
+      id:'kund',label:'Kundservice och kommunikation',short:'kundservice och kommunikation',
+      patternText:{
+        high:'Återkommande kundfrågor kan ge en tydlig ingång till att undersöka återanvändbara svar och vägledning.',
+        mixed:'Förutsägbara frågor kan hanteras i ett gemensamt flöde medan personliga ärenden handläggs separat.',
+        low:'Känsliga eller varierande kundärenden kräver individuell bedömning; sammanställning av rätt information är en bättre startpunkt.',
+        unknown:'Det saknas en kategorisering av vilka frågor kunderna ofta återkommer med.'
+      },
+      digitalText:{
+        high:'Digitala kundärenden och kunskapsunderlag kan ge spårbara källor för svar om de är aktuella.',
+        mixed:'Kontaktvägar som mejl, webbformulär och telefonsamtal behöver ha en gemensam struktur för ärendeinformation.',
+        low:'Muntlig information behöver nedtecknas och kvalitetssäkras innan den kan bli ett gemensamt kunskapsunderlag.',
+        unknown:'Ta reda på var aktuella svar, kontaktuppgifter och ärendehistorik finns.'
+      },
+      pilot:'Prova ett internt svarsstöd för ett avgränsat vanligt frågeområde, baserat på godkända källor med möjlighet att lämna över till en person.',
+      split:'Identifiera en enkel frågekategori som kan besvaras med fast information och låt avvikelser hanteras manuellt.',
+      bridge:'Samla svar, öppettider, villkor och eskaleringsvägar i en gemensam uppdateringsbar kunskapslista.',
+      paper:'Dokumentera återkommande muntliga frågor och faktagranskade svar i en sökbar digital kunskapsbas.',
+      review:'Ge medarbetaren ett förslag på relevant information och nästa åtgärd utan att automatiskt skicka svaret.',
+      map:'Kategorisera ett urval inkommande frågor efter ämne, upprepning och vilka som behöver personligt omdöme.',
+      source:'Identifiera vilken kanal och informationsägare som ansvarar för aktuella svar till kunden.',
+      metric:'Mät tid per besvarat ärende, andel korrekta svar och hur ofta mänsklig eskalering behövs.'
+    },
+    {
+      id:'planering',label:'Planering och samordning',short:'planering och samordning',
+      patternText:{
+        high:'Återkommande planeringscykler och uppföljningar gör fasta påminnelser och statusflöden intressanta att undersöka.',
+        mixed:'Rutiner som kan förberedas i förväg behöver skiljas från lägesberoende resursbeslut.',
+        low:'När prioriteringar förändras ofta bör planeringsstödet ge överblick utan att tilldela resurser automatiskt.',
+        unknown:'Kartlägg hur ofta planeringen upprepas och vilka planändringar som kräver manuella beslut.'
+      },
+      digitalText:{
+        high:'Digitala kalendrar och arbetslistor kan ge underlag för samordnade påminnelser efter att åtkomst och ansvar kontrollerats.',
+        mixed:'Status som finns i flera verktyg eller muntliga besked behöver samlas i en tillförlitlig planeringsvy.',
+        low:'Pappersscheman och informella besked behöver först få en gemensam digital statusstruktur.',
+        unknown:'Det är oklart vilka planeringsdata som finns, var de uppdateras och vem som ansvarar för dem.'
+      },
+      pilot:'Testa en samlad statusvy för en återkommande planeringsrutin som markerar förfallna aktiviteter och påminner ansvarig.',
+      split:'Avgränsa regelbundna avstämningar och påminnelser; behåll omprioritering och resurskonflikter hos planeringsansvarig.',
+      bridge:'Skapa en gemensam arbetslista med ansvarig, tidpunkt, status och rutin för uppdatering.',
+      paper:'För över ett återkommande arbetsschema till en gemensam digital lista med tydliga statusfält.',
+      review:'Pröva ett stöd som synliggör krockar, saknade besked och alternativa tider för mänsklig prioritering.',
+      map:'Följ en planeringscykel från inkommen aktivitet till bekräftad status och leta efter onödiga avstämningar.',
+      source:'Inventera kalendrar, uppgiftslistor och manuella statuskanaler samt vem som håller dem aktuella.',
+      metric:'Mät samordningstid per planeringscykel och antal missade eller sena uppföljningar.'
+    },
+    {
+      id:'analys',label:'Dataanalys och uppföljning',short:'dataanalys och uppföljning',
+      patternText:{
+        high:'När samma nyckeltal tas fram återkommande finns det skäl att undersöka automatiserad datainsamling och jämförelse.',
+        mixed:'Fasta indikatorer kan beräknas på samma sätt, medan avvikande utfall behöver en analytikers tolkning.',
+        low:'Utforskande analyser med olika frågeställningar behöver ett flexibelt underlag snarare än en låst automatisk slutsats.',
+        unknown:'Fastställ vilka mått, perioder och jämförelser som faktiskt återkommer i uppföljningen.'
+      },
+      digitalText:{
+        high:'Digitala datakällor kan ge ett återanvändbart analysunderlag om definitioner, tidsstämplar och datakvalitet stämmer.',
+        mixed:'Filer, manuella värden och systemdata behöver först sammanföras med samma definitioner och tidsperioder.',
+        low:'Manuellt insamlade nyckeltal behöver dokumenteras strukturerat med spårbar källa innan beräkningar kan automatiseras.',
+        unknown:'Identifiera var mätvärden och nyckeltal hämtas, vilka definitionsskillnader som finns och hur data kontrolleras.'
+      },
+      pilot:'Välj ett återkommande nyckeltal och testa automatiserad hämtning, beräkning och visualisering mot ett verifierat referensutfall.',
+      split:'Automatisera ett stabilt beräkningssteg, och lämna avvikelseutredning och verksamhetsbedömning till analysansvarig.',
+      bridge:'Samla källvärden i en standardiserad datamall med enhet, period och källa för varje värde.',
+      paper:'Skapa en strukturerad digital registrering för ett nyckeltal och jämför värdena med originalunderlaget.',
+      review:'Presentera avvikelser och källvärden med spårbarhet så att ansvarig kan tolka dem innan åtgärd föreslås.',
+      map:'Följ ett återkommande nyckeltal från datakälla till slutsats och markera var manuell bearbetning behövs.',
+      source:'Dokumentera källsystem, exportmöjligheter, definitioner och kvalitetskontroller för ett avgränsat mått.',
+      metric:'Mät analystid per uppföljning samt avvikelser mot det verifierade referensutfallet.'
+    },
+    {
+      id:'annat',label:'Andra återkommande arbetsuppgifter',short:'det övriga valda arbetsområdet',
+      patternText:{
+        high:'Ett återkommande mönster inom det övriga området kan vara en startpunkt när ett konkret arbetsmoment har avgränsats.',
+        mixed:'Välj de steg som upprepas och skilj dem från de delar där utförandet förändras från gång till gång.',
+        low:'Det varierande övriga arbetet behöver beskrivas utifrån enskilda situationer innan ett automatiserat flöde väljs.',
+        unknown:'Det saknas en avgränsning av vilka andra arbetsmoment som har gemensamma steg.'
+      },
+      digitalText:{
+        high:'Tillgängliga digitala uppgifter behöver kopplas till ett tydligt definierat arbetsmoment och resultat.',
+        mixed:'Både manuella och digitala uppgifter behöver beskrivas för att se var ett gemensamt underlag kan införas.',
+        low:'För ett analogt arbetsflöde är ett första användbart digitalt underlag viktigare än själva automatiseringen.',
+        unknown:'Identifiera vilka uppgifter som behövs, på vilket sätt de samlas in och om de går att läsa digitalt.'
+      },
+      pilot:'Välj ett namngivet återkommande moment med tydliga indata och utdata och pröva en liten digital funktion mot verkliga exempel.',
+      split:'Avgränsa det övriga arbetsområdets mest regelstyrda del och behåll manuell kontroll av undantag.',
+      bridge:'Skapa en enkel mall för arbetsmomentets nödvändiga indata, oberoende av hur de tidigare samlades in.',
+      paper:'Dokumentera ett konkret manuellt moment digitalt och kontrollera att inga viktiga uppgifter försvinner.',
+      review:'Testa en digital checklista eller ett beslutsunderlag för ett tydligt avgränsat moment med krav på mänsklig kontroll.',
+      map:'Beskriv ett vanligt arbetsmoment från start till klart resultat, inklusive vilka steg som faktiskt upprepas.',
+      source:'Identifiera indata, utdata, ansvarig och var de underlag som arbetet kräver finns.',
+      metric:'Mät faktisk tid per tillfälle och antalet fel eller omarbetningar för det avgränsade momentet.'
+    }
   ];
   const patterns = [
     ['high','I stort sett samma steg varje gång'],['mixed','Vissa steg är återkommande, andra varierar'],['low','Arbetet varierar mycket och kräver individuell bedömning'],['unknown','Vet inte']
@@ -22,10 +199,11 @@
   const peopleOptions = [['1','1 person'],['2','2 personer'],['5','ca 5 personer'],['10','ca 10 personer'],['20','ca 20 personer'],['custom','Ange annat antal'],['unknown','Vet inte']];
   // Besökarens hypotetiska scenario påverkar aldrig den kvalitativa bedömningen.
   const referenceHours = 40;
-  const titles = ['Omfattning','Arbetsområden','Tidsåtgång','Arbetssätt','Digitala underlag','Frivilligt räkneexempel'];
+  const titles = ['Omfattning','Arbetsområden','Tidsåtgång','Arbetssätt','Digitala underlag','Räkneexempel'];
   const initial = () => ({step:0,people:'',customPeople:'',areas:[],times:{},custom:{},timeConfirmed:false,pattern:'',patternAreas:{},digital:'',digitalAreas:{},rate:'unknown',customRate:'',weeks:44,examplePercent:50,exampleTouched:false});
   let state = initial(), lastResult = null;
   const fmt = (n,dec=1) => new Intl.NumberFormat('sv-SE',{maximumFractionDigits:dec}).format(n);
+  const exact = n => String(n).replace('.',',');
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const lookup = (arr,key) => arr.find(x=>x[0]===key)?.[1] || 'Ej angivet';
   const chosen = () => areas.filter(a=>state.areas.includes(a.id));
@@ -64,28 +242,61 @@
     if(el)el.innerHTML=scopeInfo(timeScope());
   }
   function areaAnswer(kind,id){return (chosen().length>1?state[kind+'Areas'][id]:'')||state[kind]||'unknown';}
+  // Kvalitativ klassificering; inga procentsatser eller besparingar härleds ur svaren.
   function assessArea(a){
     const base=readTime(a.id),pattern=areaAnswer('pattern',a.id),digitalState=areaAnswer('digital',a.id);
-    let status,reason,action=a.action,priority=0;
+    let status,action,priority=0,kind;
+    const evidence=a.patternText[pattern]+' '+a.digitalText[digitalState];
     if(base===0){
-      status='Låg aktuell prioritet';reason='Ni har angett att arbetet inte tar någon manuell tid inom detta område.';
-      action='Undersök andra arbetsområden först, eller komplettera tidsuppskattningen om den inte stämmer.';
+      status='Ingen angiven arbetsinsats';kind='zero';
+      action='Ingen pilot föreslås i detta område så länge den angivna manuella tidsåtgången är noll. '+a.map;
     }else if(pattern==='unknown'||digitalState==='unknown'){
-      status='Komplettera underlaget';reason='Arbetsgången eller tillgången till digital information är ännu inte tillräckligt känd.';
-      action='Beskriv ett vanligt arbetsmoment och vilka underlag som behövs.';
+      status='Komplettera underlaget';kind='missing';
+      action=(pattern==='unknown'?a.map:'')+(pattern==='unknown'&&digitalState==='unknown'?' ':'')+(digitalState==='unknown'?a.source:'');
+      if(pattern==='low')action+=' '+a.review;
+      if(digitalState==='low')action+=' '+a.paper;
     }else if(pattern==='low'){
-      status='Kartlägg först';reason='Arbetet varierar och kräver individuell bedömning. En del steg kan ändå vara möjliga att förenkla.';
-      action='Avgränsa de återkommande delmomenten. Pröva beslutsstöd där en människa fortfarande granskar och fattar beslut.';
+      status='Undersök beslutsstöd';kind='variant';
+      action=(digitalState==='low'?a.paper+' ':digitalState==='mixed'?a.bridge+' ':'')+a.review;
     }else if(digitalState==='low'){
-      status='Förbered underlagen';reason='Informationen behöver först bli tillgänglig digitalt för att möjligheterna ska kunna undersökas närmare.';
-      action='Börja med att strukturera underlagen och identifiera vilken information som kan digitaliseras.';
+      status='Förbered digitala underlag';kind='prepare';
+      action=a.paper+' '+(pattern==='mixed'?a.split:a.bridge);
     }else{
       priority=pattern==='high'&&digitalState==='high'?2:1;
-      status=priority===2?'Värt att undersöka först':'Värt att undersöka';
-      reason=priority===2?'Återkommande arbetssteg och digitala underlag gör området intressant att undersöka närmare.':'Återkommande delar av arbetet kan vara intressanta att förenkla, men variationen eller underlagen behöver undersökas.';
-      if(base===null)reason+=' Tidsunderlag saknas.';
+      kind=priority===2?'ready':'partial';
+      status=priority===2?'Värt att undersöka först':'Avgränsa arbetsflödet';
+      if(pattern==='high'&&digitalState==='high')action=a.pilot;
+      else if(pattern==='high')action=a.bridge+' '+a.pilot;
+      else if(digitalState==='high')action=a.split;
+      else action=a.bridge+' '+a.split;
     }
-    return {...a,base,pattern,digital:digitalState,priority,status,reason,action};
+    const timeEvidence=base===null?'Tidsåtgången är inte uppskattad; samla in ett representativt tidsunderlag före en pilot.':base===0?'Ingen manuell tid har angetts för området.':'';
+    const reason=[timeEvidence,evidence].filter(Boolean).join(' ');
+    return {...a,base,pattern,digital:digitalState,priority,kind,status,reason,action};
+  }
+  function overview(r){
+    const a=r.candidates[0]||r.rows.find(x=>x.base!==0)||r.rows[0];
+    const missing=r.rows.filter(x=>x.base===null);
+    if(!a)return {title:'Välj arbetsområde',text:'Det finns inget arbetsområde att bedöma.'};
+    const scope=r.people===null?'Antal berörda personer saknas.':r.people===1?'Analysen avser en person.':'Analysen avser '+fmt(r.people,0)+' personer.';
+    let title,text;
+    if(r.rows.every(x=>x.base===0)){
+      title='Välj ett arbetsmoment med faktisk tidsåtgång';
+      text='De valda arbetsområdena har sammanlagt noll angivna manuella timmar. Innan en åtgärd prioriteras behöver tidsuppskattningen för '+a.short+' kontrolleras. '+scope;
+    }else if(r.candidates.length){
+      title=a.base===null?'Mät först inom '+a.short:'Börja undersöka '+a.short;
+      const duration=a.base===null?'Tidsåtgången behöver mätas för att kunna bedöma omfattningen.':'Ni har uppskattat '+exact(a.base)+' timmar per vecka inom det området.';
+      const why=a.kind==='ready'?'Kombinationen av en återkommande arbetsgång och digitala underlag ger en tydlig ingång till en avgränsad undersökning.':'Det finns delmoment att undersöka, men avgränsning och underlag behöver kvalitetssäkras.';
+      text=duration+' '+why+(r.candidates.length>1?' Därefter är '+r.candidates[1].short+' nästa område i prioriteringen.':'')+' '+scope;
+    }else{
+      const titles={missing:'Komplettera underlaget inom ',variant:'Avgränsa ',prepare:'Förbered underlagen för ',zero:'Kontrollera tidsuppskattningen för '};
+      title=(titles[a.kind]||'Kartlägg ')+a.short;
+      const duration=a.base===null?'Det saknas en uppskattad arbetsinsats.':'Den angivna arbetsinsatsen är '+exact(a.base)+' timmar per vecka.';
+      const why={missing:'Förutsättningarna är för osäkra för att prioritera en digital funktion ännu.',variant:'Arbetsflödet kräver individuell bedömning; börja med att avgränsa vilka steg som får förenklas.',prepare:'Tillgången till användbara digitala underlag begränsar nästa steg.',zero:'En faktisk arbetsinsats behöver bekräftas.'};
+      text=duration+' '+why[a.kind]+' '+scope;
+    }
+    if(missing.length&&missing.length<r.rows.length)text+=' Tidsunderlag saknas för '+missing.map(x=>x.short).join(', ')+'.';
+    return {title,text,lead:a};
   }
   function calculate(){
     const scope=timeScope();
@@ -115,8 +326,8 @@
   }
   function contents(){
     switch(state.step){
-      case 0:return question('Hur många personer utför arbetsuppgifterna?','Ange ungefär hur många personer som tillsammans utför arbetsuppgifterna ni vill undersöka. Antalet används för att rimlighetskontrollera tidsuppskattningen.',list('people',peopleOptions,state.people)+(state.people==='custom'?'<label class="fl-eff-custom">Antal personer <input type="number" min="1" max="100000" step="1" name="customPeople" value="'+esc(state.customPeople)+'" inputmode="numeric" required></label>':'')+'<p class="fl-eff-disclaimer">40 timmar per person och vecka används enbart som en heltidsreferens. Deltid, övertid och olika arbetstider kan påverka jämförelsen.</p>');
-      case 1:return question('Vilka arbetsuppgifter tar tid i er verksamhet?','Välj ett eller flera områden ni vill undersöka.', '<div class="fl-eff-options">'+areas.map(a=>option('area',a.id,a.label,state.areas.includes(a.id),'checkbox')).join('')+'</div>');
+      case 0:return question('Hur många personer utför arbetsuppgifterna?','Ange hur många personer som tillsammans utför de arbetsuppgifter ni vill undersöka. Antalet används för att kontrollera tidsuppskattningen.',list('people',peopleOptions,state.people)+(state.people==='custom'?'<label class="fl-eff-custom">Antal personer <input type="number" min="1" max="100000" step="1" name="customPeople" value="'+esc(state.customPeople)+'" inputmode="numeric" required></label>':'')+'<p class="fl-eff-disclaimer">40 timmar per person och vecka används enbart som en heltidsreferens. Deltid, övertid och olika arbetstider kan påverka jämförelsen.</p>');
+      case 1:return question('Vilka arbetsuppgifter tar tid i er verksamhet?','Välj de områden där ni vill kartlägga manuellt arbete. Ni kan undersöka flera samtidigt.', '<div class="fl-eff-options">'+areas.map(a=>option('area',a.id,a.label,state.areas.includes(a.id),'checkbox')).join('')+'</div>');
       case 2:return question('Hur mycket manuell arbetstid går åt per vecka?','Uppskatta arbetstiden för alla personer som omfattas av analysen, tillsammans. Räkna samma arbetsmoment endast inom ett område.',chosen().map(a=>'<fieldset class="fl-eff-fieldset"><legend>'+esc(a.label)+'</legend>'+list('time-'+a.id,timeOptions,state.times[a.id],true)+(state.times[a.id]==='custom'?'<label class="fl-eff-custom">Timmar per vecka <input type="number" min="0" max="100000" step="any" name="custom-'+a.id+'" value="'+esc(state.custom[a.id]??'')+'" inputmode="decimal" required></label>':'')+'</fieldset>').join('')+'<div id="fl-eff-time-scope" aria-live="polite">'+scopeInfo(timeScope())+'</div>');
       case 3:return question('Hur lika ser arbetsgången ut från gång till gång?','Tänk på vilka steg ni utför när arbetet återkommer. Följer ni samma rutiner, används liknande underlag och uppstår samma typ av resultat?',list('pattern',patterns,state.pattern)+areaOverrides('pattern',patterns));
       case 4:return question('Hur tillgängliga är era digitala underlag?','Tänk på den information ni behöver för arbetet, exempelvis order, dokument, fakturor, mejl eller data. Finns den tillgänglig digitalt?',list('digital',digital,state.digital)+areaOverrides('digital',digital));
@@ -156,31 +367,93 @@
     if(preview)preview.textContent=summary(r);
   }
   function summary(r){
-    const lines=['UNDERLAG: FÖRSTA EFFEKTIVISERINGSINSIKTER','Inledande orientering utifrån företagets egna svar. Inte en fullständig effektiviseringsanalys.','Omfattning: '+(r.people===null?'Antal personer ej angivet':fmt(r.people,0)+' personer')];
-    lines.push('Uppskattad sammanlagd arbetstid inom valda arbetsområden: '+(r.known?fmt(r.total)+' tim/v':'Ej angiven')+' ('+r.known+' av '+r.rows.length+' områden)');
-    if(r.people!==null)lines.push((r.known?'Genomsnitt per person: '+fmt(r.perPerson)+' tim/v. ':'')+'Heltidsreferens: '+fmt(r.capacity,0)+' tim/v (40 tim/person).'+(r.exceeds?' Angiven tid överstiger referensen. Besökaren har bekräftat tidsuppskattningen.':''));
+    const lead=overview(r);
+    const lines=[
+      'FUNKTIONLAB | EFFEKTIVISERINGSANALYS',
+      'Första insikter utifrån företagets egna svar. Ingen verifierad besparingsprognos.',
+      '',
+      lead.title,lead.text,
+      '',
+      'OMFATTNING',
+      'Berörda personer: '+(r.people===null?'Ej angivet':fmt(r.people,0)),
+      'Sammanlagd angiven arbetstid: '+(r.known?fmt(r.total,2)+' tim/vecka':'Ej angiven')+' ('+r.known+' av '+r.rows.length+' områden)',
+      'Områden att undersöka närmare: '+r.candidates.length+' av '+r.rows.length
+    ];
+    if(r.people!==null)lines.push((r.known?'Genomsnitt per person: '+fmt(r.perPerson,2)+' tim/vecka. ':'')+'Heltidsreferens: '+fmt(r.capacity,0)+' tim/vecka (40 tim/person).'+(r.exceeds?' Tidsuppskattningen överstiger referensen och har bekräftats av besökaren.':''));
+    lines.push('','ARBETSMOMENT OCH FÖRUTSÄTTNINGAR');
     for(const a of r.rows){
-      lines.push('- '+a.label+': '+(a.base===null?'Tid ej angiven':fmt(a.base)+' tim/v')+' | '+a.status+'\n  Arbetsgång: '+lookup(patterns,a.pattern)+'\n  Digitala underlag: '+lookup(digital,a.digital)+'\n  Första indikation: '+a.reason+'\n  Förslag: '+a.action);
+      lines.push(a.label+' | '+a.status,
+        'Angiven arbetstid: '+(a.base===null?'Ej angiven':exact(a.base)+' tim/vecka'),
+        'Arbetsgång: '+lookup(patterns,a.pattern),
+        'Digitala underlag: '+lookup(digital,a.digital),
+        'Bedömning: '+a.reason,
+        'Föreslagen undersökning: '+a.action,
+        'Mätpunkt: '+a.metric,'');
     }
-    lines.push('Områden att undersöka närmare: '+r.candidates.length+' av '+r.rows.length+'.');
+    lines.push('RÄKNEFÖRUTSÄTTNINGAR',
+      'Arbetsveckor: '+r.weeks+'; intern timkostnad: '+(r.rate===null?'Ej angiven':exact(r.rate)+' kr/tim')+'.');
+    if(!r.exampleAreas.length)lines.push('Inget räkneexempel: tidsunderlag inom undersökningsbara arbetsområden saknas.');
+    else if(!r.exampleTouched)lines.push('Inget eget antagande om minskad arbetstid har valts.');
     lines.push(...exampleText(r));
-    lines.push('Nästa steg: kartlägg faktiska arbetsmoment, tidsåtgång, system och kvalitetskrav innan en lösning eller tidsvinst bedöms.');
+    lines.push('','AVGRÄNSNING','Fördjupad kartläggning och verifiering av faktisk arbetsinsats, system och kvalitetskrav behövs före beslut om en digital lösning.');
     return lines.join('\n');
   }
+  const shortPattern={high:'Återkommande arbetsgång',mixed:'Delvis återkommande',low:'Individuell arbetsgång',unknown:'Arbetsgång okänd'};
+  const shortDigital={high:'Digitala underlag',mixed:'Blandade underlag',low:'Främst analoga underlag',unknown:'Underlag okända'};
+  function itemHtml(a,r,i){
+    const time=a.base===null?'Tid ej angiven':exact(a.base)+' tim/v';
+    const share=a.base===null||r.total<=0?null:Math.max(0,Math.min(100,a.base/r.total*100));
+    const chart=share===null?'':'<div class="fl-eff-time-track" role="img" aria-label="'+esc(fmt(share,1))+' procent av sammanlagd angiven arbetstid"><i style="width:'+share+'%"></i></div>';
+    return '<article class="fl-eff-result-item fl-eff-result-'+esc(a.kind)+'">'+
+      '<header><div class="fl-eff-result-heading"><span class="fl-eff-item-status '+(a.priority>0?'ready':'pending')+'">'+esc(a.status)+'</span><h5>'+esc(a.label)+'</h5></div><div class="fl-eff-item-time">'+esc(time)+chart+'</div></header>'+
+      '<div class="fl-eff-result-context"><span>'+esc(shortPattern[a.pattern])+'</span><span>'+esc(shortDigital[a.digital])+'</span></div>'+
+      '<p class="fl-eff-area-reason">'+esc(a.reason)+'</p>'+
+      '<div class="fl-eff-action-block"><strong>Att undersöka</strong><p>'+esc(a.action)+'</p></div>'+
+      '<div class="fl-eff-measure"><strong>Verifiera nyttan</strong><p>'+esc(a.metric)+'</p></div></article>';
+  }
   function resultHtml(r){
-    const scopeCaption=(r.people!==null?fmt(r.people,0)+' '+(r.people===1?'person omfattas. ':'personer omfattas. ')+(r.known?'Ca '+fmt(r.perPerson)+' tim/person och vecka i genomsnitt. ':''):'Antal personer saknas. ')+r.known+' av '+r.rows.length+' områden har tidsunderlag.';
-    const scopeAlert=r.exceeds?'<div class="fl-eff-scope-warning"><strong>Osäker tidsuppskattning</strong><p>Er angivna tid överstiger heltidsreferensen på '+esc(fmt(r.capacity,0))+' timmar per vecka. Ni har bekräftat uppskattningen; kontrollera den innan underlaget används.</p></div>':r.near?'<p class="fl-eff-note">Angiven tid utgör en stor del av gruppens heltidsreferens. Undvik dubbelräkning av arbetsmoment.</p>':'';
-    const insight=r.candidates.length?'Utifrån era svar kan '+(r.candidates.length===1?'ett arbetsområde':r.candidates.length+' arbetsområden')+' vara särskilt intressanta att titta närmare på. Börja gärna med '+r.candidates[0].label.toLowerCase()+'.':'Era svar visar att det behövs mer kartläggning innan ett område kan prioriteras. Se förslagen nedan.';
-    const example=exampleHtml(r);
-    return '<div class="fl-eff-result"><div><h3 id="fl-eff-question" class="fl-eff-question" tabindex="-1">Era första effektiviseringsinsikter</h3><p class="fl-eff-help">En inledande orientering utifrån era egna svar. Den ger idéer om vad ni kan undersöka närmare, men fastställer inte hur mycket tid eller pengar ni kan spara.</p></div>'+scopeAlert+'<div class="fl-eff-metrics"><div class="fl-eff-metric"><span>Angiven manuell arbetstid</span><strong>'+(r.known?esc(fmt(r.total))+' tim/v':'Ej angiven')+'</strong><small>Sammanlagt inom valda arbetsområden</small></div><div class="fl-eff-metric"><span>Områden att undersöka närmare</span><strong>'+r.candidates.length+' av '+r.rows.length+'</strong><small>Utifrån arbetsgång och digitala underlag</small></div></div><p class="fl-eff-scope-caption">'+esc(scopeCaption)+'</p><div class="fl-eff-insight"><h4>En möjlig startpunkt</h4><p>'+esc(insight)+'</p></div><div><h4>Idéer för er verksamhet</h4><div class="fl-eff-result-list">'+r.rows.map(a=>'<div class="fl-eff-result-item"><header><span>'+esc(a.label)+'</span></header><div class="fl-eff-area-meta"><span class="fl-eff-area-status '+(a.priority>0?'ready':'pending')+'">'+esc(a.status)+'</span><span>Angiven tid: '+esc(a.base===null?'saknas':fmt(a.base)+' tim/v')+'</span></div><p>'+esc(a.reason)+'</p><p><strong>Att undersöka:</strong> '+esc(a.action)+'</p></div>').join('')+'</div></div>'+example+'<details class="fl-eff-method"><summary>Vad grundar sig bedömningen på?</summary><p>Bedömningen utgår från era egna uppgifter om arbetsgång, digitala underlag och tidsåtgång. Återkommande steg och digital information kan ge anledning att undersöka ett område närmare. Svaren räcker inte för att avgöra om en viss lösning är genomförbar eller lönsam.</p><p>En fördjupad effektiviseringsanalys kräver kartläggning av arbetsmoment, system, kvalitetskrav och faktisk arbetsinsats. Eventuell tidsvinst behöver sedan mätas och verifieras.</p></details><div class="fl-eff-contact"><h3>Vill ni undersöka en av idéerna närmare?</h3><p>Skicka era svar och första insikter till FunktionLab. En första bedömning av era behov ligger till grund för ett individuellt prisförslag för en eventuell fördjupad analys.</p><button class="fl-eff-button primary" type="button" data-eff-action="contact">Skicka förfrågan</button><div id="fl-eff-contact-form-wrap" hidden></div></div><div class="fl-eff-actions"><button type="button" class="fl-eff-button" data-eff-action="back">← Ändra svar</button><button type="button" class="fl-eff-button" data-eff-action="reset">Starta om analysen</button></div></div>';
+    const lead=overview(r);
+    const scopeCaption=(r.people!==null?fmt(r.people,0)+' '+(r.people===1?'person omfattas. ':'personer omfattas. ')+(r.known?'Ca '+fmt(r.perPerson,2)+' tim/person och vecka i genomsnitt. ':''):'Antal personer saknas. ')+r.known+' av '+r.rows.length+' områden har tidsunderlag.';
+    const scopeAlert=r.exceeds?'<div class="fl-eff-scope-warning"><strong>Kontrollera omfattningen före beslut</strong><p>Ni har bekräftat den angivna tiden, som överstiger heltidsreferensen på '+esc(fmt(r.capacity,0))+' timmar per vecka. Verifiera den innan underlaget används.</p></div>':r.near?'<p class="fl-eff-note">Angiven tid utgör en stor del av gruppens heltidsreferens. Undvik att räkna samma arbetsmoment flera gånger.</p>':'';
+    const example=exampleHtml(r)||'<div class="fl-eff-example-empty"><h4>Räkneexempel</h4><p>Inga positiva, angivna timmar finns inom de områden som kan undersökas närmare. Ett hypotetiskt räkneexempel kan därför inte visas.</p></div>';
+    const time=r.known?esc(showHours(r.total,2))+' <span class="fl-eff-unit">tim/v</span>':'Ej angiven';
+    const method='<details class="fl-eff-method"><summary>Så har bedömningen gjorts</summary><p>Resultatet bygger på era svar om arbetsgång, digitala underlag och tidsåtgång. Återkommande arbete med digitala underlag prioriteras för vidare undersökning; varierande arbete och bristfälliga underlag kräver andra förberedelser. Vid lika kvalitativ prioritet sorteras områden efter angiven tid. Noll angiven tid prioriteras inte. Uppskattningarna fastställer inte genomförbarhet eller besparing.</p><p>Valda räkneförutsättningar: '+esc(r.weeks)+' arbetsveckor per år och '+(r.rate===null?'ingen angiven timkostnad':esc(exact(r.rate))+' kr/tim')+'. Verifiera verkliga arbetsmoment och kvalitetskrav innan en lösning tas fram.</p></details>';
+    return '<div class="fl-eff-result">'+
+      '<div class="fl-eff-report-heading"><div><span class="fl-eff-report-kicker">ER ANALYS</span><h3 id="fl-eff-question" class="fl-eff-question" tabindex="-1">Era första effektiviseringsinsikter</h3><p class="fl-eff-help">Ett individuellt underlag baserat på era svar. Inga tidsvinster eller kostnadsbesparingar har verifierats.</p></div><button type="button" class="fl-eff-button fl-eff-download" data-eff-action="download">Spara underlag (.txt) ↓</button></div>'+
+      '<div class="fl-eff-report-overview"><div class="fl-eff-insight"><span class="fl-eff-insight-label">Föreslagen startpunkt</span><h4>'+esc(lead.title)+'</h4><p>'+esc(lead.text)+'</p></div>'+
+      '<div class="fl-eff-metrics"><div class="fl-eff-metric"><span>Angiven manuell arbetstid</span><strong>'+time+'</strong><small>Sammanlagt för valda områden</small></div><div class="fl-eff-metric"><span>Områden att undersöka närmare</span><strong>'+r.candidates.length+' <span class="fl-eff-unit">av '+r.rows.length+'</span></strong><small>Utifrån arbetsgång och underlag</small></div></div></div>'+
+      '<p class="fl-eff-scope-caption">'+esc(scopeCaption)+'</p>'+scopeAlert+
+      '<section class="fl-eff-result-areas"><div class="fl-eff-area-section-head"><h4>Bedömning per arbetsområde</h4><p>Detaljerade förslag och mätpunkter, prioriterade utifrån era förutsättningar.'+(r.total>0?' Staplarna visar andelar av den angivna arbetstiden, inte möjliga besparingar.':'')+'</p></div><div class="fl-eff-result-list">'+r.rows.map((a,i)=>itemHtml(a,r,i)).join('')+'</div></section>'+
+      example+method+
+      '<div class="fl-eff-contact"><h3>Ta nästa steg med FunktionLab</h3><p>Skicka underlaget för en första bedömning av möjligheterna inom ert företag. Prisförslag anpassas efter uppdragets omfattning.</p><button class="fl-eff-button primary" type="button" data-eff-action="contact">Skicka förfrågan</button><div id="fl-eff-contact-form-wrap" hidden></div></div>'+
+      '<div class="fl-eff-actions fl-eff-result-actions"><button type="button" class="fl-eff-button" data-eff-action="back">← Ändra svar</button><button type="button" class="fl-eff-button fl-eff-reset" data-eff-action="reset">Starta om analysen</button></div></div>';
+  }
+  function journey(){
+    return '<aside class="fl-eff-journey" aria-label="Analysens frågor"><div class="fl-eff-journey-heading"><strong>Analyssteg</strong></div><ol>'+
+      titles.map((title,i)=>{
+        const inner='<span class="fl-eff-step-number">'+(i<state.step?'✓':i+1)+'</span><span>'+esc(title)+'</span>';
+        return '<li class="'+(i===state.step?'active':i<state.step?'done':'upcoming')+'" '+(i===state.step?'aria-current="step"':'')+'>'+(i<state.step?'<button type="button" data-eff-action="goto" data-step="'+i+'">'+inner+'</button>':'<div>'+inner+'</div>')+'</li>';
+      }).join('')+'</ol></aside>';
   }
   function render(focus=false){
-    root.innerHTML=state.step<titles.length?'<div class="fl-eff-panel">'+progress()+'<form id="fl-eff-question-form">'+contents()+'<p class="fl-eff-error" role="alert" hidden></p><div class="fl-eff-actions">'+(state.step?'<button type="button" class="fl-eff-button" data-eff-action="back">← Tillbaka</button>':'<span></span>')+'<button type="submit" class="fl-eff-button primary">'+(state.step===titles.length-1?'Visa era första insikter':'Nästa fråga')+' →</button></div></form></div>':'<div class="fl-eff-panel">'+resultHtml(lastResult=calculate())+'</div>';
+    const isResult=state.step>=titles.length;
+    const earlyInquiry=document.getElementById('fl-eff-early-inquiry');
+    if(earlyInquiry)earlyInquiry.hidden=isResult;
+    root.innerHTML=!isResult?'<div class="fl-eff-wizard">'+journey()+'<div class="fl-eff-panel fl-eff-question-panel">'+progress()+'<form id="fl-eff-question-form">'+contents()+'<p class="fl-eff-error" role="alert" hidden></p><div class="fl-eff-actions">'+(state.step?'<button type="button" class="fl-eff-button" data-eff-action="back">← Tillbaka</button>':'<span></span>')+'<button type="submit" class="fl-eff-button primary">'+(state.step===titles.length-1?'Visa era första insikter':'Nästa fråga')+' →</button></div></form></div></div>':'<div class="fl-eff-panel fl-eff-report-panel">'+resultHtml(lastResult=calculate())+'</div>';
     if(focus){
       const heading=root.querySelector('#fl-eff-question');
       heading?.focus({preventScroll:true});
-      const rect=root.getBoundingClientRect(); if(rect.top<0||rect.top>innerHeight*.65)root.scrollIntoView({block:'start',behavior:'auto'});
+      const rect=root.getBoundingClientRect();
+      if(rect.top<96||rect.top>innerHeight*.65)root.scrollIntoView({block:'start',behavior:'auto'});
     }
+  }
+  function downloadReport(){
+    if(!lastResult)return;
+    const file=new Blob([summary(lastResult)],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(file),link=document.createElement('a');
+    link.href=url;link.download='FunktionLab-effektiviseringsanalys.txt';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   function error(message){
     const e=root.querySelector('.fl-eff-error');
@@ -200,6 +473,8 @@
   }
   root.addEventListener('change',e=>{
     const f=e.target,name=f.name||'',value=f.value;
+    // Ett tidigare räkneantagande ska inte följa med om analysförutsättningarna ändras.
+    if(name==='people'||name==='area'||name.startsWith('time-')||name==='pattern'||name==='digital'||name.startsWith('patternArea-')||name.startsWith('digitalArea-')||name==='rate'||name==='weeks'){state.exampleTouched=false;state.examplePercent=50;}
     if(name==='people'){
       const prev=state.people;state.people=value;state.timeConfirmed=false;
       if(value==='custom'||prev==='custom'){render();root.querySelector(value==='custom'?'[name="customPeople"]':'[name="people"]:checked')?.focus({preventScroll:true});}
@@ -225,6 +500,7 @@
   root.addEventListener('input',e=>{
     const f=e.target,name=f.name||'';
     if(name==='examplePercent'){updateExample(f);return;}
+    if(name.startsWith('custom-')||name==='customPeople'||name==='customRate'){state.exampleTouched=false;state.examplePercent=50;}
     if(name.startsWith('custom-')){state.custom[name.slice(7)]=f.value;state.timeConfirmed=false;updateScope();}
     else if(name==='customPeople'){state.customPeople=f.value;state.timeConfirmed=false;}
     else if(name==='customRate')state.customRate=f.value;
@@ -233,6 +509,8 @@
     const b=e.target.closest('[data-eff-action]');if(!b)return;
     const action=b.dataset.effAction;
     if(action==='back'){state.step=Math.max(0,state.step-1);render(true);}
+    else if(action==='goto'){const step=Number(b.dataset.step);if(Number.isInteger(step)&&step>=0&&step<state.step&&step<titles.length){state.step=step;render(true);}}
+    else if(action==='download'){downloadReport();}
     else if(action==='reset'){state=initial();lastResult=null;render(true);}
     else if(action==='contact'){
       const wrap=root.querySelector('#fl-eff-contact-form-wrap');
