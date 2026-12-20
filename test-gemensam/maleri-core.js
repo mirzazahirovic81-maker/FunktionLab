@@ -200,7 +200,7 @@ function calculate(){
  $('liveFloorArea').textContent='Golvyta: '+g.ceiling.toLocaleString('sv-SE',{maximumFractionDigits:1})+' m²';
  renderInterior(g);renderFacade(fl,fw,fh,fd,fn,facadeArea,roofType);
  $('liveFacadeArea').textContent=facadeArea.toLocaleString('sv-SE',{maximumFractionDigits:1})+' m² fasadyta';
- $('measureTitle').textContent=isFacade?'Fasadens mått':(rooms.length>1?'Rummens mått':'Rummets mått');$('measureDescription').textContent=isFacade?'Ange husets mått för alla fyra ytterväggar.':'Fyll i rummets mått så räknar vi ut målningsytan.';
+ $('measureTitle').textContent=isFacade?'Fasadens mått':(rooms.length>1?'Rummens mått':'Rummets mått');$('measureDescription').textContent=isFacade?'Ange husets mått för alla fyra ytterväggar.':'Fyll i rummets mått för att beräkna målningsytan.';
  $('areaPreview').textContent=isFacade?`Beräknad fasadyta: ${area.toLocaleString('sv-SE',{maximumFractionDigits:1})} m²`:`Rum ${activeRoomIndex+1}: ${g.walls.toLocaleString('sv-SE',{maximumFractionDigits:1})} m² vägg. Totalt ${wallSum.toLocaleString('sv-SE',{maximumFractionDigits:1})} m² vägg${extraCeiling?' + '+extraCeiling.toLocaleString('sv-SE',{maximumFractionDigits:1})+' m² tak':''} för ${rooms.length} rum.`;
   const condition=$('condition').value,coats=Number($('coats').value),access=$('access').value;
   const laborBase=area*r[job].laborPerM2*r.preparationMultiplier[condition]*r.coatsMultiplier[coats]*(access==='difficult'?r.difficultAccessMultiplier:1);
