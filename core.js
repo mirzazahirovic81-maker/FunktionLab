@@ -7,46 +7,13 @@ for (const id of ['fl-published-hero', 'fl-published-stat']) {
   const counter = document.getElementById(id);
   if (counter) counter.textContent = String(tools.length).padStart(2, '0');
 }
-// Skapa meny och räknare direkt från det automatiskt genererade verktygsregistret.
+// Synkronisera meny och räknare med det automatiskt genererade verktygsregistret.
 const menuOrder=['Ekonomi & beslut','Miljö & hållbarhet','Inköp','Produktivitet','Energi & fastighet'];
 const menuRank=category=>menuOrder.includes(category)?menuOrder.indexOf(category):menuOrder.length-1.5;
 const toolMenuRank=t=>menuRank(t.category==='Ekonomi'?'Ekonomi & beslut':(t.category||'Övrigt'));
 function flBuildNavigation(){
   const sidebar=document.getElementById('sidebar');
   if(!sidebar)return;
-  const nav=sidebar.querySelector('nav.tool-nav');
-  if(nav){
-    nav.replaceChildren();
-    const groups=new Map();
-    for(const t of tools){
-      const category=t.category==='Ekonomi'?'Ekonomi & beslut':(t.category||'Övrigt');
-      if(!groups.has(category))groups.set(category,[]);
-      groups.get(category).push(t);
-    }
-
-    for(const [category,items] of [...groups].sort((a,b)=>menuRank(a[0])-menuRank(b[0]))){
-      const group=document.createElement('div');
-      group.className='fl-tool-group';
-      const heading=document.createElement('div');
-      heading.className='fl-tool-group-title';
-      const name=document.createElement('span');name.textContent=category;
-      const count=document.createElement('span');count.className='fl-tool-group-count';count.textContent=String(items.length);
-      heading.append(name,count);
-      const links=document.createElement('div');links.className='fl-tool-group-items';
-      for(const t of items){
-        const a=document.createElement('a');
-        a.className='nav-btn';if(t.url){a.href=t.url;}else{a.dataset.go=t.id;a.href='#'+t.id;}
-        const icon=document.createElement('span');icon.className='nav-tool-icon';icon.setAttribute('aria-hidden','true');
-        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','fl-line-icon');
-        const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','#fl-icon-'+t.icon);
-        svg.appendChild(use);icon.appendChild(svg);
-        const label=document.createElement('span');label.className='nav-tool-text';label.textContent=t.name;
-        const arrow=document.createElement('span');arrow.className='nav-tool-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
-        a.append(icon,label,arrow);links.appendChild(a);
-      }
-      group.append(heading,links);nav.appendChild(group);
-    }
-  }
   const all=sidebar.querySelector('[data-go="verktyg"] .count');
   if(all)all.textContent=String(tools.length);
   for(const cat of sidebar.querySelectorAll('[data-cat]')){
@@ -59,6 +26,15 @@ function flBuildNavigation(){
   }
 }
 flBuildNavigation();
+// Visa startsidans nedåtpil bara medan heron är synlig.
+const heroScrollButton=document.querySelector('#fl-start [data-hero-scroll]');
+const startHero=document.querySelector('#fl-start .fl-main-hero');
+if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
+  const heroObserver=new IntersectionObserver(([entry])=>{
+    heroScrollButton.hidden=!entry.isIntersecting;
+  });
+  heroObserver.observe(startHero);
+}
 // P1: Navigation och sökning utan föråldrade kalkylatorer eller favoritlagring.
 const labIcons={"savings":"<path d=\"M13 2 4 14h7l-1 8 10-12h-7z\"/>","period":"<path d=\"M3 3v18h18M7 16v-5m5 5V6m5 10V9\"/>","anomaly":"<circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 6 6M10 7v4m0 2h.01\"/>","chart":"<path d=\"M3 3v18h18M6 15l5-6 4 3 6-7\"/><circle cx=\"11\" cy=\"9\" r=\"1\"/>","peak":"<path d=\"M2 19h20M3 15l5-5 4 4 5-11 4 12\"/>","invest":"<path d=\"M12 3v18M4 7h16M6 7l-4 8h8zm12 0-4 8h8zM8 21h8\"/>","scenario":"<path d=\"M4 6h16M4 12h16M4 18h16\"/><circle cx=\"8\" cy=\"6\" r=\"2\" fill=\"white\"/><circle cx=\"15\" cy=\"12\" r=\"2\" fill=\"white\"/><circle cx=\"10\" cy=\"18\" r=\"2\" fill=\"white\"/>","workflow":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"5\" rx=\"1\"/><rect x=\"2\" y=\"17\" width=\"8\" height=\"5\" rx=\"1\"/><rect x=\"14\" y=\"17\" width=\"8\" height=\"5\" rx=\"1\"/><path d=\"M12 7v5H6v5m6-5h6v5\"/>","aterbruk":"<path d=\"M20 7a9 9 0 0 0-15-2L2 8m0-5v5h5m-3 9a9 9 0 0 0 15 2l3-3m0 5v-5h-5\"/>","forandringar":"<path d=\"M3 7h17l-4-4m4 14H3l4 4M20 7l-4 4M3 17l4-4\"/>","energy":"<path d=\"M9 18h6m-5 4h4M8 15a7 7 0 1 1 8 0l-1 3H9zM12 2v1\"/>"};
 const labIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${labIcons[id] || '<path d="M4 4h16v16H4zM8 12h8M12 8v8"/>'}</svg>`;
@@ -87,12 +63,17 @@ function show(view){
   const target=tools.find(t=>t.id===view);if(target?.url){location.href=target.url;return;}
   const home=['hem','forslag','om','information','foretag','signal-intelligence','effektiviseringsanalys'].includes(view);
   $('home-view').style.display=home?'block':'none';
-  for(const el of $('home-view').children)el.style.display=(view==='signal-intelligence'?el.id==='signal-section':view==='effektiviseringsanalys'?el.id==='effektiviseringsanalys':view==='hem'?el.id==='fl-start':view==='om'?el.id==='about-section':view==='information'?el.id==='information-section':view==='forslag'?el.id==='request-section':view==='foretag'?(el.classList.contains('fl-modern-hero')||el.id==='fl-business-demo'):false)?'':'none';
+  for(const el of $('home-view').children)el.style.display=(view==='signal-intelligence'?el.id==='signal-section':view==='effektiviseringsanalys'?el.id==='effektiviseringsanalys':view==='hem'?el.id==='fl-start':view==='om'?el.id==='about-section':view==='information'?el.id==='information-section':view==='forslag'?el.id==='request-section':view==='foretag'?el.id==='fl-business-demo':false)?'':'none';
   $('catalog-view').classList.toggle('visible',['verktyg','kategori'].includes(view));
   tools.forEach(t=>$(t.id+'-view')?.classList.toggle('visible',view===t.id));
   if(view==='verktyg'){activeFilter='Alla';$('search').value='';render()}
   if(view==='kategori')render();
-  document.querySelectorAll('.nav-btn').forEach(b=>{const active=b.dataset.go===view||(view==='kategori'&&b.dataset.cat===activeFilter);b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    const inCatalog=b.dataset.go==='verktyg'&&(view==='kategori'||!!target);
+    const active=b.dataset.go===view||inCatalog||(view==='kategori'&&b.dataset.cat===activeFilter);
+    b.classList.toggle('active',active);
+    if(active)b.setAttribute('aria-current',inCatalog?'location':'page');else b.removeAttribute('aria-current');
+  });
   const current=tools.find(t=>t.id===view);const crumb=document.getElementById('fl-location');if(crumb)crumb.textContent=current?current.category+' / '+current.name:view==='effektiviseringsanalys'?'Effektiviseringsanalys':view==='signal-intelligence'?'Affärsmatchning':view==='foretag'?'Interaktiva webblösningar':view==='forslag'?'Kontakt':view==='hem'?'Startsida':view==='om'?'Om FunktionLab':view==='information'?'Informationshantering':'Kostnadsfria verktyg';
   closeMenu();
   if(view==='forslag'||view==='om'||view==='foretag'){
@@ -106,6 +87,17 @@ function routeHash(){
   show(routes.has(route)?route:route==='kontering'?'verktyg':'hem');
 }
 document.addEventListener('click',e=>{
+  const scrollFromHero=e.target.closest('[data-hero-scroll]');
+  if(scrollFromHero){
+    e.preventDefault();
+    const card=$('signal-home-card');
+    if(card){
+      card.focus({preventScroll:true});
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'});
+    }
+    return;
+  }
   const scrollToAnalysis=e.target.closest('[data-eff-scroll]');
   if(scrollToAnalysis){
     e.preventDefault();
