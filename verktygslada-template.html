@@ -549,22 +549,21 @@ body.fl-modal-open{overflow:hidden}
   line-height:1.65;
   font-weight:400;
 }
-#request-section .contact-mail {
-  box-sizing:border-box;
+#request-section .fl-contact-email {
   display:flex;
   align-items:center;
-  gap:11px;
-  width:100%;
+  gap:10px;
+  min-width:0;
   margin:auto 0 0;
-  padding:11px 12px;
-  border:1px solid #ccdee0;
-  border-radius:12px;
-  background:#ffffffbe;
   color:#14596a;
-  text-decoration:none;
-  transition:background .18s,border-color .18s;
+  font-size:clamp(13px,1.1vw,15px);
+  font-weight:650;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  cursor:default;
+  -webkit-user-select:text;
+  user-select:text;
 }
-#request-section .contact-mail:hover {background:#fff;border-color:#95b9bf}
 #request-section .fl-contact-mail-icon,
 #request-section .fl-contact-form-icon {
   display:grid;
@@ -578,15 +577,9 @@ body.fl-modal-open{overflow:hidden}
 }
 #request-section .fl-contact-mail-icon svg,
 #request-section .fl-contact-form-icon svg {width:21px;height:21px}
-#request-section .fl-contact-mail-text {flex:1;min-width:0;display:grid;gap:4px}
-#request-section .fl-contact-mail-text span {font-size:11px;font-weight:650;color:#5a7584}
-#request-section .fl-contact-mail-text strong {
-  color:#14596a;
-  font-size:clamp(13px,1.1vw,15px);
-  font-weight:700;
-  overflow-wrap:anywhere;
-}
-#request-section .fl-contact-mail-arrow {width:17px;height:17px;flex:none;color:#327b88}
+#request-section .fl-contact-email .fl-contact-mail-icon {width:32px;height:32px;border-radius:8px}
+#request-section .fl-contact-email .fl-contact-mail-icon svg {width:18px;height:18px}
+#request-section .fl-contact-email>span:last-child {min-width:0}
 #request-section .fl-form-panel {
   display:flex;
   flex-direction:column;
@@ -676,8 +669,7 @@ body.fl-modal-open{overflow:hidden}
   line-height:1.4;
   box-shadow:none;
 }
-#request-section #fl-inline-form .fl-contact-send:focus-visible,
-#request-section .contact-mail:focus-visible {
+#request-section #fl-inline-form .fl-contact-send:focus-visible {
   outline:2px solid #168491;
   outline-offset:3px;
 }
@@ -694,7 +686,6 @@ body.fl-modal-open{overflow:hidden}
   #request-section .fl-contact-grid {grid-template-columns:minmax(0,1fr)}
   #request-section .fl-contact-media img {aspect-ratio:2.12 / 1;object-position:50% 52%}
   #request-section .fl-form-panel {border-left:0;border-top:1px solid #cfe2e4}
-  #request-section .contact-mail {max-width:390px}
 }
 @media(max-width:550px) {
   #request-section .fl-contact-grid {border-radius:17px}
@@ -702,10 +693,9 @@ body.fl-modal-open{overflow:hidden}
   #request-section .fl-form-panel {padding:20px}
   #request-section .fl-contact-form-heading {margin-bottom:20px}
   #request-section .contact-lead {margin-bottom:18px}
-  #request-section .fl-contact-mail-text strong {font-size:14px}
 }
 @media(prefers-reduced-motion:reduce) {
-  #request-section .contact-mail,#request-section #fl-inline-form :is(input,textarea) {transition:none}
+  #request-section #fl-inline-form :is(input,textarea) {transition:none}
 }
 </style><style id="fl-navigation-refined">
 .sidebar{background:#fff;gap:6px;scrollbar-width:thin;scrollbar-color:#d5e3eb transparent;overscroll-behavior:contain}
@@ -1915,7 +1905,7 @@ body.fl-modal-open{overflow:hidden}
   outline:3px solid #258c94;
   outline-offset:3px;
 }
-/* Gemensam radaryta: levande marknadsbild med ett tydligt, fiktivt exempel. */
+/* Ett konkret erbjudande kopplas till marknadssignaler och ett möjligt kundbehov. */
 #signal-home-card .si-radar-stage,#signal-page-hero .si-radar-stage {
   display:flex;
   flex-direction:column;
@@ -1933,11 +1923,12 @@ body.fl-modal-open{overflow:hidden}
   flex-wrap:wrap;
   align-items:baseline;
   justify-content:space-between;
-  gap:5px 12px;
+  gap:4px 12px;
+  margin-bottom:13px;
 }
 .fl-match-light .si-stage-caption strong {
-  font-size:14px;
-  line-height:1.4;
+  font-size:15px;
+  line-height:1.35;
   color:#1b4e60;
 }
 .fl-match-light .si-stage-caption span {
@@ -1945,31 +1936,50 @@ body.fl-modal-open{overflow:hidden}
   color:#597481;
   line-height:1.4;
 }
+.fl-match-light .si-stage-offer {
+  min-width:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 12px;
+  padding:9px 11px;
+  border:1px solid #c8dfe1;
+  background:#ffffffd9;
+  border-radius:9px;
+}
+.fl-match-light .si-stage-offer .si-stage-label {color:#287480;margin:0}
+.fl-match-light .si-stage-offer strong {
+  color:#17394a;
+  font-size:13px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
 .fl-match-light .si-stage-content {
   display:grid;
-  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
-  gap:8px;
+  grid-template-columns:minmax(0,.92fr) 18px minmax(0,1.08fr);
+  gap:5px;
   align-items:center;
-  margin:8px 0 14px;
+  margin:13px 0 0;
 }
 .fl-match-light .si-stage-signals {
   display:grid;
-  gap:7px;
+  gap:6px;
   align-content:center;
   min-width:0;
 }
 .fl-match-light .si-stage-label {
+  display:block;
   font-size:11px;
   line-height:1.3;
-  color:#38717d;
+  color:#376f7a;
   font-weight:750;
   margin-bottom:2px;
 }
 .fl-match-light .si-stage-tag {
   display:flex;
   align-items:center;
-  gap:7px;
-  padding:9px 8px;
+  gap:6px;
+  padding:8px;
   font-size:12px;
   font-weight:650;
   line-height:1.3;
@@ -1987,11 +1997,22 @@ body.fl-modal-open{overflow:hidden}
   border-radius:50%;
   background:#28a7a5;
 }
-.fl-match-light .si-center {min-width:0;padding:0}
+.fl-match-light .si-stage-flow-arrow,.fl-match-light .si-stage-output-arrow {
+  display:grid;
+  place-items:center;
+  color:#167b83;
+  font:700 20px/1 system-ui,sans-serif;
+}
+.fl-match-light .si-stage-output-arrow {
+  align-self:center;
+  height:23px;
+  margin:3px 0;
+}
+.fl-match-light .si-center {min-width:0;padding:0;text-align:center}
 .fl-match-light .si-center .si-radar {
   width:100%;
-  max-width:204px;
-  margin:0 auto;
+  max-width:177px;
+  margin:0 auto 2px;
   filter:none;
 }
 .fl-match-light .si-center>strong,#signal-page-hero .si-center>strong {
@@ -2000,6 +2021,15 @@ body.fl-modal-open{overflow:hidden}
   margin:0;
   font-weight:750;
   line-height:1.3;
+  overflow-wrap:anywhere;
+}
+.fl-match-light .si-stage-process {
+  display:block;
+  margin:4px 0 0;
+  color:#48717c;
+  font-size:11px;
+  line-height:1.35;
+  font-weight:500;
 }
 .fl-match-light .si-stage-result {
   display:flex;
@@ -2026,7 +2056,7 @@ body.fl-modal-open{overflow:hidden}
 .fl-match-light .si-stage-result>div {min-width:0}
 .fl-match-light .si-stage-result small {
   display:block;
-  font-size:10px;
+  font-size:11px;
   line-height:1.4;
   font-weight:750;
   color:#20766d;
@@ -2036,8 +2066,21 @@ body.fl-modal-open{overflow:hidden}
   display:block;
   font-size:13px;
   color:#17394a;
-  line-height:1.45;
+  line-height:1.4;
   overflow-wrap:anywhere;
+}
+.fl-match-light .si-stage-contact-note {
+  display:block;
+  color:#4d7580;
+  font-size:11px;
+  line-height:1.4;
+  margin-top:5px;
+}
+@media(max-width:390px) {
+  .fl-match-light .si-stage-content {grid-template-columns:minmax(0,.95fr) 15px minmax(0,1.05fr);gap:4px}
+  .fl-match-light .si-stage-label {font-size:10px}
+  .fl-match-light .si-stage-tag {font-size:11px;padding:7px 5px;gap:4px}
+  .fl-match-light .si-stage-flow-arrow {font-size:17px}
 }
 /* Samma färger och tydliga hierarki i fördjupningen. */
 #signal-page-hero .fl-match-category {
@@ -2818,7 +2861,7 @@ body.fl-modal-open{overflow:hidden}
 <div id="home-view"><section id="fl-start" class="fl-start"><div class="fl-modern-hero fl-start-hero fl-main-hero">
   <div class="fl-modern-copy fl-main-hero-copy">
     <h1>En svensk digital servicebyrå</h1>
-    <p class="fl-main-hero-subtitle">Behovsanpassade digitala funktioner som hjälper företag att:</p>
+    <p class="fl-main-hero-subtitle">Erbjuder behovsanpassade digitala funktioner som hjälper företag att:</p>
     <ul class="fl-hero-benefits"><li><span class="fl-hero-check" aria-hidden="true">✓</span><span><strong>Hitta nya kunder</strong> med datadriven affärsmatchning och interaktiva webbplatser.</span></li><li><span class="fl-hero-check" aria-hidden="true">✓</span><span><strong>Frigöra tid och sänka kostnader</strong> med effektiviseringsanalys och kostnadsfria verktyg.</span></li></ul>
     <div class="fl-service-actions"><a class="fl-modern-cta" data-go="signal-intelligence" href="#signal-intelligence">Utforska affärsmatchningen →</a><a class="fl-service-contact" data-go="effektiviseringsanalys" href="#effektiviseringsanalys">Gör en första självanalys →</a></div>
   </div>
@@ -2831,23 +2874,33 @@ body.fl-modal-open{overflow:hidden}
       <h2>Affärsmatchning</h2>
       <p class="fl-match-lead">Mer tid för rätt kundkontakter.</p>
       <p><strong>Signal Intelligence</strong> bevakar marknaden och matchar aktuella kundbehov mot ert erbjudande. Målet är ett prioriterat underlag för kundkontakt.</p>
-      <p class="fl-match-context">Främst för mindre företag, med matchning i hela näringslivet. Leverantörssökning planeras.</p>
+      <p class="fl-match-context">Främst för mindre företag, med matchning i hela näringslivet.</p>
       <div class="fl-match-actions"><a class="fl-signal-page-link fl-signal-cta-refined" data-go="signal-intelligence" href="#signal-intelligence"><span>Utforska affärsmatchning</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button></div>
     </div>
-    <figure class="si-visual si-radar-stage" aria-label="Illustration av hur marknadssignaler matchas mot ett kundbehov">
-  <figcaption class="si-stage-caption"><strong>Från signal till affärsmöjlighet</strong><span>Illustrativt exempel</span></figcaption>
+    <figure class="si-visual si-radar-stage" aria-label="Illustrativt exempel på hur Signal Intelligence matchar ert erbjudande mot potentiella kundbehov">
+  <figcaption class="si-stage-caption"><strong>Från erbjudande till kundkontakt</strong><span>Illustrativt exempel</span></figcaption>
+  <div class="si-stage-offer">
+    <span class="si-stage-label">Ert erbjudande</span>
+    <strong>Energiuppföljning för fastigheter</strong>
+  </div>
   <div class="si-stage-content">
     <div class="si-stage-signals">
-      <span class="si-stage-label">Signaler från marknaden</span>
+      <span class="si-stage-label">Marknadssignaler</span>
       <span class="si-stage-tag">Nya behov</span>
       <span class="si-stage-tag">Investeringar</span>
       <span class="si-stage-tag">Nya projekt</span>
     </div>
-    <div class="si-center"><div class="si-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div><strong>Signal Intelligence</strong></div>
+    <span class="si-stage-flow-arrow" aria-hidden="true">→</span>
+    <div class="si-center">
+      <div class="si-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+      <strong>Signal Intelligence</strong>
+      <span class="si-stage-process">Matchar behov mot ert erbjudande</span>
+    </div>
   </div>
+  <div class="si-stage-output-arrow" aria-hidden="true">↓</div>
   <div class="si-stage-result">
     <span class="si-stage-check" aria-hidden="true">✓</span>
-    <div><small>Matchande kundbehov</small><strong>Fastighetsföretag söker energiuppföljning.</strong></div>
+    <div><small>Potentiell kund</small><strong>Fastighetsföretag behöver energiuppföljning.</strong><span class="si-stage-contact-note">Underlag för kundkontakt</span></div>
   </div>
 </figure>
   </div>
@@ -2895,20 +2948,30 @@ body.fl-modal-open{overflow:hidden}
         <li><div><strong>Prioriterar</strong><p>Sammanställer underlag med identifierade behov, företag och kontaktvägar.</p></div></li>
       </ol>
     </div>
-    <figure class="si-visual si-radar-stage" aria-label="Illustration av hur marknadssignaler matchas mot ett kundbehov">
-  <figcaption class="si-stage-caption"><strong>Från signal till kundkontakt</strong><span>Illustrativt exempel</span></figcaption>
+    <figure class="si-visual si-radar-stage" aria-label="Illustrativt exempel på hur Signal Intelligence matchar ert erbjudande mot potentiella kundbehov">
+  <figcaption class="si-stage-caption"><strong>Från erbjudande till kundkontakt</strong><span>Illustrativt exempel</span></figcaption>
+  <div class="si-stage-offer">
+    <span class="si-stage-label">Ert erbjudande</span>
+    <strong>Service av ventilationssystem</strong>
+  </div>
   <div class="si-stage-content">
     <div class="si-stage-signals">
-      <span class="si-stage-label">Signaler från marknaden</span>
+      <span class="si-stage-label">Marknadssignaler</span>
       <span class="si-stage-tag">Nya behov</span>
       <span class="si-stage-tag">Investeringar</span>
       <span class="si-stage-tag">Nya projekt</span>
     </div>
-    <div class="si-center"><div class="si-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div><strong>Signal Intelligence</strong></div>
+    <span class="si-stage-flow-arrow" aria-hidden="true">→</span>
+    <div class="si-center">
+      <div class="si-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+      <strong>Signal Intelligence</strong>
+      <span class="si-stage-process">Matchar behov mot ert erbjudande</span>
+    </div>
   </div>
+  <div class="si-stage-output-arrow" aria-hidden="true">↓</div>
   <div class="si-stage-result">
     <span class="si-stage-check" aria-hidden="true">✓</span>
-    <div><small>Matchande kundbehov</small><strong>En verksamhet planerar att effektivisera sin energianvändning.</strong></div>
+    <div><small>Potentiell kund</small><strong>Fastighetsbolag planerar en ventilationsåtgärd.</strong><span class="si-stage-contact-note">Underlag för kundkontakt</span></div>
   </div>
 </figure>
   </div>
@@ -3047,11 +3110,7 @@ body.fl-modal-open{overflow:hidden}
         <h2 id="fl-contact-title">Kontakt</h2>
         <p class="fl-contact-heading">Vad vill ni förenkla?</p>
         <p class="contact-lead">Berätta vad som tar tid i verksamheten eller vad ni vill förbättra för era kunder. FunktionLab gör en första bedömning av behovet. Ett eventuellt prisförslag anpassas efter uppdragets omfattning.</p>
-        <a class="contact-mail" href="mailto:kontakt@funktionlab.se">
-          <span class="fl-contact-mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <span class="fl-contact-mail-text"><span>Mejla direkt</span><strong>kontakt@funktionlab.se</strong></span>
-          <svg class="fl-contact-mail-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
+        <p class="fl-contact-email"><span class="fl-contact-mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>kontakt@funktionlab.se</span></p>
       </div>
     </div>
     <div class="fl-form-panel">
