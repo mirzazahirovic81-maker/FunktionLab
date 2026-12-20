@@ -2936,7 +2936,9 @@ body.fl-modal-open{overflow:hidden}
 #about-section .fl-end-nav {margin:0;width:100%}
 @media(max-width:1050px) {
   #about-section .fl-about-hero {grid-template-columns:minmax(0,1fr)}
-  #about-section .fl-about-art {min-height:0;aspect-ratio:1.9/1}
+  #about-section .fl-about-art {grid-row:1;grid-column:1/-1;min-height:0;height:auto;aspect-ratio:auto}
+  #about-section .fl-about-hero-copy {grid-row:2;grid-column:1/-1}
+  #about-section .fl-about-art img {position:static;inset:auto;display:block;width:100%;height:auto;max-width:none;object-fit:cover;object-position:center}
 }
 @media(max-width:600px) {
   #about-section .fl-about-hero {border-radius:17px}
