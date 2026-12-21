@@ -7378,6 +7378,17 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 }
 #affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img {object-position:50% 45%}
 #effektiviseringsanalys.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 56%}
+/* Effektiviseringsmotivet är ljusare i nederkant och behöver
+   en något tydligare övergång till samma ljusa textyta. */
+#effektiviseringsanalys.fl-service-page .fl-eff-intro-figure.fl-service-media::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  height:auto;
+  z-index:1;
+  background:linear-gradient(180deg,transparent 86%,#edf6f6c0 100%);
+  pointer-events:none;
+}
 #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 45%}
 
 /* Om och Kontakt har sidoställda bilder på breda skärmar. Behåll
