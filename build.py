@@ -10,7 +10,7 @@ for folder in (root / 'verktyg').iterdir():
     if meta.get('id') != folder.name or not all(meta.get(k) for k in ('name','category','description','icon')) or not (folder/'view.html').is_file():
         raise ValueError(f'Felaktig verktygsmodul: {folder}')
     entries.append((meta, folder))
-order = ['savings','period','anomaly','chart','peak','invest','scenario','workflow','aterbruk','forandringar','energy']
+order = ['savings','period','anomaly','chart','peak','scenario','invest','workflow','aterbruk','forandringar','energy']
 entries.sort(key=lambda x: (order.index(x[0]['id']) if x[0]['id'] in order else len(order), x[0]['id']))
 html = (root/'verktygslada-template.html').read_text(encoding='utf-8')
 def replace(marker, value):
