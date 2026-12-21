@@ -2,7 +2,7 @@
   "id": "scenario",
   "name": "Vad händer om…?",
   "category": "Ekonomi & beslut",
-  "description": "Se hur kostnader och resultat kan förändras om ni ändrar ett inköp, kapaciteten eller en investering.",
+  "description": "Jämför två alternativ med nuläget. Beräkna ekonomisk effekt, tidsvinst, brytpunkter och känslighet innan ni fattar beslut.",
   "icon": "sliders-horizontal",
-  "keywords": "scenario inköp pris volym rabatt kapacitet arbetstid investering återbetalning känslighet beslut ingenjör inköpschef  vad händer om kalkyl simulera alternativ förändrad kostnad påverkan beslut"
+  "keywords": "scenario inköp pris volym rabatt kapacitet arbetstid investering återbetalning känslighet beslut ingenjör inköpschef  vad händer om kalkyl simulera alternativ förändrad kostnad påverkan beslut försäljning pris marginal kostnadsbesparing brytpunkt tidsvinst känslighetsanalys"
 }
