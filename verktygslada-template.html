@@ -3115,7 +3115,7 @@ body.fl-modal-open{overflow:hidden}
 <article id="fl-industry-home" class="fl-industry-home" aria-labelledby="fl-industry-title">
   <div class="fl-industry-copy">
     <h2 id="fl-industry-title">Vad kan vi göra för ert företag?</h2>
-    <p>FunktionLab erbjuder behovsanpassad digital service till mindre och medelstora företag, oavsett bransch.</p>
+    <p class="fl-industry-lead">FunktionLab erbjuder behovsanpassad digital service till mindre och medelstora företag, inom alla branscher.</p>
     <p>Hämta inspiration från våra exempel på digitala lösningar för olika verksamheter.</p>
     <label for="fl-industry-select">Välj ett branschexempel</label>
     <div class="fl-industry-select-wrap">
@@ -5748,6 +5748,24 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 @media(prefers-reduced-motion:reduce) {
   #affarsmatch-home-card .fl-home-radar-signature .fl-radar-sweep,
   #affarsmatch-home-card .fl-home-radar-signature .fl-radar-point {animation:none!important}
+}
+</style>
+
+
+<style id="fl-industry-image-tone-20261221">
+/* Samma turkosa ton som huvudherons underrubrik. */
+#fl-start .fl-industry-copy .fl-industry-lead {color:#91e1e4!important}
+/* Branschbildernas toning styrs lokalt i presentationen. */
+#fl-start .fl-industry-media img {
+  filter:brightness(1.12) contrast(1.055) saturate(1.035);
+}
+/* Mer lyft i de mörkare tekniska miljöerna. */
+#fl-start .fl-industry-media img:is([src*="bransch-vvs.webp"],[src*="bransch-fastighet.webp"],[src*="bransch-industri.webp"],[src*="bransch-energi.webp"],[src*="bransch-stad.webp"]) {
+  filter:brightness(1.19) contrast(1.05) saturate(1.035);
+}
+/* Skydda ljusa väggar, papper, skåp och fönster från överexponering. */
+#fl-start .fl-industry-media img:is([src*="bransch-maleri.webp"],[src*="bransch-ekonomi.webp"],[src*="bransch-el.webp"]) {
+  filter:brightness(1.07) contrast(1.045) saturate(1.025);
 }
 </style>
 
