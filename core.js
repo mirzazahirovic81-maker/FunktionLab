@@ -73,9 +73,9 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   // Subpage photographs have responsive object-fit and object-position crops.
   // Match their actual painted image rectangle, not the surrounding figure.
   const fit=photo=>{
-    if(!photo.dataset.flWave.startsWith('inner-'))return true;
     const img=photo.querySelector('img'),svg=photo.querySelector('.fl-home-wave-light');
-    if(!img||!svg||!img.naturalWidth||!img.naturalHeight)return false;
+    if(!img||!svg||!img.complete||!img.naturalWidth||!img.naturalHeight)return false;
+    if(!photo.dataset.flWave.startsWith('inner-'))return true;
     const r=img.getBoundingClientRect(),p=photo.getBoundingClientRect();
     if(!r.width||!r.height)return false;
     const css=getComputedStyle(img);
@@ -102,9 +102,11 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   const resize=typeof ResizeObserver==='function'?new ResizeObserver(sync):null;
   photos.forEach(photo=>{
     observer.observe(photo);
-    if(photo.dataset.flWave.startsWith('inner-')){
-      const img=photo.querySelector('img');
-      if(img){resize?.observe(img);img.addEventListener('load',sync);}
+    const img=photo.querySelector('img');
+    if(img){
+      if(photo.dataset.flWave.startsWith('inner-'))resize?.observe(img);
+      img.addEventListener('load',sync);
+      img.addEventListener('error',sync);
     }
   });
   window.addEventListener('resize',sync);
