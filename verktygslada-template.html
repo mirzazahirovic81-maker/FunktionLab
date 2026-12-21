@@ -6017,10 +6017,14 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 
 <style id="fl-eff-wave-motion">
 /* Preserve the photographs and animate only the light mapped onto each wave. */
-[data-fl-wave] {position:relative}
+/* Keep the containing block on the photograph, even when the mobile layout stacks it. */
+[data-fl-wave] {position:relative!important;overflow:hidden}
+#fl-start .fl-main-hero-photo[data-fl-wave] {position:relative!important;overflow:hidden}
+
 [data-fl-wave] .fl-home-wave-light {
   position:absolute;inset:0;width:100%;height:100%;
   display:block;pointer-events:none;overflow:hidden;
+  -webkit-clip-path:inset(0);clip-path:inset(0);
   opacity:0;mix-blend-mode:screen;
 }
 [data-fl-wave].fl-home-wave-visible .fl-home-wave-light {opacity:1}

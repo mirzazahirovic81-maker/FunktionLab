@@ -70,21 +70,28 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   const photos=[...document.querySelectorAll('[data-fl-wave]')];
   if(!photos.length||typeof IntersectionObserver!=='function')return;
   const ratios=new Map();
-  // Subpage photographs have responsive object-fit and object-position crops.
-  // Match their actual painted image rectangle, not the surrounding figure.
+  // Every overlay uses the exact visible image box, including mobile crops.
+  // Change the SVG viewBox instead of extending the SVG outside the photo.
   const fit=photo=>{
     const img=photo.querySelector('img'),svg=photo.querySelector('.fl-home-wave-light');
     if(!img||!svg||!img.complete||!img.naturalWidth||!img.naturalHeight)return false;
-    if(!photo.dataset.flWave.startsWith('inner-'))return true;
     const r=img.getBoundingClientRect(),p=photo.getBoundingClientRect();
     if(!r.width||!r.height)return false;
     const css=getComputedStyle(img);
-    const scale=css.objectFit==='contain'?Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight):Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight);
-    const w=css.objectFit==='fill'?r.width:img.naturalWidth*scale;
-    const h=css.objectFit==='fill'?r.height:img.naturalHeight*scale;
+    const nw=img.naturalWidth,nh=img.naturalHeight;
+    let sx=r.width/nw,sy=r.height/nh;
+    if(css.objectFit!=='fill'){
+      let scale=css.objectFit==='contain'||css.objectFit==='scale-down'?Math.min(sx,sy):Math.max(sx,sy);
+      if(css.objectFit==='none')scale=1;
+      if(css.objectFit==='scale-down')scale=Math.min(1,scale);
+      sx=sy=scale;
+    }
     const pos=css.objectPosition.split(/\s+/);
-    const offset=(v,space)=>v?.endsWith('%')?parseFloat(v)*space/100:v?.endsWith('px')?parseFloat(v):space/2;
-    Object.assign(svg.style,{left:(r.left-p.left-photo.clientLeft+offset(pos[0],r.width-w))+'px',top:(r.top-p.top-photo.clientTop+offset(pos[1],r.height-h))+'px',width:w+'px',height:h+'px',right:'auto',bottom:'auto'});
+    const offset=(v,space)=>v?.endsWith('%')?parseFloat(v)*space/100:v?.endsWith('px')?parseFloat(v):v==='left'||v==='top'?0:v==='right'||v==='bottom'?space:space/2;
+    const x=offset(pos[0],r.width-nw*sx),y=offset(pos[1],r.height-nh*sy);
+    svg.setAttribute('viewBox',[-x/sx,-y/sy,r.width/sx,r.height/sy].join(' '));
+    svg.setAttribute('preserveAspectRatio','none');
+    Object.assign(svg.style,{left:(r.left-p.left-photo.clientLeft)+'px',top:(r.top-p.top-photo.clientTop)+'px',width:r.width+'px',height:r.height+'px',right:'auto',bottom:'auto'});
     return true;
   };
   const sync=()=>{
@@ -104,7 +111,8 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
     observer.observe(photo);
     const img=photo.querySelector('img');
     if(img){
-      if(photo.dataset.flWave.startsWith('inner-'))resize?.observe(img);
+      resize?.observe(img);
+      resize?.observe(photo);
       img.addEventListener('load',sync);
       img.addEventListener('error',sync);
     }
