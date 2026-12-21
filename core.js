@@ -42,11 +42,33 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   if(!figures.length||typeof IntersectionObserver!=='function')return;
   const hero=document.querySelector('#fl-start .fl-main-hero');
   const visible=new Map();
-  let heroDominant=!!hero;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const radars=figures.map(figure=>({figure,sweep:figure.querySelector('.fl-radar-sweep'),angle:0,last:null,active:false}));
+  let heroDominant=!!hero,frame=null;
+  // SVG coordinates, not CSS transform-origin: identical pivot in WebKit and Blink.
+  const tick=time=>{
+    frame=null;
+    for(const radar of radars){
+      if(!radar.active||!radar.sweep)continue;
+      if(radar.last!==null)radar.angle=(radar.angle+(time-radar.last)*360/8000)%360;
+      radar.last=time;
+      radar.sweep.setAttribute('transform','rotate('+radar.angle+' 120 120)');
+    }
+    if(radars.some(r=>r.active&&r.sweep))frame=requestAnimationFrame(tick);
+  };
   const update=()=>{
-    for(const figure of figures){
-      const onHome=figure.classList.contains('fl-home-radar-signature');
-      figure.classList.toggle('fl-radar-visible',!document.hidden&&visible.get(figure)===true&&!(onHome&&heroDominant));
+    for(const radar of radars){
+      const onHome=radar.figure.classList.contains('fl-home-radar-signature');
+      const active=!document.hidden&&!reduced.matches&&visible.get(radar.figure)===true&&!(onHome&&heroDominant);
+      radar.figure.classList.toggle('fl-radar-visible',active);
+      if(radar.active!==active)radar.last=null;
+      radar.active=active;
+    }
+    if(radars.some(r=>r.active&&r.sweep)){
+      if(frame===null)frame=requestAnimationFrame(tick);
+    }else if(frame!==null){
+      cancelAnimationFrame(frame);
+      frame=null;
     }
   };
   const observer=new IntersectionObserver(entries=>{
@@ -62,6 +84,8 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   if(hero)observer.observe(hero);
   figures.forEach(figure=>observer.observe(figure));
   document.addEventListener('visibilitychange',update);
+  if(reduced.addEventListener)reduced.addEventListener('change',update);
+  else if(reduced.addListener)reduced.addListener(update);
 })();
 
 

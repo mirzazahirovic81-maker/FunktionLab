@@ -4167,7 +4167,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
       <div class="fl-match-actions"><a class="fl-affarsmatch-page-link fl-affarsmatch-cta-refined" data-go="affarsmatch" href="#affarsmatch"><span>Så hittar ni nya kunder</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button></div>
     </div>
     <figure class="fl-home-radar-signature">
-      <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#a0e9e3" opacity=".58"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#61dfd0" opacity=".36"/><path d="M120 120H220" stroke="#9df7eb" stroke-width="2.4"/></g><g fill="#8cf6e7"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+      <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#a0e9e3" opacity=".58"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><defs><clipPath id="fl-radar-clip-home" clipPathUnits="userSpaceOnUse"><circle cx="120" cy="120" r="100"/></clipPath></defs><g clip-path="url(#fl-radar-clip-home)"><g class="fl-radar-sweep" transform="rotate(0 120 120)"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#61dfd0" opacity=".36"/><path d="M120 120H220" stroke="#9df7eb" stroke-width="2.4"/></g></g><g fill="#8cf6e7"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
       <figcaption>Matchar ert erbjudande med marknadens behov</figcaption>
     </figure>
   </div>
@@ -4357,7 +4357,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
 <article id="affarsmatch-page-hero" class="fl-affarsmatch-product fl-match-light" aria-labelledby="affarsmatch-method-title">
   <div class="fl-match-method-layout">
   <figure class="fl-match-radar-hero" aria-hidden="true">
-    <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".65"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".29"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2.4"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+    <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".65"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><defs><clipPath id="fl-radar-clip-method" clipPathUnits="userSpaceOnUse"><circle cx="120" cy="120" r="100"/></clipPath></defs><g clip-path="url(#fl-radar-clip-method)"><g class="fl-radar-sweep" transform="rotate(0 120 120)"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".29"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2.4"/></g></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
   </figure>
   <div class="fl-match-intro">
       <h2 id="affarsmatch-method-title">Så fungerar Affärsmatch</h2>
@@ -4682,11 +4682,33 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   if(!figures.length||typeof IntersectionObserver!=='function')return;
   const hero=document.querySelector('#fl-start .fl-main-hero');
   const visible=new Map();
-  let heroDominant=!!hero;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const radars=figures.map(figure=>({figure,sweep:figure.querySelector('.fl-radar-sweep'),angle:0,last:null,active:false}));
+  let heroDominant=!!hero,frame=null;
+  // SVG coordinates, not CSS transform-origin: identical pivot in WebKit and Blink.
+  const tick=time=>{
+    frame=null;
+    for(const radar of radars){
+      if(!radar.active||!radar.sweep)continue;
+      if(radar.last!==null)radar.angle=(radar.angle+(time-radar.last)*360/8000)%360;
+      radar.last=time;
+      radar.sweep.setAttribute('transform','rotate('+radar.angle+' 120 120)');
+    }
+    if(radars.some(r=>r.active&&r.sweep))frame=requestAnimationFrame(tick);
+  };
   const update=()=>{
-    for(const figure of figures){
-      const onHome=figure.classList.contains('fl-home-radar-signature');
-      figure.classList.toggle('fl-radar-visible',!document.hidden&&visible.get(figure)===true&&!(onHome&&heroDominant));
+    for(const radar of radars){
+      const onHome=radar.figure.classList.contains('fl-home-radar-signature');
+      const active=!document.hidden&&!reduced.matches&&visible.get(radar.figure)===true&&!(onHome&&heroDominant);
+      radar.figure.classList.toggle('fl-radar-visible',active);
+      if(radar.active!==active)radar.last=null;
+      radar.active=active;
+    }
+    if(radars.some(r=>r.active&&r.sweep)){
+      if(frame===null)frame=requestAnimationFrame(tick);
+    }else if(frame!==null){
+      cancelAnimationFrame(frame);
+      frame=null;
     }
   };
   const observer=new IntersectionObserver(entries=>{
@@ -4702,6 +4724,8 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   if(hero)observer.observe(hero);
   figures.forEach(figure=>observer.observe(figure));
   document.addEventListener('visibilitychange',update);
+  if(reduced.addEventListener)reduced.addEventListener('change',update);
+  else if(reduced.addListener)reduced.addListener(update);
 })();
 
 
@@ -6200,7 +6224,7 @@ form.addEventListener('submit',async function(event){
 .tool-view :is(.flchart-primary,.flchart-upload,.fls-upload,.flp-upload,.fla-upload){background:#087e94;color:white;border-radius:9px;border-color:#087e94}
 @media(prefers-reduced-motion:reduce){.fl-intro-symbol,.fl-intro-symbol .fl-hero-glyph,.fl-modern-hero .fl-modern-art{animation:none!important}.sidebar .nav-btn{transition:none!important}}
 </style><link rel="stylesheet" href="assets/workspace-modern.css?v=20261213c">
-<script>document.getElementById('fl-idea-form').addEventListener('submit',async function(e){e.preventDefault();const f=this,b=f.querySelector('button'),status=document.getElementById('fl-idea-status');b.disabled=true;status.textContent='Skickar ditt förslag…';try{const data=new FormData(f);if(!data.get('email'))data.delete('email');const r=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.success)throw Error();f.reset();status.textContent='Tack för ert förslag! Din idé tas med i utvecklingen.';}catch{status.textContent='Förslaget kunde inte skickas. Försök igen.';}finally{b.disabled=false;}});</script><style id="fl-radar-fix">.fl-start .fl-free-intro a.fl-modern-cta{color:#fff!important;background:#102d40;text-decoration:none;max-width:100%;box-sizing:border-box;white-space:normal}.fl-start .fl-free-intro a.fl-modern-cta:hover{background:#1b5267;color:#fff!important}.am-radar .fl-radar-sweep{transform-box:view-box;transform-origin:50% 50%;animation:fl-radar-spin 12s linear infinite;animation-play-state:paused}.am-radar .fl-radar-point{transform-box:fill-box;transform-origin:center;animation:fl-radar-pulse 3.6s ease-in-out infinite;animation-play-state:paused}.fl-radar-point:nth-child(3){animation-delay:-.8s}.fl-radar-point:nth-child(4){animation-delay:-1.6s}@keyframes fl-radar-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes fl-radar-pulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.65)}}.fl-affarsmatch-product .fl-affarsmatch-art{margin:12px auto 22px;width:100%;max-width:260px}</style><script>(function(){
+<script>document.getElementById('fl-idea-form').addEventListener('submit',async function(e){e.preventDefault();const f=this,b=f.querySelector('button'),status=document.getElementById('fl-idea-status');b.disabled=true;status.textContent='Skickar ditt förslag…';try{const data=new FormData(f);if(!data.get('email'))data.delete('email');const r=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.success)throw Error();f.reset();status.textContent='Tack för ert förslag! Din idé tas med i utvecklingen.';}catch{status.textContent='Förslaget kunde inte skickas. Försök igen.';}finally{b.disabled=false;}});</script><style id="fl-radar-fix">.fl-start .fl-free-intro a.fl-modern-cta{color:#fff!important;background:#102d40;text-decoration:none;max-width:100%;box-sizing:border-box;white-space:normal}.fl-start .fl-free-intro a.fl-modern-cta:hover{background:#1b5267;color:#fff!important}.am-radar .fl-radar-sweep{animation:none!important}.am-radar .fl-radar-point{transform-box:fill-box;transform-origin:center;animation:fl-radar-pulse 3.6s ease-in-out infinite;animation-play-state:paused}.fl-radar-point:nth-child(3){animation-delay:-.8s}.fl-radar-point:nth-child(4){animation-delay:-1.6s}@keyframes fl-radar-pulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.65)}}.fl-affarsmatch-product .fl-affarsmatch-art{margin:12px auto 22px;width:100%;max-width:260px}</style><script>(function(){
   const root=document.getElementById('affarsmatch-demo');if(!root)return;
   const buttons=[...document.querySelectorAll('#affarsmatch-section [data-sd-start]')],
     fields=[...root.querySelectorAll('.sd-field')],
@@ -8029,9 +8053,6 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   margin:0;
   filter:none;
 }
-#affarsmatch-page-hero .fl-match-radar-hero .fl-radar-sweep {
-  animation-duration:8s;
-}
 #affarsmatch-page-hero .fl-match-intro {
   grid-area:copy;
   padding:0;
@@ -8147,9 +8168,6 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   max-width:100%;
   filter:drop-shadow(0 0 13px #51d9d644);
 }
-#affarsmatch-home-card .fl-home-radar-signature .fl-radar-sweep {
-  animation-duration:8s;
-}
 #affarsmatch-home-card .fl-home-radar-signature figcaption {
   max-width:34ch;
   margin:0;
@@ -8200,14 +8218,14 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 
 <style id="fl-radar-in-view">
 /* Radarn ska inte konkurrera med huvudheron om uppmärksamheten. */
-:is(.fl-home-radar-signature,.fl-match-radar-hero) :is(.fl-radar-sweep,.fl-radar-point) {
+:is(.fl-home-radar-signature,.fl-match-radar-hero) .fl-radar-point {
   animation-play-state:paused!important;
 }
-:is(.fl-home-radar-signature,.fl-match-radar-hero).fl-radar-visible :is(.fl-radar-sweep,.fl-radar-point) {
+:is(.fl-home-radar-signature,.fl-match-radar-hero).fl-radar-visible .fl-radar-point {
   animation-play-state:running!important;
 }
 @media (prefers-reduced-motion:reduce) {
-  :is(.fl-home-radar-signature,.fl-match-radar-hero) :is(.fl-radar-sweep,.fl-radar-point) {
+  :is(.fl-home-radar-signature,.fl-match-radar-hero) .fl-radar-point {
     animation:none!important;
   }
 }
