@@ -4134,8 +4134,29 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     </ul>
     <div class="fl-service-actions"><a class="fl-modern-cta" data-go="affarsmatch" href="#affarsmatch">Hitta nya kunder →</a><a class="fl-service-contact" data-go="effektiviseringsanalys" href="#effektiviseringsanalys">Förenkla arbetet →</a></div>
   </div>
-  <figure class="fl-main-hero-photo">
-    <img src="assets/images/funktionlab-huvudhero-foretagsnav.webp?v=turkosbla" alt="Svenska företagsmiljöer sammanlänkade av digitala funktioner för kundkontakt, effektivisering och interaktiva webbplatser." width="1254" height="1254" decoding="async" fetchpriority="high">
+  <figure class="fl-main-hero-photo" data-fl-wave="hero">
+    <img src="assets/images/funktionlab-huvudhero-foretagsnav.webp?v=turkosbla" alt="Svenska företagsmiljöer sammanlänkade av digitala funktioner för kundkontakt, effektivisering och interaktiva webbplatser." width="1254" height="1254" decoding="async" fetchpriority="high"><svg class="fl-home-wave-light" viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid slice" style="--fl-wave-start:-80px;--fl-wave-end:1030px" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fl-wave-hero-soft"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <mask id="fl-wave-hero-track" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#fl-wave-hero-soft)">
+        <path d="M180 947 C197 909 237 887 279 866 M411 900 C495 960 590 969 657 917 S734 845 777 813 M954 849 C978 850 996 848 1010 846" stroke-width="25" opacity="1"/>
+        <path d="M372 522 C399 481 423 468 447 468 M575 475 C625 486 654 484 689 461 S765 353 827 342" stroke-width="21" opacity="1"/>
+        <path d="M370 704 C412 725 444 759 440 799 S429 828 410 846" stroke-width="20" opacity="0.8"/>
+      </g>
+    </mask>
+    <linearGradient id="fl-wave-hero-shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#57d8ff" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#6ceaff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#a8ffff" stop-opacity=".83"/>
+      <stop offset=".70" stop-color="#d8ffff" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#75f3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#fl-wave-hero-track)">
+    <rect class="fl-home-wave-pulse" x="0" y="0" width="220" height="1254" fill="url(#fl-wave-hero-shine)"/>
+  </g>
+</svg>
   </figure>
 </div><button type="button" class="fl-main-hero-scroll" aria-label="Scrolla ned till Affärsmatchning" title="Scrolla nedåt" aria-controls="affarsmatch-home-card" data-hero-scroll><span aria-hidden="true">↓</span></button><article id="affarsmatch-home-card" class="fl-affarsmatch-product fl-match-light" tabindex="-1">
   <div class="fl-match-feature">
@@ -4156,7 +4177,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     <p>Spara tid och minska kostnader genom att låta digitala funktioner förenkla och automatisera delar av ert arbete. Börja med en kostnadsfri självanalys.</p>
     <a class="fl-modern-cta" data-go="effektiviseringsanalys" href="#effektiviseringsanalys">Se hur ni kan spara tid →</a>
   </div>
-  <div class="fl-eff-home-photo"><img src="assets/images/effektivisering-arbetsflode.webp?v=turkosbla" alt="Manuellt arbete som övergår till ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async"><svg class="fl-eff-wave-light" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <div class="fl-eff-home-photo" data-fl-wave="effektivisering"><img src="assets/images/effektivisering-arbetsflode.webp?v=turkosbla" alt="Manuellt arbete som övergår till ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async"><svg class="fl-home-wave-light" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
     <filter id="fl-eff-wave-soft"><feGaussianBlur stdDeviation="3.5"/></filter>
     <mask id="fl-eff-wave-track" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
@@ -4174,7 +4195,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     </linearGradient>
   </defs>
   <g mask="url(#fl-eff-wave-track)">
-    <rect class="fl-eff-wave-pulse" x="0" y="365" width="245" height="270" fill="url(#fl-eff-wave-shine)"/>
+    <rect class="fl-home-wave-pulse" x="0" y="365" width="245" height="270" fill="url(#fl-eff-wave-shine)"/>
   </g>
 </svg></div>
 </article><article class="fl-home-showcase fl-web-home">
@@ -4188,8 +4209,49 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     </ul>
     <div class="fl-web-home-actions"><a class="fl-modern-cta" data-go="foretag" href="#foretag">Se vad er webbplats kan göra →</a><button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Interaktiv webbplats">Skicka förfrågan</button></div>
   </div>
-  <div class="fl-web-home-photo"><img src="assets/images/interaktiva-webblosningar-kundkontakt.webp?v=turkosbla" alt="Ett företags interaktiva webbplats med prisberäkning och förfrågningsformulär på dator och mobil." width="1672" height="941" loading="lazy" decoding="async"></div>
-</article><article class="fl-free-intro fl-home-showcase"><div class="fl-showcase-copy"><h2>Kostnadsfria verktyg</h2><p>Använd våra digitala arbetsverktyg utan kostnad och utan konto. Vi utvecklar fler utifrån era behov.</p><a class="fl-modern-cta" data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></div><figure class="fl-free-photo"><img src="assets/images/kostnadsfria-verktyg-affarer.webp" alt="Dator med diagram och en företagare som arbetar med beräkningsunderlag, sammanlänkade av en turkosblå våg." width="2167" height="726" loading="lazy" decoding="async"></figure></article>
+  <div class="fl-web-home-photo" data-fl-wave="web"><img src="assets/images/interaktiva-webblosningar-kundkontakt.webp?v=turkosbla" alt="Ett företags interaktiva webbplats med prisberäkning och förfrågningsformulär på dator och mobil." width="1672" height="941" loading="lazy" decoding="async"><svg class="fl-home-wave-light" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" style="--fl-wave-start:580px;--fl-wave-end:1440px" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fl-wave-web-soft"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <mask id="fl-wave-web-track" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#fl-wave-web-soft)">
+        <path d="M1128 430 C1176 434 1211 452 1240 486 S1278 525 1302 533" stroke-width="5" opacity="1"/>
+        <path d="M742 211 C799 231 838 242 887 233 S958 216 1002 223 L1030 227" stroke-width="4" opacity="0.75"/>
+        <path d="M1320 527 C1340 535 1355 536 1370 534 S1388 535 1398 538" stroke-width="3" opacity="0.65"/>
+      </g>
+    </mask>
+    <linearGradient id="fl-wave-web-shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#57d8ff" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#6ceaff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#a8ffff" stop-opacity=".83"/>
+      <stop offset=".70" stop-color="#d8ffff" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#75f3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#fl-wave-web-track)">
+    <rect class="fl-home-wave-pulse" x="0" y="0" width="135" height="941" fill="url(#fl-wave-web-shine)"/>
+  </g>
+</svg></div>
+</article><article class="fl-free-intro fl-home-showcase"><div class="fl-showcase-copy"><h2>Kostnadsfria verktyg</h2><p>Använd våra digitala arbetsverktyg utan kostnad och utan konto. Vi utvecklar fler utifrån era behov.</p><a class="fl-modern-cta" data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></div><figure class="fl-free-photo" data-fl-wave="free"><img src="assets/images/kostnadsfria-verktyg-affarer.webp" alt="Dator med diagram och en företagare som arbetar med beräkningsunderlag, sammanlänkade av en turkosblå våg." width="2167" height="726" loading="lazy" decoding="async"><svg class="fl-home-wave-light" viewBox="0 0 2167 726" preserveAspectRatio="xMidYMid slice" style="--fl-wave-start:-330px;--fl-wave-end:2145px" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fl-wave-free-soft"><feGaussianBlur stdDeviation="4.5"/></filter>
+    <mask id="fl-wave-free-track" maskUnits="userSpaceOnUse" x="0" y="0" width="2167" height="726">
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#fl-wave-free-soft)">
+        <path d="M0 279 C52 277 99 296 135 315 M322 389 C397 430 451 462 550 478 M895 301 C1004 302 1091 377 1204 397 M1434 423 C1525 443 1633 394 1733 351 S1864 319 1944 340 S2015 361 2059 366" stroke-width="23" opacity="1"/>
+        <path d="M0 257 C56 254 110 277 166 306 M327 375 C408 423 474 455 544 467 M916 288 C1020 299 1101 358 1196 384 M1434 412 C1542 432 1647 379 1734 341 S1882 326 1971 345" stroke-width="11" opacity="0.7"/>
+      </g>
+    </mask>
+    <linearGradient id="fl-wave-free-shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#57d8ff" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#6ceaff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#a8ffff" stop-opacity=".83"/>
+      <stop offset=".70" stop-color="#d8ffff" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#75f3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#fl-wave-free-track)">
+    <rect class="fl-home-wave-pulse" x="0" y="0" width="330" height="726" fill="url(#fl-wave-free-shine)"/>
+  </g>
+</svg></figure></article>
 <article id="fl-industry-home" class="fl-industry-home" aria-labelledby="fl-industry-title">
   <div class="fl-industry-copy">
     <h2 id="fl-industry-title">Vad kan vi göra för ert företag?</h2>
@@ -4231,8 +4293,28 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     <p>En svensk digital servicebyrå som förenar teknisk kompetens med praktisk företagsnytta.</p>
     <a class="fl-start-about-link" href="#om" data-go="om">Läs mer om FunktionLab <span aria-hidden="true">→</span></a>
   </div>
-  <div class="fl-start-about-mark" aria-hidden="true">
-    <img src="assets/images/funktionlab-f-vagor-bla.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  <div class="fl-start-about-mark" aria-hidden="true" data-fl-wave="about">
+    <img src="assets/images/funktionlab-f-vagor-bla.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><svg class="fl-home-wave-light" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" style="--fl-wave-start:-245px;--fl-wave-end:1672px" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fl-wave-about-soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <mask id="fl-wave-about-track" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#fl-wave-about-soft)">
+        <path d="M0 354 C114 437 223 483 335 439 S524 332 631 341 M850 642 C953 658 1058 609 1159 534 S1387 377 1534 315 S1625 302 1672 308" stroke-width="30" opacity="1"/>
+        <path d="M0 466 C156 528 250 518 357 460 S541 353 615 366 M852 665 C949 672 1048 620 1160 560 S1371 493 1505 549 S1612 599 1672 641" stroke-width="18" opacity="0.7"/>
+      </g>
+    </mask>
+    <linearGradient id="fl-wave-about-shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#57d8ff" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#6ceaff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#a8ffff" stop-opacity=".83"/>
+      <stop offset=".70" stop-color="#d8ffff" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#75f3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#fl-wave-about-track)">
+    <rect class="fl-home-wave-pulse" x="0" y="0" width="245" height="941" fill="url(#fl-wave-about-shine)"/>
+  </g>
+</svg>
   </div>
 </article><nav class="fl-end-nav" aria-label="Sidnavigering"><a href="#hem" data-go="hem">↑ Till toppen</a></nav></section><section id="affarsmatch-section" style="display:none" class="fl-start">
 <header id="affarsmatch-intro-hero" class="sd-head sd-head-signature" aria-labelledby="affarsmatch-intro-title">
@@ -4494,16 +4576,24 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
 })();
 
 
-// The photographic light pulse only travels while the efficiency card is in view.
+// One visible photograph at a time, to avoid competing motion while reading.
 (()=>{
-  const photo=document.querySelector('#fl-start .fl-eff-home-photo');
-  if(!photo||typeof IntersectionObserver!=='function')return;
-  let visible=false;
-  const sync=()=>photo.classList.toggle('fl-eff-wave-visible',visible&&!document.hidden);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting&&entry.intersectionRatio>=.75;
+  const photos=[...document.querySelectorAll('#fl-start [data-fl-wave]')];
+  if(!photos.length||typeof IntersectionObserver!=='function')return;
+  const ratios=new Map();
+  const sync=()=>{
+    const candidates=photos.filter(photo=>(ratios.get(photo)||0)>=.75);
+    const center=window.innerHeight/2;
+    const distance=photo=>{const r=photo.getBoundingClientRect();return Math.abs(r.top+r.height/2-center)};
+    candidates.sort((a,b)=>distance(a)-distance(b));
+    const active=document.hidden?null:candidates[0];
+    photos.forEach(photo=>photo.classList.toggle('fl-home-wave-visible',photo===active));
+  };
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries)ratios.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0);
     sync();
-  },{threshold:[0,.75,1]}).observe(photo);
+  },{threshold:[0,.75,.9,1]});
+  photos.forEach(photo=>observer.observe(photo));
   document.addEventListener('visibilitychange',sync);
 })();
 
@@ -7960,25 +8050,26 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 </style>
 
 <style id="fl-eff-wave-motion">
-/* A light pulse within the existing photographic wave, not a moving photo. */
-#fl-start .fl-eff-home-photo .fl-eff-wave-light {
+/* Preserve the photographs and animate only the light mapped onto each wave. */
+#fl-start [data-fl-wave] {position:relative}
+#fl-start [data-fl-wave] .fl-home-wave-light {
   position:absolute;inset:0;width:100%;height:100%;
   display:block;pointer-events:none;overflow:hidden;
   opacity:0;mix-blend-mode:screen;
 }
-#fl-start .fl-eff-home-photo.fl-eff-wave-visible .fl-eff-wave-light {opacity:1}
-#fl-start .fl-eff-wave-pulse {
+#fl-start [data-fl-wave].fl-home-wave-visible .fl-home-wave-light {opacity:1}
+#fl-start .fl-home-wave-pulse {
   animation:fl-eff-wave-flow 6.8s linear infinite;
   animation-play-state:paused;
 }
-#fl-start .fl-eff-home-photo.fl-eff-wave-visible .fl-eff-wave-pulse {animation-play-state:running}
+#fl-start [data-fl-wave].fl-home-wave-visible .fl-home-wave-pulse {animation-play-state:running}
 @keyframes fl-eff-wave-flow {
-  0%,6% {transform:translateX(65px)}
-  78%,100% {transform:translateX(1145px)}
+  0%,6% {transform:translateX(var(--fl-wave-start,65px))}
+  78%,100% {transform:translateX(var(--fl-wave-end,1145px))}
 }
 @media (prefers-reduced-motion:reduce) {
-  #fl-start .fl-eff-wave-light {display:none!important}
-  #fl-start .fl-eff-wave-pulse {animation:none!important}
+  #fl-start .fl-home-wave-light {display:none!important}
+  #fl-start .fl-home-wave-pulse {animation:none!important}
 }
 </style>
 

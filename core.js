@@ -65,16 +65,24 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
 })();
 
 
-// The photographic light pulse only travels while the efficiency card is in view.
+// One visible photograph at a time, to avoid competing motion while reading.
 (()=>{
-  const photo=document.querySelector('#fl-start .fl-eff-home-photo');
-  if(!photo||typeof IntersectionObserver!=='function')return;
-  let visible=false;
-  const sync=()=>photo.classList.toggle('fl-eff-wave-visible',visible&&!document.hidden);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting&&entry.intersectionRatio>=.75;
+  const photos=[...document.querySelectorAll('#fl-start [data-fl-wave]')];
+  if(!photos.length||typeof IntersectionObserver!=='function')return;
+  const ratios=new Map();
+  const sync=()=>{
+    const candidates=photos.filter(photo=>(ratios.get(photo)||0)>=.75);
+    const center=window.innerHeight/2;
+    const distance=photo=>{const r=photo.getBoundingClientRect();return Math.abs(r.top+r.height/2-center)};
+    candidates.sort((a,b)=>distance(a)-distance(b));
+    const active=document.hidden?null:candidates[0];
+    photos.forEach(photo=>photo.classList.toggle('fl-home-wave-visible',photo===active));
+  };
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries)ratios.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0);
     sync();
-  },{threshold:[0,.75,1]}).observe(photo);
+  },{threshold:[0,.75,.9,1]});
+  photos.forEach(photo=>observer.observe(photo));
   document.addEventListener('visibilitychange',sync);
 })();
 
