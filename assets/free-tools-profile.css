@@ -136,3 +136,90 @@
   .fl-unified-tool .fl-compact-tool-copy {padding:0!important;}
   .fl-unified-tool .fl-compact-tool-copy :is(h2,p) {color:#133448!important;}
 }
+
+/* Shared compact file selection: one look, tool-specific formats and limits. */
+@media screen {
+  :is(.fl-unified-tool,html.fl-embedded) {
+    --fl-upload-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4'/%3E%3C/svg%3E");
+  }
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop,
+  html.fl-embedded main .nora-upload {
+    display:grid!important;grid-template-columns:42px minmax(0,1fr) max-content;
+    grid-template-rows:auto auto;align-items:center;justify-items:start;
+    gap:4px 12px!important;width:100%!important;max-width:100%;min-width:0!important;
+    box-sizing:border-box;min-height:0!important;padding:14px 16px!important;
+    border:1.5px dashed #7daeb8!important;border-radius:12px!important;
+    background:#f3f8f9!important;color:#133448!important;
+    text-align:left!important;cursor:pointer;box-shadow:none!important;
+    white-space:normal!important;line-height:1.4!important;
+  }
+  html.fl-embedded main .nora-upload {margin:12px 0!important;}
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop::before,
+  html.fl-embedded main .nora-upload::before {
+    content:"";grid-column:1;grid-row:1 / 4;align-self:center;justify-self:center;
+    width:28px;height:28px;background:#087c91;
+    mask:var(--fl-upload-icon) center/contain no-repeat;
+    -webkit-mask:var(--fl-upload-icon) center/contain no-repeat;
+    animation:fl-upload-pulse 3s ease-in-out 3;
+  }
+  html.fl-embedded main .nora-upload > svg {display:none!important;}
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop > strong,
+  html.fl-embedded main .nora-upload > strong {
+    grid-column:2;grid-row:1;align-self:end;color:#133448!important;
+    font-size:15px!important;font-weight:750!important;line-height:1.3!important;
+    margin:0!important;overflow-wrap:anywhere;letter-spacing:normal!important;
+  }
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop > small,
+  html.fl-embedded main .nora-upload > span {
+    grid-column:2;grid-row:2;align-self:start;margin:0!important;
+    color:#405d70!important;font-size:12px!important;font-weight:500!important;line-height:1.4!important;
+    overflow-wrap:anywhere;
+  }
+  html.fl-embedded main .nora-upload > span:last-of-type {grid-row:3;}
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop > .fl-upload-action,
+  html.fl-embedded main .nora-upload > .nora-upload-button {
+    grid-column:3;grid-row:1 / 4;align-self:center;justify-self:end;
+    display:inline-flex!important;align-items:center;justify-content:center;
+    min-height:42px!important;padding:9px 14px!important;margin:0!important;
+    border:0!important;border-radius:8px!important;background:#08768a!important;
+    color:#fff!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;
+    white-space:nowrap;box-shadow:none!important;
+  }
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop:is(:hover,:focus-visible,.is-dragging),
+  html.fl-embedded main .nora-upload:is(:hover,:focus-within,.dragging) {
+    background:#e9f4f6!important;border-color:#087c91!important;filter:none!important;
+  }
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop:focus-visible,
+  html.fl-embedded main .nora-upload:focus-within {outline:2px solid #087c91!important;outline-offset:3px;}
+  html.fl-embedded main .nora-upload > #purchaseFile {grid-column:1 / -1;grid-row:4;width:100%;min-width:0;}
+  html.fl-embedded main .nora-upload > #purchaseFile[hidden] {display:none!important;}
+  .fl-unified-tool :is(#sc-open,#wf-open-project)::before {
+    content:"";display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:6px;
+    background:currentColor;mask:var(--fl-upload-icon) center/contain no-repeat;
+    -webkit-mask:var(--fl-upload-icon) center/contain no-repeat;
+  }
+  .fl-unified-tool .fl-quality-file-status:empty {display:none!important;}
+  html.fl-embedded .fl-native-upload {flex:0 0 100%;margin:8px 0!important;}
+  html.fl-embedded .fl-native-offer-import {border:0!important;background:transparent!important;padding:0!important;}
+  @keyframes fl-upload-pulse {
+    0%,100% {transform:translateY(0);opacity:1}
+    50% {transform:translateY(-3px);opacity:.65}
+  }
+}
+@media screen and (max-width:680px) {
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop,
+  html.fl-embedded main .nora-upload {
+    grid-template-columns:30px minmax(0,1fr);gap:3px 10px!important;padding:12px!important;
+  }
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop::before,
+  html.fl-embedded main .nora-upload::before {grid-row:1 / 3;width:24px;height:24px;}
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop > .fl-upload-action,
+  html.fl-embedded main .nora-upload > .nora-upload-button {
+    grid-column:2;grid-row:4;justify-self:start;margin-top:5px!important;
+  }
+  html.fl-embedded main .nora-upload > #purchaseFile {grid-row:5;}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.fl-unified-tool,html.fl-embedded) label.fl-quality-drop::before,
+  html.fl-embedded main .nora-upload::before {animation:none!important;}
+}
