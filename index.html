@@ -3474,7 +3474,7 @@ body.fl-modal-open{overflow:hidden}
 }
 #about-section .fl-about-hero {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-  align-items:stretch;overflow:hidden;
+  align-items:stretch;overflow:hidden;min-height:0;
   border:1px solid #cfe2e4;border-radius:22px;
   background:linear-gradient(115deg,#f5fafb,#eaf5f4);
   margin:0;padding:0;
@@ -3495,12 +3495,13 @@ body.fl-modal-open{overflow:hidden}
   line-height:1.35;margin:0 0 12px;
 }
 #about-section .fl-about-art {
-  position:relative;min-width:0;min-height:255px;aspect-ratio:1.6/1;
+  position:relative;width:100%;min-width:0;min-height:0;aspect-ratio:3/2;
+  justify-self:stretch;align-self:stretch;
   margin:0;overflow:hidden;background:#e8f4f4;
 }
 #about-section .fl-about-art img {
-  position:absolute;display:block;width:100%;height:100%;max-width:none;
-  inset:0;object-fit:cover;object-position:center;
+  position:absolute;display:block;width:100%;height:100%;max-width:100%;
+  inset:0;margin:0;object-fit:cover;object-position:50% 50%;
 }
 #about-section :is(.fl-about-purpose,.fl-about-services,.fl-editorial-lead.fl-founder,.fl-about-contact) {
   min-width:0;margin:0;padding:clamp(21px,2.7vw,32px);
@@ -4125,10 +4126,10 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     <div class="fl-about-hero-copy">
       <h2 id="fl-about-title">Om FunktionLab</h2>
       <p class="fl-about-lead">Smarta funktioner för smartare företag.</p>
-      <p>FunktionLab är en svensk digital servicebyrå för mindre och medelstora företag. Vi utvecklar digitala funktioner som hjälper er att hitta nya kunder och få mer tid till ert arbete.</p>
+      <p>FunktionLab är en svensk digital servicebyrå för mindre och medelstora företag. Vi utvecklar digitala funktioner som hjälper er att hitta nya kunder och effektivisera er arbetsvardag.</p>
     </div>
     <figure class="fl-about-art">
-      <img src="assets/images/om-funktionlab-verktygslada-laptop.webp" alt="En digital verktygslåda med FunktionLabs F-symbol på en laptop i kontorsmiljö, där blåturkosa vågor binder samman kunskap och digitala funktioner." width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="assets/images/om-funktionlab-verktygslada-kunskap.webp" alt="En centrerad laptop med FunktionLabs F-symbol, en digital verktygslåda med bok, glödlampa och arbetsverktyg samt turkosblå vågor." width="1536" height="1024" loading="lazy" decoding="async">
     </figure>
   </header>
   <section class="fl-about-services" aria-labelledby="fl-about-services-title">
