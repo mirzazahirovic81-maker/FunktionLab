@@ -3981,11 +3981,11 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
         <option value="vvs" data-title="VVS- och ventilationsföretag" data-description="Hitta nya kunder som behöver VVS-service, ta emot tydligare offertförfrågningar och förenkla planeringen av serviceuppdrag." data-topic="vvs- och ventilationsföretag">VVS och ventilation</option>
         <option value="maleri" data-title="Måleriföretag" data-description="Låt era kunder räkna på pris direkt på webbplatsen. Få tydligare kundförfrågningar och lägg mindre tid på offertarbete." data-topic="måleriföretag">Måleriföretag</option>
         <option value="bygg" data-title="Bygg- och renoveringsföretag" data-description="Hitta nya uppdrag, låt kunderna beskriva sina projekt på webbplatsen och förenkla projektkalkylerna." data-topic="bygg- och renoveringsföretag">Bygg och renovering</option>
-        <option value="el" data-title="Elinstallationsföretag" data-description="Hitta nya företagskunder och samla in rätt uppgifter från kunderna innan ni tar fram en offert." data-topic="elinstallationsföretag">Elinstallation</option>
+        <option value="el" data-image-version="2" data-title="Elinstallationsföretag" data-description="Hitta nya företagskunder och samla in rätt uppgifter från kunderna innan ni tar fram en offert." data-topic="elinstallationsföretag">Elinstallation</option>
         <option value="fastighet" data-title="Fastighetsserviceföretag" data-description="Hitta nya serviceavtal, förenkla planeringen och automatisera återkommande arbetsuppgifter." data-topic="fastighetsserviceföretag">Fastighetsservice</option>
         <option value="energi" data-title="Energi- och teknikkonsulter" data-description="Hitta företag som behöver er kompetens och förenkla beräkningar, analyser och rapportering." data-topic="energi- och teknikkonsulter">Energi- och teknikkonsulter</option>
         <option value="industri" data-title="Industriserviceföretag" data-description="Hitta nya företagskunder och förenkla hanteringen av arbetsorder och serviceuppdrag." data-topic="industriserviceföretag">Industriservice</option>
-        <option value="stad" data-title="Städ- och lokalvårdsföretag" data-description="Hitta nya kunder och låt dem göra prisberäkningar utifrån lokalens storlek och städbehov." data-topic="städ- och lokalvårdsföretag">Städ och lokalvård</option>
+        <option value="stad" data-image-version="2" data-title="Städ- och lokalvårdsföretag" data-description="Hitta nya kunder och låt dem göra prisberäkningar utifrån lokalens storlek och städbehov." data-topic="städ- och lokalvårdsföretag">Städ och lokalvård</option>
         <option value="mark" data-title="Mark- och trädgårdsföretag" data-description="Hitta nya uppdrag och låt kunderna beskriva sina projekt genom interaktiva offertfunktioner." data-topic="mark- och trädgårdsföretag">Mark och trädgård</option>
         <option value="ekonomi" data-title="Redovisningsbyråer" data-description="Förenkla dokumenthanteringen och automatisera återkommande administrativa arbetsuppgifter." data-topic="redovisningsbyråer">Redovisningsbyråer</option>
       </select>
@@ -4005,7 +4005,16 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     </div>
   </div>
 </article>
-<article class="fl-start-about"><h2>Om FunktionLab</h2><p>En svensk digital servicebyrå för mindre och medelstora företag. Vi utvecklar lösningar utifrån era behov.</p><a href="#om" data-go="om">Läs mer om FunktionLab →</a></article><nav class="fl-end-nav" aria-label="Sidnavigering"><a href="#hem" data-go="hem">↑ Till toppen</a></nav></section><section id="affarsmatch-section" style="display:none" class="fl-start">
+<article class="fl-start-about" aria-labelledby="fl-start-about-title">
+  <div class="fl-start-about-copy">
+    <h2 id="fl-start-about-title">Om FunktionLab</h2>
+    <p>En svensk digital servicebyrå för mindre och medelstora företag. Vi utvecklar lösningar utifrån era behov.</p>
+    <a class="fl-start-about-link" href="#om" data-go="om">Läs mer om FunktionLab <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="fl-start-about-mark" aria-hidden="true">
+    <img src="assets/images/funktionlab-f-mark.webp" alt="" width="322" height="450" loading="lazy" decoding="async">
+  </div>
+</article><nav class="fl-end-nav" aria-label="Sidnavigering"><a href="#hem" data-go="hem">↑ Till toppen</a></nav></section><section id="affarsmatch-section" style="display:none" class="fl-start">
 <header id="affarsmatch-intro-hero" class="sd-head sd-head-signature" aria-labelledby="affarsmatch-intro-title">
   <figure class="sd-signature-media"><img src="assets/images/affarsmatch-signaturbild.webp" width="1672" height="941" alt="Illustration av företag som sammanlänkas genom ett turkost flöde av produkter och tjänster" decoding="async" loading="lazy"></figure>
   <div class="sd-signature-deck">
@@ -4168,7 +4177,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
       <p>FunktionLab är en svensk digital servicebyrå för mindre och medelstora företag. Vi utvecklar digitala funktioner som hjälper er att hitta nya kunder och få mer tid till ert arbete.</p>
     </div>
     <figure class="fl-about-art">
-      <img src="assets/images/om-funktionlab-signaturbild.webp?v=3" alt="Illustration av en naturlig arbetsmiljö där behovsanpassade digitala funktioner utvecklas på datorer, med analys och en interaktiv företagswebbplats på skärmarna" width="1672" height="941" loading="lazy" decoding="async">
+      <img src="assets/images/om-funktionlab-affarer.webp" alt="Illustration av företagskontakter, arbetsplanering och en interaktiv företagswebbplats i en praktisk arbetsmiljö." width="1536" height="1024" loading="lazy" decoding="async">
     </figure>
   </header>
   <section class="fl-about-services" aria-labelledby="fl-about-services-title">
@@ -6720,12 +6729,143 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
     if(!option)return;
     title.textContent=option.dataset.title;
     description.textContent=option.dataset.description;
-    image.src='assets/images/bransch-'+option.value+'.webp';
+    image.src='assets/images/bransch-'+option.value+'.webp'+(option.dataset.imageVersion?'?v='+encodeURIComponent(option.dataset.imageVersion):'');
     button.dataset.contactTopic='digitala lösningar för '+option.dataset.topic;
   }
   select.addEventListener('change',update);
   update();
 })();
 </script>
+
+
+<style id="fl-start-about-f-20261221">
+#fl-start > .fl-start-about {
+  box-sizing:border-box;
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr);
+  align-items:stretch;
+  gap:clamp(16px,2.4vw,27px);
+  padding:clamp(18px,2.4vw,27px);
+  background:linear-gradient(115deg,#fff 40%,#f2f9fa);
+  border:1px solid #d4e4e6;
+  border-radius:22px;
+  overflow:hidden;
+}
+#fl-start .fl-start-about-copy {
+  align-self:center;
+  min-width:0;
+  padding:clamp(2px,.5vw,7px);
+}
+#fl-start #fl-start-about-title {
+  color:#153448;
+  margin:0 0 12px;
+  line-height:1.15;
+}
+#fl-start .fl-start-about-copy p {
+  color:#476475;
+  margin:0 0 17px;
+  line-height:1.55;
+  max-width:540px;
+}
+#fl-start .fl-start-about-link {
+  display:inline-flex;
+  box-sizing:border-box;
+  max-width:100%;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:#176977!important;
+  background:#fff;
+  border:1px solid #9dc8cc;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:750;
+  min-height:44px;
+  line-height:1.35;
+  padding:10px 15px;
+}
+#fl-start .fl-start-about-link:hover {
+  background:#e4f4f3;
+  border-color:#176e78;
+}
+#fl-start .fl-start-about-link:focus-visible {
+  outline:2px solid #176e78;
+  outline-offset:3px;
+}
+#fl-start .fl-start-about-mark {
+  display:grid;
+  position:relative;
+  isolation:isolate;
+  place-items:center;
+  min-width:0;
+  min-height:166px;
+  overflow:hidden;
+  border:1px solid #d0e7e7;
+  border-radius:15px;
+  background:
+    radial-gradient(ellipse at 63% 36%,rgba(255,255,255,.92),transparent 65%),
+    linear-gradient(140deg,#e1f4f3,#d5edee);
+}
+#fl-start .fl-start-about-mark::before,
+#fl-start .fl-start-about-mark::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:132%;
+  aspect-ratio:2.6/1;
+  border:1px solid rgba(32,152,166,.18);
+  border-radius:50%;
+  transform:rotate(-25deg);
+  pointer-events:none;
+}
+#fl-start .fl-start-about-mark::after {
+  width:155%;
+  transform:translateY(12%) rotate(-25deg);
+  border-color:rgba(32,152,166,.12);
+}
+#fl-start .fl-start-about-mark img {
+  display:block!important;
+  width:auto;
+  height:clamp(108px,10vw,148px);
+  max-width:68%;
+  object-fit:contain;
+  margin:0;
+  filter:drop-shadow(0 10px 13px rgba(13,86,138,.12));
+}
+@media(max-width:550px) {
+  #fl-start > .fl-start-about {
+    grid-template-columns:minmax(0,1fr) 80px;
+    gap:10px 12px;
+    padding:18px;
+  }
+  #fl-start .fl-start-about-copy {display:contents}
+  #fl-start #fl-start-about-title {
+    align-self:center;
+    grid-column:1;
+    grid-row:1;
+    margin:0;
+  }
+  #fl-start .fl-start-about-mark {
+    grid-column:2;
+    grid-row:1;
+    min-height:76px;
+    border-radius:12px;
+  }
+  #fl-start .fl-start-about-mark img {height:58px;max-width:76%}
+  #fl-start .fl-start-about-copy p {
+    grid-column:1/-1;
+    grid-row:2;
+    margin:0 0 4px;
+  }
+  #fl-start .fl-start-about-link {
+    grid-column:1/-1;
+    grid-row:3;
+    width:fit-content;
+    justify-self:start;
+  }
+}
+</style>
 
 </body></html>
