@@ -3977,12 +3977,12 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
   <div class="sd-signature-deck">
     <div class="sd-signature-copy">
       <h2 id="affarsmatch-intro-title">Affärsmatchning</h2>
-      <p>Med vår egenutvecklade digitala tjänst <strong>Affärsmatch</strong> letar vi efter företag som kan behöva det ni erbjuder. Ni får förslag på möjliga kunder och kan lägga mer tid på själva kundkontakten.</p>
+      <p>Med vår egenutvecklade digitala tjänst <strong>Affärsmatch</strong> letar vi efter företag som kan behöva det ni erbjuder. FunktionLab sköter hela sökningen åt er och levererar konkreta förslag på företag som ni kan kontakta.</p>
     </div>
     <div class="sd-signature-actions">
       <button type="button" id="sd-play" data-sd-start aria-controls="sd-workspace">▶ Starta interaktiv demo</button>
       <button type="button" class="sd-request-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button>
-      <p class="sd-demo-hint">Prova utan konto eller egna uppgifter.</p>
+      <p class="sd-demo-hint">Demon visar en simulerad sökning. Inga egna uppgifter behövs.</p>
     </div>
   </div>
 </header>
@@ -3990,19 +3990,17 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
   <div class="fl-match-feature fl-match-method-feature">
     <div class="fl-match-intro">
       <h2>Så fungerar Affärsmatch</h2>
-      <p class="fl-match-description">Ni berättar vad ni säljer och vilka kunder ni söker. Vi letar efter företag som kan behöva era produkter eller tjänster.</p>
       <ol class="fl-match-method">
-        <li><div><strong>Söker</strong><p>Letar efter företag med nya behov.</p></div></li>
-        <li><div><strong>Jämför</strong><p>Ser om det ni säljer passar deras behov.</p></div></li>
-        <li><div><strong>Väljer ut</strong><p>Bedömer vilka företag som är värda att kontakta.</p></div></li>
-        <li><div><strong>Sammanställer</strong><p>Visar företag, deras behov och hur ni kan kontakta dem.</p></div></li>
+        <li><div><strong>Ni skickar en förfrågan</strong><p>Berätta vad ni erbjuder och vilka kunder ni söker.</p></div></li>
+        <li><div><strong>FunktionLab gör matchningen</strong><p>Vi matchar era erbjudanden med marknadens behov.</p></div></li>
+        <li><div><strong>Ni får konkreta kundförslag</strong><p>Vi levererar en sammanställning över företag, deras behov och hur ni kan kontakta dem.</p></div></li>
       </ol>
     </div>
-    <figure class="am-visual am-radar-stage" aria-label="Exempel på hur Affärsmatch hittar möjliga kunder">
-  <figcaption class="am-stage-caption"><strong>Från erbjudande till kundkontakt</strong><span>Exempel</span></figcaption>
+    <figure class="am-visual am-radar-stage" aria-label="Illustration av hur Affärsmatch hittar möjliga kunder">
+  <figcaption class="am-stage-caption"><strong>Från erbjudande till kundkontakt</strong></figcaption>
   <div class="am-stage-offer">
     <span class="am-stage-label">Ert erbjudande</span>
-    <strong>Service av ventilationssystem</strong>
+    <strong>Energiuppföljning för fastigheter</strong>
   </div>
   <div class="am-stage-content">
     <div class="am-stage-signals">
@@ -4018,11 +4016,6 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
       <span class="am-stage-process">Hittar möjliga kunder</span>
     </div>
   </div>
-  <div class="am-stage-output-arrow" aria-hidden="true">↓</div>
-  <div class="am-stage-result">
-    <span class="am-stage-check" aria-hidden="true">✓</span>
-    <div><small>Möjlig kund</small><strong>Fastighetsbolag planerar en ventilationsåtgärd.</strong><span class="am-stage-contact-note">Företag att kontakta</span></div>
-  </div>
 </figure>
   </div>
 
@@ -4030,9 +4023,8 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
 <div class="sd-demo" id="affarsmatch-demo">
   <div class="sd-demo-heading">
     <div>
-      <span class="sd-kicker">Prova ett exempel</span>
-      <h2>Se hur vi hittar möjliga kunder</h2>
-      <p>Följ ett exempel där vi söker efter kunder åt ett företag. Ni får se fem exempel på företag med passande behov.</p>
+      <h2>Se hur vi hittar era möjliga kunder</h2>
+      <p>Demon visar hur FunktionLab söker efter kunder åt ett företag. Ni får se fem fiktiva företag med behov som passar företagets erbjudande.</p>
     </div>
     <button type="button" class="fl-inquiry-cta sd-start-inline" id="sd-play-inline" data-sd-start aria-controls="sd-workspace">▶ Starta interaktiv demo</button>
   </div>
@@ -4043,7 +4035,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
   </div>
   <progress id="sd-progress-bar" max="10" value="0" aria-label="Demonstrationens förlopp"></progress>
 </div>
-<div class="sd-grid" id="sd-workspace"><div class="sd-panel"><span class="sd-kicker">01 / ERT FÖRETAG</span><h3>Berätta om ert företag</h3><label>Företagets namn<div class="sd-field" data-example="Exempel Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder ni?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vilka kunder söker ni?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Starta demon ovan. Uppgifterna fylls i åt er.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Möjliga kunder</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article><article class="sd-result" hidden><span class="sd-num">04</span><div><h4>Ängsbro Förvaltning AB</h4><small>Bostadsförvaltning</small><p>Behöver identifiera avvikande värmeanvändning.</p><span class="sd-match">✓ Avvikelseanalys</span></div></article><article class="sd-result" hidden><span class="sd-num">05</span><div><h4>Västlunden Logistik AB</h4><small>Lager och logistik</small><p>Planerar energieffektivisering av lagerbyggnader.</p><span class="sd-match">✓ Energieffektivisering</span></div></article></div></div></div><p class="sd-note">Företagen och behoven är påhittade. Det här är ett exempel, ingen riktig sökning. Inga uppgifter skickas.</p></div>
+<div class="sd-grid" id="sd-workspace"><div class="sd-panel"><span class="sd-kicker">01 / FÖRETAGET</span><h3>Företagets uppgifter</h3><label>Företagets namn<div class="sd-field" data-example="Demo Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder företaget?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vilka kunder söker företaget?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Starta demon ovan. De fiktiva uppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Möjliga kunder</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article><article class="sd-result" hidden><span class="sd-num">04</span><div><h4>Ängsbro Förvaltning AB</h4><small>Bostadsförvaltning</small><p>Behöver identifiera avvikande värmeanvändning.</p><span class="sd-match">✓ Avvikelseanalys</span></div></article><article class="sd-result" hidden><span class="sd-num">05</span><div><h4>Västlunden Logistik AB</h4><small>Lager och logistik</small><p>Planerar energieffektivisering av lagerbyggnader.</p><span class="sd-match">✓ Energieffektivisering</span></div></article></div></div></div><p class="sd-note">Företagen och behoven är påhittade. Sökningen är simulerad och inga uppgifter skickas.</p></div>
 <article class="fl-inquiry-panel fl-match-bottom-inquiry">
     <div><h2>Vill ni hitta fler kunder?</h2>
     <p>Berätta vad ni säljer och vilka kunder ni söker. Vi bedömer hur vi kan hjälpa er och tar fram ett prisförslag.</p></div>
@@ -5393,7 +5385,7 @@ form.addEventListener('submit',async function(event){
     fields.forEach(f=>{f.firstElementChild.textContent='';f.classList.remove('active')});
     status.textContent='Företagets uppgifter fylls i…';
     scan.classList.remove('active');wire.classList.remove('active');
-    profileNote.textContent='Exempeluppgifterna fylls i automatiskt.';
+    profileNote.textContent='De fiktiva företagsuppgifterna fylls i automatiskt.';
     progress.hidden=false;bar.max=total;
     showStage('Företagets uppgifter fylls i','Fyller i företagets uppgifter',0,'running');
     progress.focus({preventScroll:true});
@@ -5408,24 +5400,24 @@ form.addEventListener('submit',async function(event){
       showStage('Företagets uppgifter fylls i',completed+' av '+fields.length+' fält ifyllda',completed,'running');
       await wait(160);
     }
-    profileNote.textContent='Uppgifterna är klara. Nu visas ett exempel på hur sökningen går till.';
+    profileNote.textContent='Uppgifterna är klara. Nu visas hur FunktionLab söker fram möjliga kunder.';
     scan.classList.add('active');wire.classList.add('active');
-    status.textContent='Letar efter företag som kan behöva ert erbjudande…';
+    status.textContent='Letar efter företag med behov som passar erbjudandet…';
     showStage('Visar hur en sökning går till','Letar efter företag med passande behov',completed,'running');
     await wait(1400);
     wire.classList.remove('active');scan.classList.remove('active');completed++;
-    profileNote.textContent='Uppgifterna är klara. Se vilka möjliga kunder som hittades.';
-    showStage('Visar resultatet','0 av '+cards.length+' exempel på möjliga kunder',completed,'running');
-    status.textContent='Visar möjliga kunder i exemplet…';
+    profileNote.textContent='Sökningen är simulerad. Se vilka fiktiva kundförslag den ger.';
+    showStage('Visar resultatet','0 av '+cards.length+' fiktiva kundförslag',completed,'running');
+    status.textContent='Visar möjliga kunder från den simulerade sökningen…';
     if(showResultsOnMobile())await wait(400);
     for(let i=0;i<cards.length;i++){
       cards[i].hidden=false;completed++;
-      const detail=(i+1)+' av '+cards.length+' exempel på möjliga kunder';
+      const detail=(i+1)+' av '+cards.length+' fiktiva kundförslag';
       status.textContent=detail;
       showStage('Visar resultatet',detail,completed,'running');
       await wait(350);
     }
-    status.textContent=cards.length+' exempel på möjliga kunder';
+    status.textContent=cards.length+' fiktiva kundförslag';
     showStage('Demonstrationen är klar',status.textContent,total,'complete');
     running=false;buttons.forEach(button=>{button.disabled=false;button.textContent='↻ Spela upp igen'});
   }
@@ -6374,6 +6366,50 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 @media(max-width:550px) {
   #fl-start > .fl-web-home .fl-web-home-copy {padding:20px}
   #fl-start > .fl-web-home .fl-web-home-actions>* {width:100%;justify-content:center;text-align:center}
+}
+</style>
+
+
+<style id="fl-affarsmatch-process-20261221">
+/* Tre tydliga steg från förfrågan till en levererad kundlista. */
+#affarsmatch-page-hero.fl-match-light {padding:clamp(18px,2.4vw,27px)}
+#affarsmatch-page-hero .fl-match-method-feature {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+  gap:clamp(18px,2.7vw,32px);
+  align-items:center;
+}
+#affarsmatch-page-hero .fl-match-intro h2 {margin:0 0 15px}
+#affarsmatch-page-hero .fl-match-method {margin:0;gap:14px}
+#affarsmatch-page-hero .fl-match-method li {gap:11px}
+#affarsmatch-page-hero .fl-match-method li::before {
+  flex-basis:30px;
+  height:30px;
+  font-size:13px;
+}
+#affarsmatch-page-hero .fl-match-method strong {
+  font-size:clamp(15px,1.3vw,17px);
+  line-height:1.35;
+}
+#affarsmatch-page-hero .fl-match-method p {font-size:14px;line-height:1.5;margin:3px 0 0}
+#affarsmatch-page-hero .am-radar-stage {
+  box-sizing:border-box;
+  width:100%;
+  max-width:475px;
+  justify-self:end;
+  padding:clamp(12px,1.6vw,18px);
+}
+#affarsmatch-page-hero .am-stage-caption {margin-bottom:10px}
+#affarsmatch-page-hero .am-stage-offer {padding:8px 10px}
+#affarsmatch-page-hero .am-stage-content {margin-top:9px;gap:6px}
+#affarsmatch-page-hero .am-center .am-radar {max-width:152px}
+#affarsmatch-page-hero .am-stage-tag {padding:6px 8px}
+#affarsmatch-demo .sd-demo-heading h2 {margin-top:0}
+@media(max-width:1000px) {
+  #affarsmatch-page-hero .am-radar-stage {max-width:none;justify-self:stretch}
+}
+@media(max-width:550px) {
+  #affarsmatch-page-hero .fl-match-method-feature {grid-template-columns:minmax(0,1fr);gap:18px}
+  #affarsmatch-page-hero .am-center .am-radar {max-width:138px}
 }
 </style>
 
