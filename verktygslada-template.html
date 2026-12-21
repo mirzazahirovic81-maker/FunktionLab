@@ -3122,14 +3122,13 @@ body.fl-modal-open{overflow:hidden}
   <figcaption class="am-stage-caption"><strong>Från erbjudande till kundkontakt</strong></figcaption>
   <div class="am-stage-offer">
     <span class="am-stage-label">Ert erbjudande</span>
-    <strong>Energieffektivisering för fastigheter</strong>
+    <strong>VVS-installation och service</strong>
   </div>
   <div class="am-stage-content">
     <div class="am-stage-signals">
-      <span class="am-stage-label">Tecken på behov</span>
-      <span class="am-stage-tag">Nya behov</span>
-      <span class="am-stage-tag">Investeringar</span>
-      <span class="am-stage-tag">Nya projekt</span>
+      <span class="am-stage-label">Vad vi letar efter</span>
+      <span class="am-stage-tag">Planerade renoveringar</span>
+      <span class="am-stage-tag">Behov av VVS-service</span>
     </div>
     <span class="am-stage-flow-arrow" aria-hidden="true">→</span>
     <div class="am-center">
@@ -3192,16 +3191,16 @@ body.fl-modal-open{overflow:hidden}
   </div>
   <div class="am-stage-content">
     <div class="am-stage-signals">
-      <span class="am-stage-label">Tecken på behov</span>
-      <span class="am-stage-tag">Nya behov</span>
-      <span class="am-stage-tag">Investeringar</span>
-      <span class="am-stage-tag">Nya projekt</span>
+      <span class="am-stage-label">Vad vi letar efter</span>
+      <span class="am-stage-tag">Företag som vill sänka energikostnaderna</span>
+      <span class="am-stage-tag">Företag som behöver bättre energiuppföljning</span>
+      <span class="am-stage-tag">Företag som planerar energieffektivisering</span>
     </div>
-    <span class="am-stage-flow-arrow" aria-hidden="true">→</span>
+    <span class="am-stage-flow-arrow" aria-hidden="true">↓</span>
     <div class="am-center">
       <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
       <strong>Affärsmatch</strong>
-      <span class="am-stage-process">Hittar möjliga kunder</span>
+      <span class="am-stage-process">Vi hittar företag med behov som passar ert erbjudande.</span>
     </div>
   </div>
 </figure>
@@ -5096,6 +5095,103 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 @media(max-width:550px) {
   #affarsmatch-page-hero .fl-match-method-feature {grid-template-columns:minmax(0,1fr);gap:18px}
   #affarsmatch-page-hero .am-center .am-radar {max-width:138px}
+}
+</style>
+
+
+<style id="fl-affarsmatch-radar-cases-20261221">
+/* Startsidan: en kort och konkret VVS-matchning med radarn intill. */
+#affarsmatch-home-card .am-stage-content {
+  grid-template-columns:minmax(0,1.08fr) 18px minmax(0,.92fr);
+}
+#affarsmatch-home-card .am-stage-label,
+#affarsmatch-page-hero .am-stage-label {font-size:12px}
+#affarsmatch-home-card .am-stage-tag,
+#affarsmatch-page-hero .am-stage-tag {
+  gap:8px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#affarsmatch-home-card .am-stage-tag::before,
+#affarsmatch-page-hero .am-stage-tag::before {
+  content:"✓";
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  flex:0 0 16px;
+  height:16px;
+  border:1.5px solid #26949a;
+  border-radius:50%;
+  color:#197e87;
+  background:transparent;
+  font-size:11px;
+  font-weight:750;
+  line-height:1;
+}
+/* Undersidan: en tydligare förklaring med hela kundbehovslistan,
+   följd av den animerade radarn och själva matchningsresultatets innebörd. */
+#affarsmatch-page-hero .am-stage-content {
+  grid-template-columns:minmax(0,1fr);
+  margin:13px 0 0;
+  gap:8px;
+}
+#affarsmatch-page-hero .am-stage-signals {gap:6px}
+#affarsmatch-page-hero .am-stage-signals .am-stage-label {
+  margin-bottom:2px;
+  color:#1e6070;
+  font-weight:750;
+}
+#affarsmatch-page-hero .am-stage-tag {
+  padding:8px 10px;
+  font-size:13px;
+  font-weight:600;
+  color:#244b5a;
+}
+#affarsmatch-page-hero .am-stage-flow-arrow {font-size:19px;height:20px}
+#affarsmatch-page-hero .am-stage-content .am-center {
+  display:grid;
+  grid-template-columns:minmax(76px,105px) minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-items:center;
+  column-gap:10px;
+  text-align:left;
+  min-width:0;
+  padding:7px 10px;
+  background:#d9eeec;
+  border:1px solid #bcdfdc;
+  border-radius:12px;
+}
+#affarsmatch-page-hero .am-center .am-radar {
+  grid-column:1;
+  grid-row:1/3;
+  width:100%;
+  max-width:105px;
+  margin:0;
+}
+#affarsmatch-page-hero .am-center>strong {
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+  font-size:14px;
+}
+#affarsmatch-page-hero .am-stage-process {
+  grid-column:2;
+  grid-row:2;
+  align-self:start;
+  font-size:12px;
+  line-height:1.45;
+  margin:3px 0 0;
+}
+@media(max-width:550px) {
+  #affarsmatch-home-card .am-stage-content {
+    grid-template-columns:minmax(0,1.08fr) 15px minmax(0,.92fr);
+    gap:4px;
+  }
+  #affarsmatch-home-card .am-stage-tag {font-size:11px;gap:5px;padding:6px}
+  #affarsmatch-page-hero .am-stage-content .am-center {
+    grid-template-columns:minmax(65px,86px) minmax(0,1fr);
+    column-gap:8px;
+  }
 }
 </style>
 
