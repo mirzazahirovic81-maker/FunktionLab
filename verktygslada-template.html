@@ -3084,29 +3084,13 @@ body.fl-modal-open{overflow:hidden}
     <div class="fl-match-home-copy">
       <h2>Affärsmatchning</h2>
       <p class="fl-match-lead">Hitta rätt företag att kontakta.</p>
-      <p>Ni får förslag på nya kunder som kan behöva er hjälp.</p>
+      <p>Med vår egenutvecklade tjänst Affärsmatch får ni förslag på nya kunder som kan behöva er hjälp.</p>
       <div class="fl-match-actions"><a class="fl-affarsmatch-page-link fl-affarsmatch-cta-refined" data-go="affarsmatch" href="#affarsmatch"><span>Så hittar ni nya kunder</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button></div>
     </div>
-    <figure class="am-visual am-radar-stage" aria-label="Illustration av hur Affärsmatch hittar möjliga kunder">
-  <figcaption class="am-stage-caption"><strong>Från erbjudande till kundkontakt</strong></figcaption>
-  <div class="am-stage-offer">
-    <span class="am-stage-label">Ert erbjudande</span>
-    <strong>VVS-installation och service</strong>
-  </div>
-  <div class="am-stage-content">
-    <div class="am-stage-signals">
-      <span class="am-stage-label">Vad vi letar efter</span>
-      <span class="am-stage-tag">Planerade renoveringar</span>
-      <span class="am-stage-tag">Behov av VVS-service</span>
-    </div>
-    <span class="am-stage-flow-arrow" aria-hidden="true">→</span>
-    <div class="am-center">
-      <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
-      <strong>Affärsmatch</strong>
-      <span class="am-stage-process">Hittar möjliga kunder</span>
-    </div>
-  </div>
-</figure>
+    <figure class="fl-home-radar-signature">
+      <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#a0e9e3" opacity=".58"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#61dfd0" opacity=".36"/><path d="M120 120H220" stroke="#9df7eb" stroke-width="2.4"/></g><g fill="#8cf6e7"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+      <figcaption>Matchar ert erbjudande med marknadens behov</figcaption>
+    </figure>
   </div>
 </article><article class="fl-home-showcase fl-eff-home" aria-labelledby="fl-eff-home-title">
   <div class="fl-showcase-copy fl-eff-home-copy">
@@ -5673,6 +5657,92 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 @media(prefers-reduced-motion:reduce) {
   #affarsmatch-page-hero .fl-match-radar-hero .fl-radar-sweep,
   #affarsmatch-page-hero .fl-match-radar-hero .fl-radar-point {animation:none!important}
+}
+</style>
+
+
+<style id="fl-affarsmatch-home-signature-20261221">
+/* Startsidan: låt den animerade radarn vara tjänstens signaturmotiv. */
+#affarsmatch-home-card.fl-match-light {
+  border-color:#bcdadd;
+  background:linear-gradient(112deg,#fff 28%,#f0f9f8 100%)!important;
+  box-shadow:0 10px 24px #123e4d0d;
+  padding:clamp(18px,2.7vw,30px);
+}
+#affarsmatch-home-card .fl-match-feature {
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(20px,3vw,34px);
+}
+#affarsmatch-home-card .fl-match-home-copy .fl-match-lead {
+  color:var(--fl-subpage-subtitle,#00759f)!important;
+}
+#affarsmatch-home-card .fl-home-radar-signature {
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:6px;
+  min-width:0;
+  width:100%;
+  max-width:475px;
+  box-sizing:border-box;
+  overflow:hidden;
+  justify-self:end;
+  margin:0;
+  padding:18px 16px 20px;
+  border:1px solid #214e5b;
+  border-radius:16px;
+  background:radial-gradient(ellipse at 50% 45%,#1e666d 0%,#143e50 48%,#102d40 100%);
+}
+#affarsmatch-home-card .fl-home-radar-signature::before {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  content:"";
+  pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 50% 45%,transparent 0 42px,#91deda13 43px 44px,transparent 45px 60px),
+    linear-gradient(90deg,transparent 49.8%,#a7f1e916 50%,transparent 50.2%);
+  opacity:.75;
+  mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 100%);
+}
+#affarsmatch-home-card .fl-home-radar-signature .am-radar {
+  margin:0;
+  width:min(72%,225px);
+  max-width:100%;
+  filter:drop-shadow(0 0 13px #51d9d644);
+}
+#affarsmatch-home-card .fl-home-radar-signature .fl-radar-sweep {
+  animation-duration:8s;
+}
+#affarsmatch-home-card .fl-home-radar-signature figcaption {
+  max-width:29ch;
+  margin:0;
+  font-size:clamp(13px,1.2vw,15px);
+  font-weight:650;
+  line-height:1.45;
+  letter-spacing:0;
+  color:#e4fbf7;
+  text-align:center;
+}
+@media(max-width:730px) {
+  #affarsmatch-home-card .fl-match-feature {
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+  }
+  #affarsmatch-home-card .fl-home-radar-signature {
+    max-width:none;
+    justify-self:stretch;
+    padding:12px 12px 15px;
+  }
+  #affarsmatch-home-card .fl-home-radar-signature .am-radar {
+    width:min(66%,180px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #affarsmatch-home-card .fl-home-radar-signature .fl-radar-sweep,
+  #affarsmatch-home-card .fl-home-radar-signature .fl-radar-point {animation:none!important}
 }
 </style>
 
