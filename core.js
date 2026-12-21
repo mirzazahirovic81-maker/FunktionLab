@@ -67,22 +67,47 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
 
 // One visible photograph at a time, to avoid competing motion while reading.
 (()=>{
-  const photos=[...document.querySelectorAll('#fl-start [data-fl-wave]')];
+  const photos=[...document.querySelectorAll('[data-fl-wave]')];
   if(!photos.length||typeof IntersectionObserver!=='function')return;
   const ratios=new Map();
+  // Subpage photographs have responsive object-fit and object-position crops.
+  // Match their actual painted image rectangle, not the surrounding figure.
+  const fit=photo=>{
+    if(!photo.dataset.flWave.startsWith('inner-'))return true;
+    const img=photo.querySelector('img'),svg=photo.querySelector('.fl-home-wave-light');
+    if(!img||!svg||!img.naturalWidth||!img.naturalHeight)return false;
+    const r=img.getBoundingClientRect(),p=photo.getBoundingClientRect();
+    if(!r.width||!r.height)return false;
+    const css=getComputedStyle(img);
+    const scale=css.objectFit==='contain'?Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight):Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight);
+    const w=css.objectFit==='fill'?r.width:img.naturalWidth*scale;
+    const h=css.objectFit==='fill'?r.height:img.naturalHeight*scale;
+    const pos=css.objectPosition.split(/\s+/);
+    const offset=(v,space)=>v?.endsWith('%')?parseFloat(v)*space/100:v?.endsWith('px')?parseFloat(v):space/2;
+    Object.assign(svg.style,{left:(r.left-p.left-photo.clientLeft+offset(pos[0],r.width-w))+'px',top:(r.top-p.top-photo.clientTop+offset(pos[1],r.height-h))+'px',width:w+'px',height:h+'px',right:'auto',bottom:'auto'});
+    return true;
+  };
   const sync=()=>{
-    const candidates=photos.filter(photo=>(ratios.get(photo)||0)>=.75);
+    const candidates=photos.filter(photo=>(ratios.get(photo)||0)>=.75&&photo.getClientRects().length);
     const center=window.innerHeight/2;
     const distance=photo=>{const r=photo.getBoundingClientRect();return Math.abs(r.top+r.height/2-center)};
     candidates.sort((a,b)=>distance(a)-distance(b));
-    const active=document.hidden?null:candidates[0];
+    const active=document.hidden?null:candidates.find(fit);
     photos.forEach(photo=>photo.classList.toggle('fl-home-wave-visible',photo===active));
   };
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries)ratios.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0);
     sync();
   },{threshold:[0,.75,.9,1]});
-  photos.forEach(photo=>observer.observe(photo));
+  const resize=typeof ResizeObserver==='function'?new ResizeObserver(sync):null;
+  photos.forEach(photo=>{
+    observer.observe(photo);
+    if(photo.dataset.flWave.startsWith('inner-')){
+      const img=photo.querySelector('img');
+      if(img){resize?.observe(img);img.addEventListener('load',sync);}
+    }
+  });
+  window.addEventListener('resize',sync);
   document.addEventListener('visibilitychange',sync);
 })();
 
