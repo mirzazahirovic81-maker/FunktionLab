@@ -2,7 +2,7 @@
   "id": "chart",
   "name": "Skapa diagram av data",
   "category": "Produktivitet",
-  "description": "Gör din data begriplig med automatiska insikter, snygga diagram och presentationsklara bilder.",
+  "description": "Gör ett diagram av era uppgifter och spara en bild som kan användas i presentationer.",
   "icon": "chart",
   "keywords": "diagram graf visualisering excel xlsx csv statistik data stapeldiagram linjediagram cirkeldiagram presentation png svg  presentera siffror skapa grafer datavisualisering beslutsunderlag statistik visualisera min data"
 }

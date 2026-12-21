@@ -2,7 +2,7 @@
   "id": "anomaly",
   "name": "Hitta avvikelser i data",
   "category": "Produktivitet",
-  "description": "Hitta ovanliga värden och se exakt rad, cell och orsak i Excel eller CSV.",
+  "description": "Hitta ovanliga värden i Excel eller CSV och se exakt var de finns.",
   "icon": "activity",
   "keywords": "avvikelse avvikande data excel rad cell statistik gränsvärde analys csv  hitta fel upptäcka orimliga värden extremvärde outlier datakvalitet kontrollera datamängd hitta avvikelser i min data"
 }

@@ -2,7 +2,7 @@
   "id": "period",
   "name": "Jämför energianvändning",
   "category": "Energi & fastighet",
-  "description": "Jämför årets energianvändning med föregående år eller ett valfritt referensår. Ladda upp Excel/CSV och se diagram, månadsvisa differenser och helårsskillnad i kWh och procent.",
+  "description": "Jämför energianvändningen mellan olika år. Se vilka månader användningen har ökat eller minskat.",
   "icon": "chart",
   "keywords": "jämför två dataperioder energianvändning referensår år månad excel csv stapeldiagram procent förändring pdf png  jämföra år förbrukning förändring månadskostnad energistatistik trend"
 }

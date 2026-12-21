@@ -2,7 +2,7 @@
   "id": "invest",
   "name": "Investeringsanalys",
   "category": "Ekonomi & beslut",
-  "description": "Jämför investeringar med nettonuvärde, återbetalningstid och känslighetsanalys.",
+  "description": "Jämför vad investeringar kostar, hur lönsamma de kan bli och hur lång tid det tar att få tillbaka pengarna.",
   "icon": "compare",
   "keywords": "investering investeringsunderlag lönsamhet kalkyl ränta nuvärde NPV återbetalningstid livscykelkostnad LCC jämföra alternativ excel csv beslutsunderlag  jämföra offerter köpa eller hyra lönsam investering återbetalning beslutsstöd",
   "status": "Demo"

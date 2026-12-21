@@ -2,7 +2,7 @@
   "id": "savings",
   "name": "Hitta energibesparingar",
   "category": "Energi & fastighet",
-  "description": "Analysera baslast, dygns- och veckoprofiler, drifttider, avvikelser och möjliga energibesparingar från Excel eller CSV.",
+  "description": "Ladda upp energivärden från Excel eller CSV och se var det kan finnas energi att spara.",
   "icon": "activity",
   "keywords": "energibesparing energi kwh baslast dygnsprofil veckoprofil drifttid natt helg avvikelser kostnad excel csv  äldreboende vårdboende skola förskola bostad kontor nattförbrukning helgförbrukning drifttider baslast energislöseri analysera mätvärden"
 }

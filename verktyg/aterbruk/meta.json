@@ -2,7 +2,7 @@
   "id": "aterbruk",
   "name": "Återbruka eller köpa nytt?",
   "category": "Miljö & hållbarhet",
-  "description": "Jämför reparation, återbruk och nyinköp utifrån livscykelkostnad och klimatpåverkan.",
+  "description": "Jämför kostnader och klimatpåverkan över tid när ni reparerar, återbrukar eller köper nytt.",
   "icon": "recycle",
   "keywords": "laga reparera återanvända klimatpåverkan miljö utsläpp nyköp livscykel återbruksval",
   "status": "Demo"

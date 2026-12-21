@@ -2,7 +2,7 @@
   "id": "workflow",
   "name": "Rita upp ett arbetsflöde",
   "category": "Produktivitet",
-  "description": "Skapa moderna processkartor och flödesscheman direkt medan du redigerar. Lägg till steg, beslut och ansvariga och exportera som PNG, JPG eller SVG.",
+  "description": "Rita upp arbetets olika steg, beslut och ansvariga. Spara bilden när ni är klara.",
   "icon": "git-branch",
   "keywords": "arbetsflöde arbetsprocess processkarta flödesschema beslut ja nej roller png jpg svg export visualisera  processbeskrivning rutin kartlägga arbetsflöden ansvariga organisationsprocess visualisera arbetsflöde"
 }
