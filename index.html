@@ -3937,7 +3937,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     <div class="fl-web-home-actions"><a class="fl-modern-cta" data-go="foretag" href="#foretag">Se vad er webbplats kan göra →</a><button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Interaktiv webbplats">Skicka förfrågan</button></div>
   </div>
   <div class="fl-web-home-photo"><img src="assets/images/interaktiva-webblosningar-kundkontakt.webp?v=turkosbla" alt="Ett företags interaktiva webbplats med prisberäkning och förfrågningsformulär på dator och mobil." width="1672" height="941" loading="lazy" decoding="async"></div>
-</article><article class="fl-free-intro fl-home-showcase"><div class="fl-showcase-copy"><h2>Kostnadsfria verktyg</h2><p>Använd våra digitala arbetsverktyg utan kostnad och utan konto. Vi utvecklar fler utifrån era behov.</p><a class="fl-modern-cta" data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></div><figure class="fl-free-photo"><img src="assets/images/kostnadsfria-verktyg-arbetsvardag.webp?v=turkosbla" alt="Digitala arbetsverktyg för beräkning, dokumentjämförelse, analys och planering på ett företags skrivbord." width="1536" height="1024" loading="lazy" decoding="async"></figure></article>
+</article><article class="fl-free-intro fl-home-showcase"><div class="fl-showcase-copy"><h2>Kostnadsfria verktyg</h2><p>Använd våra digitala arbetsverktyg utan kostnad och utan konto. Vi utvecklar fler utifrån era behov.</p><a class="fl-modern-cta" data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></div><figure class="fl-free-photo"><img src="assets/images/kostnadsfria-verktyg-ljus-bild.webp" alt="Arbetsbord med underlag, beräkningar och digitala verktyg som länkas samman av en blåturkos våg." width="2172" height="724" loading="lazy" decoding="async"></figure></article>
 <article id="fl-industry-home" class="fl-industry-home" aria-labelledby="fl-industry-title">
   <div class="fl-industry-copy">
     <h2 id="fl-industry-title">Vad kan vi göra för ert företag?</h2>
@@ -4128,7 +4128,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
       <p>FunktionLab är en svensk digital servicebyrå för mindre och medelstora företag. Vi utvecklar digitala funktioner som hjälper er att hitta nya kunder och få mer tid till ert arbete.</p>
     </div>
     <figure class="fl-about-art">
-      <img src="assets/images/om-funktionlab-affarer.webp?v=turkosbla" alt="Illustration av företagskontakter, arbetsplanering och en interaktiv företagswebbplats i en praktisk arbetsmiljö." width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="assets/images/om-funktionlab-digital-verktygslada.webp" alt="En virtuell digital verktygslåda i en kontorsmiljö, med kunskap och digitala funktioner som förmedlas genom blåturkosa vågor." width="1536" height="1024" loading="lazy" decoding="async">
     </figure>
   </header>
   <section class="fl-about-services" aria-labelledby="fl-about-services-title">
@@ -4180,7 +4180,7 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
   <nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="hem" href="#hem">← Till startsidan</a><a data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></nav>
 </section>
 </div><section class="tool-view fl-service-page" id="catalog-view"><header class="fl-service-hero" aria-labelledby="fl-catalog-title">
-  <figure class="fl-service-media"><img src="assets/images/kostnadsfria-verktyg-arbetsvardag.webp?v=turkosbla" width="1536" height="1024" alt="Illustration av digitala arbetsverktyg för beräkningar, dokumentjämförelser, analys och planering på en arbetsplats" loading="lazy" decoding="async"></figure>
+  <figure class="fl-service-media"><img src="assets/images/kostnadsfria-verktyg-ljus-bild.webp" width="2172" height="724" alt="Arbetsbord med underlag, beräkningar och digitala verktyg som länkas samman av en blåturkos våg." loading="lazy" decoding="async"></figure>
   <div class="fl-service-deck">
     <div class="fl-service-copy"><h1 id="fl-catalog-title">Kostnadsfria verktyg<em>för er arbetsvardag.</em></h1><p>Använd våra digitala arbetsverktyg utan kostnad och utan konto. Vi utvecklar fler utifrån era behov.</p></div>
     <div class="fl-service-actions-stack"><a class="fl-modern-cta" href="#lab-tools">Utforska arbetsverktygen <span aria-hidden="true">↓</span></a></div>
@@ -6782,6 +6782,27 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   #fl-start .fl-start-about-copy {grid-row:2;grid-column:1;padding:0}
   #fl-start #fl-start-about-title {margin:0 0 10px}
   #fl-start .fl-start-about-copy p {margin:0 0 14px}
+}
+</style>
+
+
+<style id="fl-free-compact-banner-20261221">
+/* Verktygssidans hero är avsiktligt lägre; övriga tjänstesidor behåller sina mått. */
+#catalog-view.fl-service-page > .fl-service-hero > .fl-service-media img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:310px;
+  aspect-ratio:3.25/1;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+@media(max-width:850px) {
+  #catalog-view.fl-service-page > .fl-service-hero > .fl-service-media img {
+    max-height:none;
+    aspect-ratio:2.1/1;
+    object-fit:cover;
+  }
 }
 </style>
 
