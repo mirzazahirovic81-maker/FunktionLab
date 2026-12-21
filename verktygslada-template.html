@@ -3996,7 +3996,7 @@ form.addEventListener('submit',async function(event){
 .tool-view :is(.flchart-primary,.flchart-upload,.fls-upload,.flp-upload,.fla-upload){background:#087e94;color:white;border-radius:9px;border-color:#087e94}
 @media(prefers-reduced-motion:reduce){.fl-intro-symbol,.fl-intro-symbol .fl-hero-glyph,.fl-modern-hero .fl-modern-art{animation:none!important}.sidebar .nav-btn{transition:none!important}}
 </style><link rel="stylesheet" href="assets/workspace-modern.css?v=20261213c">
-<script>document.getElementById('fl-idea-form').addEventListener('submit',async function(e){e.preventDefault();const f=this,b=f.querySelector('button'),status=document.getElementById('fl-idea-status');b.disabled=true;status.textContent='Skickar ditt förslag…';try{const data=new FormData(f);if(!data.get('email'))data.delete('email');const r=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.success)throw Error();f.reset();status.textContent='Tack för ert förslag! Din idé tas med i utvecklingen.';}catch{status.textContent='Förslaget kunde inte skickas. Försök igen.';}finally{b.disabled=false;}});</script><style id="fl-radar-fix">.fl-start .fl-free-intro a.fl-modern-cta{color:#fff!important;background:#102d40;text-decoration:none;max-width:100%;box-sizing:border-box;white-space:normal}.fl-start .fl-free-intro a.fl-modern-cta:hover{background:#1b5267;color:#fff!important}.am-radar .fl-radar-sweep{transform-box:view-box;transform-origin:50% 50%;animation:fl-radar-spin 12s linear infinite}.am-radar .fl-radar-point{transform-box:fill-box;transform-origin:center;animation:fl-radar-pulse 3.6s ease-in-out infinite}.fl-radar-point:nth-child(3){animation-delay:-.8s}.fl-radar-point:nth-child(4){animation-delay:-1.6s}@keyframes fl-radar-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes fl-radar-pulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.65)}}.fl-affarsmatch-product .fl-affarsmatch-art{margin:12px auto 22px;width:100%;max-width:260px}</style><script>(function(){
+<script>document.getElementById('fl-idea-form').addEventListener('submit',async function(e){e.preventDefault();const f=this,b=f.querySelector('button'),status=document.getElementById('fl-idea-status');b.disabled=true;status.textContent='Skickar ditt förslag…';try{const data=new FormData(f);if(!data.get('email'))data.delete('email');const r=await fetch(f.action,{method:'POST',body:data,headers:{Accept:'application/json'}});const j=await r.json();if(!r.ok||!j.success)throw Error();f.reset();status.textContent='Tack för ert förslag! Din idé tas med i utvecklingen.';}catch{status.textContent='Förslaget kunde inte skickas. Försök igen.';}finally{b.disabled=false;}});</script><style id="fl-radar-fix">.fl-start .fl-free-intro a.fl-modern-cta{color:#fff!important;background:#102d40;text-decoration:none;max-width:100%;box-sizing:border-box;white-space:normal}.fl-start .fl-free-intro a.fl-modern-cta:hover{background:#1b5267;color:#fff!important}.am-radar .fl-radar-sweep{transform-box:view-box;transform-origin:50% 50%;animation:fl-radar-spin 12s linear infinite;animation-play-state:paused}.am-radar .fl-radar-point{transform-box:fill-box;transform-origin:center;animation:fl-radar-pulse 3.6s ease-in-out infinite;animation-play-state:paused}.fl-radar-point:nth-child(3){animation-delay:-.8s}.fl-radar-point:nth-child(4){animation-delay:-1.6s}@keyframes fl-radar-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes fl-radar-pulse{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.65)}}.fl-affarsmatch-product .fl-affarsmatch-art{margin:12px auto 22px;width:100%;max-width:260px}</style><script>(function(){
   const root=document.getElementById('affarsmatch-demo');if(!root)return;
   const buttons=[...document.querySelectorAll('#affarsmatch-section [data-sd-start]')],
     fields=[...root.querySelectorAll('.sd-field')],
@@ -5766,6 +5766,21 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 /* Skydda ljusa väggar, papper, skåp och fönster från överexponering. */
 #fl-start .fl-industry-media img:is([src*="bransch-maleri.webp"],[src*="bransch-ekonomi.webp"],[src*="bransch-el.webp"]) {
   filter:brightness(1.07) contrast(1.045) saturate(1.025);
+}
+</style>
+
+<style id="fl-radar-in-view">
+/* Radarn ska inte konkurrera med huvudheron om uppmärksamheten. */
+:is(.fl-home-radar-signature,.fl-match-radar-hero) :is(.fl-radar-sweep,.fl-radar-point) {
+  animation-play-state:paused!important;
+}
+:is(.fl-home-radar-signature,.fl-match-radar-hero).fl-radar-visible :is(.fl-radar-sweep,.fl-radar-point) {
+  animation-play-state:running!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.fl-home-radar-signature,.fl-match-radar-hero) :is(.fl-radar-sweep,.fl-radar-point) {
+    animation:none!important;
+  }
 }
 </style>
 
