@@ -171,7 +171,7 @@
   const $=id=>document.getElementById(id);
   if(!$('sc-type'))return;
   let state=fresh('purchase'), states={purchase:state}, current=null, report='', workbook=[];
-  const outputs=['sc-kpis','sc-bars','sc-comparison','sc-thresholds','sc-graph','sc-years-table','sc-sensitivity'];
+  const outputs=['sc-kpis','sc-bars','sc-comparison','sc-thresholds','sc-sensitivity'];
   const outputBtns=['sc-export','sc-print','sc-copy','sc-save'];
   const val=(v,unit)=>v===null?'Kan inte beräknas':fmt(v,unit==='%'?1:2)+' '+unit;
   function numberInput(id,key,label,v,max,extra=''){
@@ -213,16 +213,6 @@
       return '<div class="sc-bar-label"><span>'+labels[k]+'</span><strong>'+signed(n)+'</strong></div><div class="sc-track"><div class="sc-bar sc-series-'+k+'" style="left:'+left+'%;width:'+p+'%"></div></div>';
     }).join('')+'<div class="sc-axis"><span>Försämring</span><span>0 kr</span><span>Förbättring</span></div>';
   }
-  function historyChart(r) {
-    const active=r.active.slice(1), selected=[0,1,r.years].filter((v,i,a)=>a.indexOf(v)===i);
-    if(r.years>3)selected.splice(2,0,Math.ceil(r.years/2));
-    const max=Math.max(1,...active.flatMap(k=>r.comparison[k].yearly.map(Math.abs)));
-    $('sc-graph').innerHTML=selected.map(i=>'<div class="sc-year-card"><strong>'+(i===0?'Vid start':'Efter '+i+' år')+'</strong>'+active.map(k=>{
-      const n=r.comparison[k].yearly[i],w=Math.abs(n)/max*50;
-      return '<div class="sc-year-value"><span>'+labels[k]+'</span><strong>'+signed(n)+'</strong></div><div class="sc-track sc-mini-track"><div class="sc-bar sc-series-'+k+'" style="left:'+(n<0?50-w:50)+'%;width:'+w+'%"></div></div>';
-    }).join('')+'</div>').join('');
-    table('sc-years-table',['Tidpunkt',...active.map(k=>labels[k])],Array.from({length:r.years+1},(_,i)=>[i===0?'Vid start':'År '+i,...active.map(k=>signed(r.comparison[k].yearly[i]))]));
-  }
   function makeReport(r,rows,sensRows,thresholds) {
     const active=r.active, d=r.d, header=['Förutsättning',...active.map(k=>labels[k])];
     const assumptionRows=d.fields.map(f=>[f.label+' ('+f.unit+')',...active.map(k=>state.rows[k][f.key])]);
@@ -262,7 +252,7 @@
     inputsValid();
     current=compute(state);
     outputBtns.forEach(id=>$(id).disabled=!current);
-    $('sc-analysis').hidden=!current;$('sc-history').hidden=!current;
+    $('sc-analysis').hidden=!current;
     if(!current){
       $('sc-error').textContent='Fyll i giltiga värden för nuläget och de alternativ som visas. Jämförelseperioden ska vara 1–30 hela år.';
       $('sc-summary').textContent='Resultatet visas när underlaget är komplett.';
@@ -277,7 +267,7 @@
     const rows=comparisonRows(state,r);
     table('sc-comparison',['Jämförelse',...r.active.map(k=>labels[k])],rows,[rows.length-2]);
     $('sc-result-note').textContent=r.d.resultNote;
-    chart(r);historyChart(r);
+    chart(r);
     const field=r.d.fields.find(f=>f.key===state.sensitive), sens=sensitivity(state,r);
     const sensRows=sens.map(x=>[labels[x.k],...x.values.map(v=>v.total===null?'Kan inte beräknas':signed(v.total)+' vid '+val(v.input,field.unit))]);
     table('sc-sensitivity',['Nettoeffekt efter '+r.years+' år','−'+state.range+' %','Angivet värde','+'+state.range+' %'],sensRows);

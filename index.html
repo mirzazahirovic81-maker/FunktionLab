@@ -322,7 +322,7 @@ body.fl-modal-open{overflow:hidden}
 #scenario-view .sc-btn.sc-primary{background:var(--sc-pink);border-color:var(--sc-pink);color:white}
 #scenario-view .sc-btn.sc-primary:hover:not(:disabled){background:#ad1f67;border-color:#ad1f67}
 #scenario-view .sc-btn:disabled{opacity:.52;cursor:not-allowed}
-#scenario-view .sc-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start;margin:0}
+#scenario-view .sc-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;margin:0}
 #scenario-view .sc-heading-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
 #scenario-view .sc-heading-row h3{margin-bottom:8px}
 #scenario-view .sc-toggle{display:flex;align-items:center;gap:7px;min-height:35px;font-size:13px;font-weight:650;color:var(--sc-teal);cursor:pointer}
@@ -333,7 +333,7 @@ body.fl-modal-open{overflow:hidden}
 #scenario-view .sc-shared:empty{display:none}
 #scenario-view .sc-shared > div:last-child:nth-child(odd){grid-column:1/-1}
 #scenario-view .sc-fields{display:grid;gap:9px}
-#scenario-view .sc-field-head,#scenario-view .sc-field-row{display:grid;grid-template-columns:minmax(94px,1.13fr) repeat(var(--sc-count),minmax(0,1fr));gap:7px;align-items:center;min-width:0}
+#scenario-view .sc-field-head,#scenario-view .sc-field-row{display:grid;grid-template-columns:minmax(145px,1.1fr) repeat(var(--sc-count),minmax(0,1fr));gap:12px;align-items:center;min-width:0}
 #scenario-view .sc-field-head{font-size:12px;line-height:1.3;text-align:center;font-weight:770;color:var(--sc-muted)}
 #scenario-view .sc-col-base,#scenario-view .sc-col-a,#scenario-view .sc-col-b{background:#f0f4f6;padding:8px 3px;border-radius:7px;overflow-wrap:normal}
 #scenario-view .sc-col-a{background:#e5f4f8;color:#006e91}
@@ -356,8 +356,8 @@ body.fl-modal-open{overflow:hidden}
 #scenario-view .sc-kpi.sc-negative strong{color:#98512d}
 #scenario-view .sc-bars{margin:18px 0}
 #scenario-view .sc-bars-title{font-size:13px;color:var(--sc-ink);font-weight:750;margin:0 0 8px}
-#scenario-view .sc-bar-label,#scenario-view .sc-year-value{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--sc-muted);font-size:12px;margin:8px 0 5px}
-#scenario-view .sc-bar-label strong,#scenario-view .sc-year-value strong{color:var(--sc-ink);font-weight:750;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#scenario-view .sc-bar-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--sc-muted);font-size:12px;margin:8px 0 5px}
+#scenario-view .sc-bar-label strong{color:var(--sc-ink);font-weight:750;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #scenario-view .sc-track{height:12px;position:relative;border-radius:6px;overflow:hidden;background:linear-gradient(to right,#edf3f5 49.7%,#768e9b 49.7%,#768e9b 50.3%,#edf3f5 50.3%)}
 #scenario-view .sc-bar{height:100%;position:absolute;top:0;min-width:0;border-radius:6px}
 #scenario-view .sc-series-a{background:#007da8}
@@ -385,19 +385,18 @@ body.fl-modal-open{overflow:hidden}
 #scenario-view .sc-thresholds h5{margin:6px 0;font-size:14px;line-height:1.4;color:var(--sc-ink)}
 #scenario-view .sc-thresholds strong{display:block;color:var(--sc-ink);font-size:20px;overflow-wrap:anywhere;font-weight:750;line-height:1.3}
 #scenario-view .sc-thresholds p{color:var(--sc-muted);font-size:12px;line-height:1.5;margin:7px 0 0}
-#scenario-view .sc-graph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:10px;margin:16px 0}
-#scenario-view .sc-year-card{background:#f6fafb;border:1px solid var(--sc-line);border-radius:11px;padding:13px;min-width:0}
-#scenario-view .sc-year-card>strong{font-size:14px;color:var(--sc-ink)}
-#scenario-view .sc-mini-track{height:8px}
-#scenario-view .sc-year-details summary{cursor:pointer;color:var(--sc-teal);font-weight:700;font-size:14px;padding:7px 0}
-#scenario-view .sc-year-details .sc-table-scroll{margin-top:8px}
+
+
+
+
+
+
 #scenario-view .sc-export-panel .sc-actions{margin-top:0}
 #scenario-view #sc-print-report{display:none}
 @media(min-width:1100px){
   #scenario-view .sc-field-row input{padding:11px 8px;font-size:15px}
 }
 @media(max-width:1100px){
-  #scenario-view .sc-wrap{grid-template-columns:1fr}
   #scenario-view .sc-field-head,#scenario-view .sc-field-row{grid-template-columns:minmax(145px,1.1fr) repeat(var(--sc-count),minmax(0,1fr));gap:10px}
   #scenario-view .sc-table{font-size:13px}
 }
@@ -416,7 +415,7 @@ body.fl-modal-open{overflow:hidden}
   #scenario-view .sc-table-scroll .sc-table{min-width:340px}
   #scenario-view .sc-input-actions .sc-btn{flex:1}
   #scenario-view .sc-actions .sc-btn{flex:1 1 144px}
-  #scenario-view .sc-year-card{padding:12px}
+
 }
 @media print{
   @page{size:A4 portrait;margin:13mm}
@@ -3945,12 +3944,6 @@ renderInputs();
     <h4>Brytpunkter för era alternativ</h4>
     <div id="sc-thresholds" class="sc-thresholds"></div>
   </section>
-  <section class="sc-panel sc-history" id="sc-history">
-    <h3>Utveckling över tid</h3>
-    <p class="sc-hint" id="sc-history-note">Ackumulerad ekonomisk effekt jämfört med nuläget. Engångskostnader räknas vid start.</p>
-    <div class="sc-graph" id="sc-graph"></div>
-    <details class="sc-year-details"><summary>Visa beräkning år för år</summary><div class="sc-table-scroll" tabindex="0" role="region" aria-label="Årsvisa beräkningar"><table id="sc-years-table" class="sc-table"></table></div></details>
-  </section>
   <section class="sc-panel sc-export-panel">
     <h3>Arbeta vidare med beslutsunderlaget</h3>
     <div class="sc-actions">
@@ -5105,7 +5098,7 @@ $('peak-analyze').onclick=analyze;$('peak-interval').onchange=()=>{if(rows.lengt
   const $=id=>document.getElementById(id);
   if(!$('sc-type'))return;
   let state=fresh('purchase'), states={purchase:state}, current=null, report='', workbook=[];
-  const outputs=['sc-kpis','sc-bars','sc-comparison','sc-thresholds','sc-graph','sc-years-table','sc-sensitivity'];
+  const outputs=['sc-kpis','sc-bars','sc-comparison','sc-thresholds','sc-sensitivity'];
   const outputBtns=['sc-export','sc-print','sc-copy','sc-save'];
   const val=(v,unit)=>v===null?'Kan inte beräknas':fmt(v,unit==='%'?1:2)+' '+unit;
   function numberInput(id,key,label,v,max,extra=''){
@@ -5147,16 +5140,6 @@ $('peak-analyze').onclick=analyze;$('peak-interval').onchange=()=>{if(rows.lengt
       return '<div class="sc-bar-label"><span>'+labels[k]+'</span><strong>'+signed(n)+'</strong></div><div class="sc-track"><div class="sc-bar sc-series-'+k+'" style="left:'+left+'%;width:'+p+'%"></div></div>';
     }).join('')+'<div class="sc-axis"><span>Försämring</span><span>0 kr</span><span>Förbättring</span></div>';
   }
-  function historyChart(r) {
-    const active=r.active.slice(1), selected=[0,1,r.years].filter((v,i,a)=>a.indexOf(v)===i);
-    if(r.years>3)selected.splice(2,0,Math.ceil(r.years/2));
-    const max=Math.max(1,...active.flatMap(k=>r.comparison[k].yearly.map(Math.abs)));
-    $('sc-graph').innerHTML=selected.map(i=>'<div class="sc-year-card"><strong>'+(i===0?'Vid start':'Efter '+i+' år')+'</strong>'+active.map(k=>{
-      const n=r.comparison[k].yearly[i],w=Math.abs(n)/max*50;
-      return '<div class="sc-year-value"><span>'+labels[k]+'</span><strong>'+signed(n)+'</strong></div><div class="sc-track sc-mini-track"><div class="sc-bar sc-series-'+k+'" style="left:'+(n<0?50-w:50)+'%;width:'+w+'%"></div></div>';
-    }).join('')+'</div>').join('');
-    table('sc-years-table',['Tidpunkt',...active.map(k=>labels[k])],Array.from({length:r.years+1},(_,i)=>[i===0?'Vid start':'År '+i,...active.map(k=>signed(r.comparison[k].yearly[i]))]));
-  }
   function makeReport(r,rows,sensRows,thresholds) {
     const active=r.active, d=r.d, header=['Förutsättning',...active.map(k=>labels[k])];
     const assumptionRows=d.fields.map(f=>[f.label+' ('+f.unit+')',...active.map(k=>state.rows[k][f.key])]);
@@ -5196,7 +5179,7 @@ $('peak-analyze').onclick=analyze;$('peak-interval').onchange=()=>{if(rows.lengt
     inputsValid();
     current=compute(state);
     outputBtns.forEach(id=>$(id).disabled=!current);
-    $('sc-analysis').hidden=!current;$('sc-history').hidden=!current;
+    $('sc-analysis').hidden=!current;
     if(!current){
       $('sc-error').textContent='Fyll i giltiga värden för nuläget och de alternativ som visas. Jämförelseperioden ska vara 1–30 hela år.';
       $('sc-summary').textContent='Resultatet visas när underlaget är komplett.';
@@ -5211,7 +5194,7 @@ $('peak-analyze').onclick=analyze;$('peak-interval').onchange=()=>{if(rows.lengt
     const rows=comparisonRows(state,r);
     table('sc-comparison',['Jämförelse',...r.active.map(k=>labels[k])],rows,[rows.length-2]);
     $('sc-result-note').textContent=r.d.resultNote;
-    chart(r);historyChart(r);
+    chart(r);
     const field=r.d.fields.find(f=>f.key===state.sensitive), sens=sensitivity(state,r);
     const sensRows=sens.map(x=>[labels[x.k],...x.values.map(v=>v.total===null?'Kan inte beräknas':signed(v.total)+' vid '+val(v.input,field.unit))]);
     table('sc-sensitivity',['Nettoeffekt efter '+r.years+' år','−'+state.range+' %','Angivet värde','+'+state.range+' %'],sensRows);
@@ -7371,22 +7354,80 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 
 
 <style id="fl-free-compact-banner-20261221">
-/* Verktygssidans hero är avsiktligt lägre; övriga tjänstesidor behåller sina mått. */
-#catalog-view.fl-service-page > .fl-service-hero > .fl-service-media img {
+/* Gemensam kompakt bildhöjd för undersidorna, med motivanpassad beskärning. */
+:root {
+  --fl-section-hero-ratio:3.25 / 1;
+  --fl-section-hero-max-height:310px;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page > .fl-service-hero > .fl-service-media img,
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img {
   display:block;
   width:100%;
   height:auto;
-  max-height:310px;
-  aspect-ratio:3.25/1;
+  max-height:var(--fl-section-hero-max-height);
+  aspect-ratio:var(--fl-section-hero-ratio);
   object-fit:cover;
   object-position:50% 50%;
 }
-@media(max-width:850px) {
-  #catalog-view.fl-service-page > .fl-service-hero > .fl-service-media img {
-    max-height:none;
-    aspect-ratio:2.1/1;
-    object-fit:cover;
+/* Bildmotiven i Affärsmatchning och Webblösningar har innehåll
+   nära både över- och underkant. Ge dem en något högre panoramayta. */
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img,
+#fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {
+  aspect-ratio:2.9 / 1;
+  max-height:375px;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img {object-position:50% 45%}
+#effektiviseringsanalys.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 56%}
+#fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 45%}
+
+/* Om och Kontakt har sidoställda bilder på breda skärmar. Behåll
+   den layouten och en något högre andel av motivet i respektive bild. */
+#about-section .fl-about-art {
+  aspect-ratio:1.75 / 1;
+  max-height:var(--fl-section-hero-max-height);
+  align-self:center;
+}
+#about-section .fl-about-art img {object-position:50% 50%}
+#request-section .fl-contact-media img {
+  max-height:var(--fl-section-hero-max-height);
+  aspect-ratio:2.1 / 1;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+@media(max-width:1050px) {
+  #about-section .fl-about-art {
+    max-height:var(--fl-section-hero-max-height);
+    aspect-ratio:auto;
   }
+  #about-section .fl-about-art img {
+    width:100%;
+    height:auto;
+    max-height:var(--fl-section-hero-max-height);
+    aspect-ratio:2.6 / 1;
+    object-fit:cover;
+    object-position:50% 46%;
+  }
+}
+@media(max-width:1040px) {
+  #request-section .fl-contact-media img {
+    aspect-ratio:var(--fl-section-hero-ratio);
+    object-position:50% 50%;
+  }
+}
+@media(max-width:850px) {
+  :root {
+    --fl-section-hero-ratio:2.1 / 1;
+    --fl-section-hero-max-height:none;
+  }
+  #affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img,
+  #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img,
+  #about-section .fl-about-art img {
+    aspect-ratio:var(--fl-section-hero-ratio);
+    max-height:var(--fl-section-hero-max-height);
+    object-position:50% 50%;
+  }
+  #effektiviseringsanalys.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 56%}
+  #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 53%}
 }
 </style>
 

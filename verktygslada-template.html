@@ -5481,22 +5481,80 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 
 
 <style id="fl-free-compact-banner-20261221">
-/* Verktygssidans hero är avsiktligt lägre; övriga tjänstesidor behåller sina mått. */
-#catalog-view.fl-service-page > .fl-service-hero > .fl-service-media img {
+/* Gemensam kompakt bildhöjd för undersidorna, med motivanpassad beskärning. */
+:root {
+  --fl-section-hero-ratio:3.25 / 1;
+  --fl-section-hero-max-height:310px;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page > .fl-service-hero > .fl-service-media img,
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img {
   display:block;
   width:100%;
   height:auto;
-  max-height:310px;
-  aspect-ratio:3.25/1;
+  max-height:var(--fl-section-hero-max-height);
+  aspect-ratio:var(--fl-section-hero-ratio);
   object-fit:cover;
   object-position:50% 50%;
 }
-@media(max-width:850px) {
-  #catalog-view.fl-service-page > .fl-service-hero > .fl-service-media img {
-    max-height:none;
-    aspect-ratio:2.1/1;
-    object-fit:cover;
+/* Bildmotiven i Affärsmatchning och Webblösningar har innehåll
+   nära både över- och underkant. Ge dem en något högre panoramayta. */
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img,
+#fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {
+  aspect-ratio:2.9 / 1;
+  max-height:375px;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img {object-position:50% 45%}
+#effektiviseringsanalys.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 56%}
+#fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 45%}
+
+/* Om och Kontakt har sidoställda bilder på breda skärmar. Behåll
+   den layouten och en något högre andel av motivet i respektive bild. */
+#about-section .fl-about-art {
+  aspect-ratio:1.75 / 1;
+  max-height:var(--fl-section-hero-max-height);
+  align-self:center;
+}
+#about-section .fl-about-art img {object-position:50% 50%}
+#request-section .fl-contact-media img {
+  max-height:var(--fl-section-hero-max-height);
+  aspect-ratio:2.1 / 1;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+@media(max-width:1050px) {
+  #about-section .fl-about-art {
+    max-height:var(--fl-section-hero-max-height);
+    aspect-ratio:auto;
   }
+  #about-section .fl-about-art img {
+    width:100%;
+    height:auto;
+    max-height:var(--fl-section-hero-max-height);
+    aspect-ratio:2.6 / 1;
+    object-fit:cover;
+    object-position:50% 46%;
+  }
+}
+@media(max-width:1040px) {
+  #request-section .fl-contact-media img {
+    aspect-ratio:var(--fl-section-hero-ratio);
+    object-position:50% 50%;
+  }
+}
+@media(max-width:850px) {
+  :root {
+    --fl-section-hero-ratio:2.1 / 1;
+    --fl-section-hero-max-height:none;
+  }
+  #affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img,
+  #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img,
+  #about-section .fl-about-art img {
+    aspect-ratio:var(--fl-section-hero-ratio);
+    max-height:var(--fl-section-hero-max-height);
+    object-position:50% 50%;
+  }
+  #effektiviseringsanalys.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 56%}
+  #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 53%}
 }
 </style>
 
