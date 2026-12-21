@@ -6514,34 +6514,37 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
   align-items:stretch;
-  gap:clamp(16px,2.4vw,27px);
-  padding:clamp(18px,2.4vw,27px);
-  background:#fff;
-  border:1px solid #d4e4e6;
+  gap:clamp(16px,2.4vw,30px);
+  padding:clamp(20px,2.7vw,32px);
+  background:linear-gradient(125deg,#102b3e,#174c5a);
+  border:1px solid #153f50;
   border-radius:22px;
-  color:#153448;
+  color:#fff;
+  overflow:hidden;
   margin:0;
 }
 #fl-start .fl-industry-copy {
   align-self:center;
   min-width:0;
-  padding:clamp(2px,0.5vw,7px);
+  padding:0;
 }
 #fl-start .fl-industry-copy h2 {
   margin:0 0 12px;
-  color:#153448;
-  line-height:1.15;
+  color:#fff;
+  font-size:clamp(23px,3vw,34px);
+  letter-spacing:-.04em;
+  line-height:1.16;
   text-wrap:balance;
 }
 #fl-start .fl-industry-copy p {
   margin:0 0 18px;
-  color:#476475;
+  color:#e0edf1;
   line-height:1.55;
 }
 #fl-start .fl-industry-copy label {
   display:block;
   margin:0 0 6px;
-  color:#1b6874;
+  color:#91e1e4;
   font-size:14px;
   font-weight:700;
 }
@@ -6558,49 +6561,51 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   min-height:49px;
   margin:0;
   padding:11px 41px 11px 14px;
-  border:1px solid #9dc8cc;
+  border:1px solid #74b6bf;
   border-radius:10px;
-  background:#f7fbfb;
-  color:#153448;
+  background:#ffffff0d;
+  color:#fff;
+  color-scheme:dark;
   font-family:inherit;
   font-size:16px;
   font-weight:650;
   line-height:1.4;
   cursor:pointer;
 }
-#fl-start #fl-industry-select:hover {border-color:#177b86}
-#fl-start #fl-industry-select:focus-visible {outline:2px solid #177b86;outline-offset:3px}
+#fl-start #fl-industry-select option {background:#153f50;color:#fff}
+#fl-start #fl-industry-select:hover {border-color:#91e1e4;background:#ffffff16}
+#fl-start #fl-industry-select:focus-visible {outline:2px solid #91e1e4;outline-offset:3px}
 #fl-start .fl-industry-chevron {
   position:absolute;
   right:17px;
   top:50%;
   width:9px;
   height:9px;
-  border-right:2px solid #176e78;
-  border-bottom:2px solid #176e78;
+  border-right:2px solid #91e1e4;
+  border-bottom:2px solid #91e1e4;
   transform:translateY(-70%) rotate(45deg);
   pointer-events:none;
 }
 #fl-start .fl-industry-panel {
   min-width:0;
   display:grid;
-  grid-template-columns:minmax(88px,.62fr) minmax(0,1.38fr);
+  grid-template-columns:minmax(88px,.72fr) minmax(0,1.28fr);
   gap:clamp(12px,1.6vw,19px);
   align-items:stretch;
   padding:clamp(12px,1.4vw,18px);
-  border:1px solid #d0e4e4;
+  border:1px solid #86dfe23a;
   border-radius:16px;
-  background:linear-gradient(135deg,#f3faf9,#e5f3f2);
+  background:linear-gradient(145deg,#ffffff0d,#ffffff05);
 }
 #fl-start .fl-industry-media {
   position:relative;
   display:block!important;
   min-width:0;
-  min-height:150px;
+  min-height:180px;
   margin:0;
   border-radius:10px;
   overflow:hidden;
-  background:#d6e9e9;
+  background:#174252;
 }
 #fl-start .fl-industry-media img {
   position:absolute;
@@ -6620,14 +6625,14 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 }
 #fl-start .fl-industry-detail h3 {
   margin:0 0 8px;
-  color:#176e78;
+  color:#91e1e4;
   font-size:clamp(17px,1.6vw,21px);
   line-height:1.22;
   overflow-wrap:break-word;
 }
 #fl-start .fl-industry-detail p {
   margin:0;
-  color:#355465;
+  color:#e0edf1;
   font-size:clamp(14px,1.1vw,16px);
   line-height:1.5;
 }
@@ -6653,16 +6658,16 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   text-align:center;
 }
 #fl-start #fl-industry-request:hover {background:#a91f68!important;border-color:#a91f68!important}
-#fl-start #fl-industry-request:focus-visible {outline:2px solid #176e78;outline-offset:3px}
+#fl-start #fl-industry-request:focus-visible {outline:2px solid #91e1e4;outline-offset:3px}
 @media(max-width:850px) {
   #fl-start > .fl-industry-home {grid-template-columns:minmax(0,1fr)}
   #fl-start .fl-industry-select-wrap {max-width:none}
 }
 @media(max-width:550px) {
-  #fl-start > .fl-industry-home {padding:18px;gap:16px}
+  #fl-start > .fl-industry-home {padding:20px;gap:16px}
   #fl-start .fl-industry-copy {padding:0}
   #fl-start .fl-industry-panel {grid-template-columns:minmax(0,1fr)}
-  #fl-start .fl-industry-media {min-height:0;aspect-ratio:16/7}
+  #fl-start .fl-industry-media {min-height:0;aspect-ratio:16/9}
   #fl-start #fl-industry-request {width:100%}
 }
 </style>
