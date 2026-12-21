@@ -3270,7 +3270,7 @@ body.fl-modal-open{overflow:hidden}
 <section class="fl-web-next" aria-labelledby="fl-web-next-title">
   <div class="fl-web-next-copy">
     <h3 id="fl-web-next-title">Vad vill ni att er webbplats ska kunna göra?</h3>
-    <p>Berätta om ert företag. Vi tar fram ett förslag på en lösning som passar er och ett pris för arbetet.</p>
+    <p>Berätta om ert företag och vad ni behöver hjälp med. Vi tar fram ett förslag på en lösning som passar er och ett pris för arbetet.</p>
   </div>
   <button type="button" class="fl-web-primary" data-contact-trigger data-contact-topic="Interaktiv webbplats">Skicka förfrågan</button>
 </section>
@@ -3754,7 +3754,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <section class="fl-web-inquiry">
     <header class="fl-web-inquiry-header fl-inquiry-header">
       <h2 id="fl-contact-heading">Förfrågan om interaktiv webblösning</h2>
-      <p>Vill ni bygga en ny webbplats eller lägga till en funktion på den ni har? Lämna era uppgifter så kontaktar vi er.</p>
+      <p>Vill ni bygga en ny webbplats eller lägga till en funktion på den ni har? Beskriv gärna vad ni behöver hjälp med och lämna era kontaktuppgifter, så återkommer vi.</p>
     </header>
     <form class="fl-contact-form" id="fl-web-request-form">
       <div class="fl-inquiry-fields">
@@ -3762,6 +3762,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <label>Typ av verksamhet<input type="text" name="business" maxlength="250" placeholder="Exempel: VVS-företag, konsultbyrå" required></label>
         <label>Namn<input type="text" name="name" autocomplete="name" maxlength="120" placeholder="För- och efternamn" required></label>
         <label>Mejladress<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="namn@foretag.se" required></label>
+        <label class="fl-inquiry-wide">Meddelande <span class="fl-field-optional">(valfritt)</span><textarea name="needs" maxlength="5000" rows="4" placeholder="Berätta kort om ert företag och vad ni vill att webbplatsen ska kunna göra."></textarea></label>
       </div>
       <div class="fl-inquiry-submit">
         <p>Prisförslag anpassas efter uppdragets omfattning.</p>
@@ -3801,7 +3802,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(form.id==='fl-affarsmatch-request-form'){
       fields=[['company','Företagets namn'],['business','Verksamhet'],['offer','Vad erbjuder ni?'],['search','Vilka kunder söker ni?']];
     }else if(form.id==='fl-web-request-form'){
-      fields=[['company','Företagets namn'],['business','Typ av verksamhet']];
+      fields=[['company','Företagets namn'],['business','Typ av verksamhet'],['needs','Meddelande']];
     }
     if(fields){
       payload.set('message',fields.map(([name,label])=>label+':\n'+(String(payload.get(name)||'').trim()||'Ej angivet')).join('\n\n'));
