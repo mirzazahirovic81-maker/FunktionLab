@@ -536,7 +536,7 @@ body.fl-modal-open{overflow:hidden}
 }
 #request-section .fl-contact-heading {
   margin:0 0 10px;
-  color:#176977;
+  color:var(--fl-subpage-subtitle);
   font-size:clamp(18px,1.65vw,22px);
   line-height:1.35;
   font-weight:750;
@@ -2544,7 +2544,7 @@ body.fl-modal-open{overflow:hidden}
   font-size:11px;
 }
 #fl-business-demo.fl-service-page .fl-service-copy .fl-web-hero-lead {
-  color:#153448;
+  color:var(--fl-subpage-subtitle);
   font-weight:750;
   margin:0 0 8px;
   font-size:clamp(17px,1.6vw,22px);
@@ -2673,7 +2673,7 @@ body.fl-modal-open{overflow:hidden}
 /* Verktygskatalogen följer tjänstesidornas bildhero. */
 #catalog-view.fl-service-page .fl-service-copy h1 em {
   display:block;
-  color:#227780;
+  color:var(--fl-subpage-subtitle);
   font-style:normal;
   font-size:clamp(20px,2.4vw,27px);
   font-weight:750;
@@ -2880,7 +2880,7 @@ body.fl-modal-open{overflow:hidden}
   line-height:1.65;margin:0;
 }
 #about-section .fl-about-hero-copy .fl-about-lead {
-  color:#00759f;font-weight:750;font-size:clamp(15px,1.3vw,19px);font-size:clamp(14px,4.4cqi,19px);
+  color:var(--fl-subpage-subtitle);font-weight:750;font-size:clamp(15px,1.3vw,19px);font-size:clamp(14px,4.4cqi,19px);
   line-height:1.35;margin:0 0 12px;
 }
 #about-section .fl-about-art {
@@ -4114,6 +4114,7 @@ function install(root){if(seen.has(root))return;seen.add(root);const st=document
    Logotyp, huvudrubriker, illustrationer, blå bakgrunder, ordinarie text-
    och statusfärger behåller ursprunglig blå och turkos färgskala. */
 :root {
+  --fl-subpage-subtitle: #00759f;
   --fl-brand-accent: #d12c82;
   --fl-brand-accent-hover: #ad1f67;
   --fl-brand-accent-ink: #a91a62;
