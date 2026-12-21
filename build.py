@@ -24,6 +24,7 @@ core,n = re.subn(r'const tools=\[.*?\];',lambda _:registry,core,count=1,flags=re
 if n != 1: raise ValueError('Saknar verktygsregister')
 replace('<!-- FL_CORE -->',core)
 replace('<!-- FL_SHARED_CSS -->',(root/'style.css').read_text(encoding='utf-8'))
+replace('<!-- FL_TOOL_PROFILE -->',(root/'assets/free-tools-profile.css').read_text(encoding='utf-8'))
 for kind, filename, tag in [('VIEW','view.html',''),('STYLE','style.css','style'),('SCRIPT','logic.js','script')]:
     extra=[]
     for meta,folder in entries:

@@ -1,5 +1,6 @@
 """Convert the four self-contained tool documents to isolated DOM workspaces."""
 import re, html
+from pathlib import Path
 
 def integrate_native_tools(page):
     def convert(m):
@@ -15,6 +16,7 @@ def integrate_native_tools(page):
         report=report.replace('window.FLReport=','const FLReport=').replace("document.body.append(root)","realDocument.body.append(root)").replace("document.getElementById('fl-report')","realDocument.getElementById('fl-native-report')").replace("root.id='fl-report'","root.id='fl-native-report'").replace("document.body.classList.add('fl-printing')","realDocument.body.classList.add('fl-native-printing')").replace("document.body.classList.remove('fl-printing')","realDocument.body.classList.remove('fl-native-printing')")
         reportcss=next(s for s in styles if '#fl-report{display:none}' in s).replace('#fl-report','#fl-native-report').replace('fl-printing','fl-native-printing')
         css='\n'.join(s for s in styles if '#fl-report{display:none}' not in s).replace(':root','html') + '\n@media screen{html.fl-embedded,html.fl-embedded body{overflow:visible!important;display:block!important;min-width:0!important}}'
+        css += '\n' + (Path(__file__).resolve().parent / 'assets/free-tools-profile.css').read_text(encoding='utf-8')
         logic='\n'.join(s.replace('window.FLReport','FLReport') for s in scripts if s!=next(x for x in scripts if 'window.FLReport=' in x) and 'FL_STANDALONE_OVERFLOW' not in s and 'fl-task-height' not in s and 'fl-task-wheel' not in s and "document.documentElement.classList.add('fl-embedded')" not in s)
         import json
         js='''(()=>{const realDocument=window.document,host=realDocument.currentScript.previousElementSibling;
