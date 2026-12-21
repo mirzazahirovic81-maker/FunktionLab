@@ -122,7 +122,8 @@
 }
 @media screen and (max-width:680px) {
   .fl-unified-tool > .fl-compact-tool-hero {grid-template-columns:minmax(0,1fr);margin-bottom:16px!important;}
-  .fl-unified-tool .fl-compact-tool-image {grid-row:1;min-height:0;height:clamp(105px,32vw,155px);}
+  .fl-unified-tool .fl-compact-tool-image {grid-row:1;grid-column:1;min-height:0;height:auto;}
+  .fl-unified-tool .fl-compact-tool-image img {position:static;inset:auto;height:clamp(105px,32vw,155px)!important;width:100%!important;object-fit:cover!important;}
   .fl-unified-tool .fl-compact-tool-copy {padding:20px;}
   .fl-unified-tool .fl-compact-tool-copy h2 {font-size:26px!important;}
   .fl-unified-tool .fl-compact-tool-copy p {font-size:15px!important;}

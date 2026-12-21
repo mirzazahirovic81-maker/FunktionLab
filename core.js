@@ -58,6 +58,16 @@ function navigateView(view){
   try{history.pushState(null,'','#'+view)}catch(e){/* Local file previews may disallow history changes. */}
   show(view);
 }
+/* Mobil: bilder i den öppnade vyn ska laddas även när de ligger längre
+   ned på sidan. Övriga, dolda vyer och desktop behåller lazy loading. */
+function flLoadActiveMobileImages(view,home){
+  if(typeof window.matchMedia==='function'&&!window.matchMedia('(max-width:850px)').matches)return;
+  const root=home
+    ?Array.from($('home-view').children).find(el=>el.style.display!=='none')
+    :$('catalog-view').classList.contains('visible')?$('catalog-view'):$(view+'-view');
+  if(!root)return;
+  root.querySelectorAll('img[loading="lazy"]').forEach(img=>img.setAttribute('loading','eager'));
+}
 function show(view){
   if(!routes.has(view))view='hem';
   const target=tools.find(t=>t.id===view);if(target?.url){location.href=target.url;return;}
@@ -68,6 +78,7 @@ function show(view){
   tools.forEach(t=>$(t.id+'-view')?.classList.toggle('visible',view===t.id));
   if(view==='verktyg'){activeFilter='Alla';$('search').value='';render()}
   if(view==='kategori')render();
+  flLoadActiveMobileImages(view,home);
   document.querySelectorAll('.nav-btn').forEach(b=>{
     const inCatalog=b.dataset.go==='verktyg'&&(view==='kategori'||!!target);
     const active=b.dataset.go===view||inCatalog||(view==='kategori'&&b.dataset.cat===activeFilter);

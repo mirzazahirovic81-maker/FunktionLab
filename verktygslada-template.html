@@ -1286,8 +1286,9 @@ body.fl-modal-open{overflow:hidden}
 }
 @media(max-width:850px) {
   #fl-start .fl-eff-home {grid-template-columns:minmax(0,1fr)!important}
-  #fl-start .fl-eff-home-photo {min-height:0;grid-row:1}
-  #fl-start .fl-eff-home-photo img {position:static;height:auto}
+  #fl-start .fl-eff-home-photo {min-height:0;height:auto;grid-row:1;grid-column:1;aspect-ratio:auto}
+  #fl-start .fl-eff-home-photo img {position:static;inset:auto;display:block;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover}
+  #fl-start .fl-eff-home-copy {grid-row:2;grid-column:1}
   #effektiviseringsanalys .fl-eff-intro-figure {aspect-ratio:16 / 9}
   #effektiviseringsanalys .fl-eff-intro-text {
     grid-template-columns:minmax(0,1fr);
@@ -4961,7 +4962,9 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 }
 @media(max-width:850px) {
   #fl-start .fl-free-intro.fl-home-showcase {grid-template-columns:minmax(0,1fr)!important}
-  #fl-start .fl-free-photo {grid-row:1;min-height:0;aspect-ratio:16/9}
+  #fl-start .fl-free-photo {grid-row:1;grid-column:1;min-height:0;height:auto;aspect-ratio:auto}
+  #fl-start .fl-free-photo img {position:static;inset:auto;display:block;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover}
+  #fl-start .fl-free-intro .fl-showcase-copy {grid-row:2;grid-column:1}
 }
 @media(max-width:550px) {
   #affarsmatch-home-card .fl-match-feature {grid-template-columns:minmax(0,1fr);gap:16px}
@@ -5036,13 +5039,17 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
     grid-row:1;
     grid-column:1;
     min-height:0;
-    aspect-ratio:16/9;
+    height:auto;
+    aspect-ratio:auto;
   }
   #fl-start > .fl-web-home .fl-web-home-photo img {
-    position:absolute;
-    inset:0;
-    height:100%;
+    position:static;
+    inset:auto;
+    display:block;
+    height:auto;
     width:100%;
+    max-width:none;
+    aspect-ratio:16/9;
     object-fit:cover;
   }
 }
@@ -5356,7 +5363,8 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   #fl-start > .fl-industry-home {padding:20px;gap:16px}
   #fl-start .fl-industry-copy {padding:0}
   #fl-start .fl-industry-panel {grid-template-columns:minmax(0,1fr)}
-  #fl-start .fl-industry-media {min-height:0;aspect-ratio:16/9}
+  #fl-start .fl-industry-media {min-height:0;height:auto;aspect-ratio:auto}
+  #fl-start .fl-industry-media img {position:static;inset:auto;display:block!important;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover}
   #fl-start #fl-industry-request {width:100%}
 }
 </style>
@@ -5470,9 +5478,11 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
     grid-row:1;
     grid-column:1;
     min-height:0;
-    aspect-ratio:16/9;
+    height:auto;
+    aspect-ratio:auto;
     border-radius:12px;
   }
+  #fl-start .fl-start-about-mark img {position:static;inset:auto;display:block!important;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover}
   #fl-start .fl-start-about-copy {grid-row:2;grid-column:1;padding:0}
   #fl-start #fl-start-about-title {margin:0 0 10px}
   #fl-start .fl-start-about-copy p {margin:0 0 14px}
