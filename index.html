@@ -4156,7 +4156,27 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     <p>Spara tid och minska kostnader genom att låta digitala funktioner förenkla och automatisera delar av ert arbete. Börja med en kostnadsfri självanalys.</p>
     <a class="fl-modern-cta" data-go="effektiviseringsanalys" href="#effektiviseringsanalys">Se hur ni kan spara tid →</a>
   </div>
-  <div class="fl-eff-home-photo"><img src="assets/images/effektivisering-arbetsflode.webp?v=turkosbla" alt="Manuellt arbete som övergår till ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async"></div>
+  <div class="fl-eff-home-photo"><img src="assets/images/effektivisering-arbetsflode.webp?v=turkosbla" alt="Manuellt arbete som övergår till ett strukturerat digitalt arbetsflöde" width="1672" height="941" loading="lazy" decoding="async"><svg class="fl-eff-wave-light" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fl-eff-wave-soft"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <mask id="fl-eff-wave-track" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#fl-eff-wave-soft)">
+        <path d="M325 565 C365 564 414 548 443 536 M596 553 C660 565 706 541 764 510 S868 450 930 469 M1028 479 C1061 476 1093 455 1126 433" stroke-width="19"/>
+        <path d="M595 520 C660 531 729 489 786 470 S884 441 930 454 M1028 467 C1067 459 1098 434 1132 421" stroke-width="10" opacity=".65"/>
+      </g>
+    </mask>
+    <linearGradient id="fl-eff-wave-shine" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#57d8ff" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#6ceaff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#a8ffff" stop-opacity=".83"/>
+      <stop offset=".70" stop-color="#d8ffff" stop-opacity=".69"/>
+      <stop offset="1" stop-color="#75f3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#fl-eff-wave-track)">
+    <rect class="fl-eff-wave-pulse" x="0" y="365" width="245" height="270" fill="url(#fl-eff-wave-shine)"/>
+  </g>
+</svg></div>
 </article><article class="fl-home-showcase fl-web-home">
   <div class="fl-showcase-copy fl-web-home-copy">
     <h2>Interaktiva webblösningar</h2>
@@ -4471,6 +4491,20 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   if(hero)observer.observe(hero);
   figures.forEach(figure=>observer.observe(figure));
   document.addEventListener('visibilitychange',update);
+})();
+
+
+// The photographic light pulse only travels while the efficiency card is in view.
+(()=>{
+  const photo=document.querySelector('#fl-start .fl-eff-home-photo');
+  if(!photo||typeof IntersectionObserver!=='function')return;
+  let visible=false;
+  const sync=()=>photo.classList.toggle('fl-eff-wave-visible',visible&&!document.hidden);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting&&entry.intersectionRatio>=.75;
+    sync();
+  },{threshold:[0,.75,1]}).observe(photo);
+  document.addEventListener('visibilitychange',sync);
 })();
 
 // P1: Navigation och sökning utan föråldrade kalkylatorer eller favoritlagring.
@@ -7922,6 +7956,29 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   :is(.fl-home-radar-signature,.fl-match-radar-hero) :is(.fl-radar-sweep,.fl-radar-point) {
     animation:none!important;
   }
+}
+</style>
+
+<style id="fl-eff-wave-motion">
+/* A light pulse within the existing photographic wave, not a moving photo. */
+#fl-start .fl-eff-home-photo .fl-eff-wave-light {
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;overflow:hidden;
+  opacity:0;mix-blend-mode:screen;
+}
+#fl-start .fl-eff-home-photo.fl-eff-wave-visible .fl-eff-wave-light {opacity:1}
+#fl-start .fl-eff-wave-pulse {
+  animation:fl-eff-wave-flow 6.8s linear infinite;
+  animation-play-state:paused;
+}
+#fl-start .fl-eff-home-photo.fl-eff-wave-visible .fl-eff-wave-pulse {animation-play-state:running}
+@keyframes fl-eff-wave-flow {
+  0%,6% {transform:translateX(65px)}
+  78%,100% {transform:translateX(1145px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #fl-start .fl-eff-wave-light {display:none!important}
+  #fl-start .fl-eff-wave-pulse {animation:none!important}
 }
 </style>
 

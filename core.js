@@ -64,6 +64,20 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   document.addEventListener('visibilitychange',update);
 })();
 
+
+// The photographic light pulse only travels while the efficiency card is in view.
+(()=>{
+  const photo=document.querySelector('#fl-start .fl-eff-home-photo');
+  if(!photo||typeof IntersectionObserver!=='function')return;
+  let visible=false;
+  const sync=()=>photo.classList.toggle('fl-eff-wave-visible',visible&&!document.hidden);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting&&entry.intersectionRatio>=.75;
+    sync();
+  },{threshold:[0,.75,1]}).observe(photo);
+  document.addEventListener('visibilitychange',sync);
+})();
+
 // P1: Navigation och sökning utan föråldrade kalkylatorer eller favoritlagring.
 const labIcons={"savings":"<path d=\"M13 2 4 14h7l-1 8 10-12h-7z\"/>","period":"<path d=\"M3 3v18h18M7 16v-5m5 5V6m5 10V9\"/>","anomaly":"<circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 6 6M10 7v4m0 2h.01\"/>","chart":"<path d=\"M3 3v18h18M6 15l5-6 4 3 6-7\"/><circle cx=\"11\" cy=\"9\" r=\"1\"/>","peak":"<path d=\"M2 19h20M3 15l5-5 4 4 5-11 4 12\"/>","invest":"<path d=\"M12 3v18M4 7h16M6 7l-4 8h8zm12 0-4 8h8zM8 21h8\"/>","scenario":"<path d=\"M4 6h16M4 12h16M4 18h16\"/><circle cx=\"8\" cy=\"6\" r=\"2\" fill=\"white\"/><circle cx=\"15\" cy=\"12\" r=\"2\" fill=\"white\"/><circle cx=\"10\" cy=\"18\" r=\"2\" fill=\"white\"/>","workflow":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"5\" rx=\"1\"/><rect x=\"2\" y=\"17\" width=\"8\" height=\"5\" rx=\"1\"/><rect x=\"14\" y=\"17\" width=\"8\" height=\"5\" rx=\"1\"/><path d=\"M12 7v5H6v5m6-5h6v5\"/>","aterbruk":"<path d=\"M20 7a9 9 0 0 0-15-2L2 8m0-5v5h5m-3 9a9 9 0 0 0 15 2l3-3m0 5v-5h-5\"/>","forandringar":"<path d=\"M3 7h17l-4-4m4 14H3l4 4M20 7l-4 4M3 17l4-4\"/>","energy":"<path d=\"M9 18h6m-5 4h4M8 15a7 7 0 1 1 8 0l-1 3H9zM12 2v1\"/>"};
 const labIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${labIcons[id] || '<path d="M4 4h16v16H4zM8 12h8M12 8v8"/>'}</svg>`;
