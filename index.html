@@ -4242,45 +4242,23 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
     </div>
   </div>
 </header>
-<article id="affarsmatch-page-hero" class="fl-affarsmatch-product fl-match-light">
-  <div class="fl-match-feature fl-match-method-feature">
-    <div class="fl-match-intro">
-      <h2>Så fungerar Affärsmatch</h2>
+<article id="affarsmatch-page-hero" class="fl-affarsmatch-product fl-match-light" aria-labelledby="affarsmatch-method-title">
+  <figure class="fl-match-radar-hero" aria-hidden="true">
+    <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".65"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".29"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2.4"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+  </figure>
+  <div class="fl-match-intro">
+      <h2 id="affarsmatch-method-title">Så fungerar Affärsmatch</h2>
       <ol class="fl-match-method">
         <li><div><strong>Ni skickar en förfrågan</strong><p>Berätta vad ni erbjuder och vilka kunder ni söker.</p></div></li>
         <li><div><strong>FunktionLab gör matchningen</strong><p>Vi matchar era erbjudanden med marknadens behov.</p></div></li>
         <li><div><strong>Ni får konkreta kundförslag</strong><p>Vi levererar en sammanställning över företag, deras behov och hur ni kan kontakta dem.</p></div></li>
       </ol>
     </div>
-    <figure class="am-visual am-radar-stage" aria-label="Illustration av hur Affärsmatch hittar möjliga kunder">
-  <figcaption class="am-stage-caption"><strong>Från erbjudande till kundkontakt</strong></figcaption>
-  <div class="am-stage-offer">
-    <span class="am-stage-label">Ert erbjudande</span>
-    <strong>Energieffektivisering för fastigheter</strong>
-  </div>
-  <div class="am-stage-content">
-    <div class="am-stage-signals">
-      <span class="am-stage-label">Vad vi letar efter</span>
-      <span class="am-stage-tag">Företag som vill sänka energikostnaderna</span>
-      <span class="am-stage-tag">Företag som behöver bättre energiuppföljning</span>
-      <span class="am-stage-tag">Företag som planerar energieffektivisering</span>
-    </div>
-    <span class="am-stage-flow-arrow" aria-hidden="true">↓</span>
-    <div class="am-center">
-      <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".42"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><g class="fl-radar-sweep"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".19"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2"/></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
-      <strong>Affärsmatch</strong>
-      <span class="am-stage-process">Vi hittar företag med behov som passar ert erbjudande.</span>
-    </div>
-  </div>
-</figure>
-  </div>
-
-</article>
-<div class="sd-demo" id="affarsmatch-demo">
+  <div class="sd-demo" id="affarsmatch-demo">
   <div class="sd-demo-heading">
     <div>
-      <h2>Se hur vi hittar era möjliga kunder</h2>
-      <p>Demon visar hur FunktionLab söker efter kunder åt ett företag. Ni får se fem fiktiva företag med behov som passar företagets erbjudande.</p>
+      <h3>Så går matchningen till i praktiken</h3>
+      <p>Följ ett exempel där vi matchar ett företags erbjudande med potentiella kunders behov. Demon visar fem fiktiva kundmatchningar för att illustrera hur tjänsten fungerar.</p>
     </div>
     <button type="button" class="fl-inquiry-cta sd-start-inline" id="sd-play-inline" data-sd-start aria-controls="sd-workspace">▶ Starta interaktiv demo</button>
   </div>
@@ -4291,7 +4269,8 @@ $('addOffer').onclick=()=>{if($('offers').rows.length<100)editRow();invalidate()
   </div>
   <progress id="sd-progress-bar" max="10" value="0" aria-label="Demonstrationens förlopp"></progress>
 </div>
-<div class="sd-grid" id="sd-workspace"><div class="sd-panel"><span class="sd-kicker">01 / FÖRETAGET</span><h3>Företagets uppgifter</h3><label>Företagets namn<div class="sd-field" data-example="Demo Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder företaget?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vilka kunder söker företaget?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Starta demon ovan. De fiktiva uppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Möjliga kunder</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article><article class="sd-result" hidden><span class="sd-num">04</span><div><h4>Ängsbro Förvaltning AB</h4><small>Bostadsförvaltning</small><p>Behöver identifiera avvikande värmeanvändning.</p><span class="sd-match">✓ Avvikelseanalys</span></div></article><article class="sd-result" hidden><span class="sd-num">05</span><div><h4>Västlunden Logistik AB</h4><small>Lager och logistik</small><p>Planerar energieffektivisering av lagerbyggnader.</p><span class="sd-match">✓ Energieffektivisering</span></div></article></div></div></div><p class="sd-note">Företagen och behoven är påhittade. Sökningen är simulerad och inga uppgifter skickas.</p></div>
+<div class="sd-grid" id="sd-workspace" hidden><div class="sd-panel"><span class="sd-kicker">01 / FÖRETAGET</span><h3>Företagets uppgifter</h3><label>Företagets namn<div class="sd-field" data-example="Demo Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder företaget?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vilka kunder söker företaget?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Starta demon ovan. De fiktiva uppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Möjliga kunder</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article><article class="sd-result" hidden><span class="sd-num">04</span><div><h4>Ängsbro Förvaltning AB</h4><small>Bostadsförvaltning</small><p>Behöver identifiera avvikande värmeanvändning.</p><span class="sd-match">✓ Avvikelseanalys</span></div></article><article class="sd-result" hidden><span class="sd-num">05</span><div><h4>Västlunden Logistik AB</h4><small>Lager och logistik</small><p>Planerar energieffektivisering av lagerbyggnader.</p><span class="sd-match">✓ Energieffektivisering</span></div></article></div></div></div><p class="sd-note">Företagen och behoven är påhittade. Sökningen är simulerad och inga uppgifter skickas.</p></div>
+</article>
 <article class="fl-inquiry-panel fl-match-bottom-inquiry">
     <div><h2>Vill ni hitta fler kunder?</h2>
     <p>Berätta vad ni säljer och vilka kunder ni söker. Vi bedömer hur vi kan hjälpa er och tar fram ett prisförslag.</p></div>
@@ -5953,7 +5932,7 @@ form.addEventListener('submit',async function(event){
     status.textContent='Företagets uppgifter fylls i…';
     scan.classList.remove('active');wire.classList.remove('active');
     profileNote.textContent='De fiktiva företagsuppgifterna fylls i automatiskt.';
-    progress.hidden=false;bar.max=total;
+    workspace.hidden=false;progress.hidden=false;bar.max=total;
     showStage('Företagets uppgifter fylls i','Fyller i företagets uppgifter',0,'running');
     progress.focus({preventScroll:true});
     scrollToStage(progress);
@@ -7604,4 +7583,96 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 }
 
 </style>
+
+<style id="fl-affarsmatch-unified-20261221">
+/* Sammanhållen metod och demonstration. Gäller enbart Affärsmatch-sidan. */
+#affarsmatch-section #affarsmatch-page-hero {
+  padding:0;
+  overflow:hidden;
+}
+#affarsmatch-page-hero .fl-match-radar-hero {
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  margin:0;
+  min-height:0;
+  padding:14px 0;
+  border-bottom:1px solid #cce3e4;
+  background:
+    linear-gradient(90deg,transparent 49.9%,#368f991a 50%,transparent 50.1%),
+    radial-gradient(ellipse at center,#c8e8e4 0%,#e0f2f0 38%,#f3f9f9 78%);
+}
+#affarsmatch-page-hero .fl-match-radar-hero::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:100%;
+  height:100%;
+  background:repeating-radial-gradient(circle at center,transparent 0 59px,#388f9915 60px 61px,transparent 62px 83px);
+  mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);
+  pointer-events:none;
+}
+#affarsmatch-page-hero .fl-match-radar-hero .am-radar {
+  width:clamp(210px,32vw,320px);
+  max-width:90%;
+  margin:0;
+  filter:none;
+}
+#affarsmatch-page-hero .fl-match-radar-hero .fl-radar-sweep {
+  animation-duration:8s;
+}
+#affarsmatch-page-hero .fl-match-intro {
+  padding:clamp(18px,3vw,32px);
+}
+#affarsmatch-page-hero .fl-match-intro h2 {
+  margin:0 0 20px;
+}
+#affarsmatch-page-hero .fl-match-method {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.4vw,28px);
+  margin:0;
+}
+#affarsmatch-page-hero .fl-match-method li {
+  min-width:0;
+  align-items:flex-start;
+}
+#affarsmatch-section #affarsmatch-page-hero #affarsmatch-demo {
+  margin:0 clamp(18px,3vw,32px);
+  padding:clamp(18px,2.6vw,27px) 0;
+  background:transparent;
+  border:0;
+  border-top:1px solid #d5e5e6;
+  border-radius:0;
+  box-shadow:none;
+}
+#affarsmatch-page-hero #affarsmatch-demo .sd-demo-heading {
+  margin:0;
+  gap:14px 24px;
+}
+#affarsmatch-page-hero #affarsmatch-demo .sd-demo-heading h3 {
+  color:#153448;
+  font-size:clamp(21px,2.5vw,28px);
+  line-height:1.2;
+  letter-spacing:-.025em;
+  margin:0 0 8px;
+}
+#affarsmatch-page-hero #sd-workspace[hidden] {display:none!important}
+#affarsmatch-page-hero #sd-progress:not([hidden]) {margin-top:20px}
+#affarsmatch-page-hero #sd-workspace {margin-top:16px}
+#affarsmatch-page-hero #sd-workspace[hidden]+.sd-note {display:none}
+@media(max-width:760px) {
+  #affarsmatch-page-hero .fl-match-method {grid-template-columns:minmax(0,1fr);gap:16px}
+  #affarsmatch-page-hero .fl-match-intro h2 {margin-bottom:16px}
+  #affarsmatch-page-hero .fl-match-radar-hero {padding:8px 0}
+  #affarsmatch-page-hero .fl-match-radar-hero .am-radar {width:clamp(200px,64vw,280px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  #affarsmatch-page-hero .fl-match-radar-hero .fl-radar-sweep,
+  #affarsmatch-page-hero .fl-match-radar-hero .fl-radar-point {animation:none!important}
+}
+</style>
+
 </body></html>
