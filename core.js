@@ -215,7 +215,7 @@ document.addEventListener('click',e=>{
   const scrollFromHero=e.target.closest('[data-hero-scroll]');
   if(scrollFromHero){
     e.preventDefault();
-    const card=$('affarsmatch-home-card');
+    const card=$(scrollFromHero.getAttribute('aria-controls')||'affarsmatch-home-card');
     if(card){
       card.focus({preventScroll:true});
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
