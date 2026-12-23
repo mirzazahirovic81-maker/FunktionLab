@@ -1,0 +1,46 @@
+
+#affarsmatch-demo #sd-progress[hidden] {display:none!important}
+#affarsmatch-demo #sd-progress {
+  display:grid;gap:12px;margin:0 0 16px;padding:15px 19px;
+  border:1px solid #82c9cc77;border-radius:13px;
+  background:linear-gradient(115deg,#edf9f9,#f4f8fa);
+  scroll-margin-top:96px;
+}
+#affarsmatch-demo #sd-progress:focus-visible {outline:2px solid #218a94;outline-offset:3px}
+#affarsmatch-demo .sd-progress-heading {
+  display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;
+}
+#affarsmatch-demo #sd-progress-label {
+  display:flex;align-items:center;gap:9px;font-size:15px;font-weight:750;color:#123247;line-height:1.35;
+}
+#affarsmatch-demo #sd-progress-label::before {
+  content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#20999f;
+  box-shadow:0 0 0 4px #20999f20;
+}
+#affarsmatch-demo #sd-progress[data-state="running"] #sd-progress-label::before {
+  animation:sd-stage-pulse 1.5s ease-in-out infinite;
+}
+#affarsmatch-demo #sd-progress[data-state="complete"] #sd-progress-label::before {
+  background:#15826f;box-shadow:0 0 0 4px #15826f20;
+}
+#affarsmatch-demo #sd-progress-detail {font-size:12px;font-weight:650;color:#426e7e;line-height:1.4}
+#affarsmatch-demo #sd-progress-bar {
+  display:block;width:100%;height:7px;appearance:none;-webkit-appearance:none;
+  border:0;border-radius:20px;overflow:hidden;background:#d6e8e9;accent-color:#248f98;
+}
+#affarsmatch-demo #sd-progress-bar::-webkit-progress-bar {background:#d6e8e9;border-radius:20px}
+#affarsmatch-demo #sd-progress-bar::-webkit-progress-value {
+  background:linear-gradient(90deg,#217a91,#39b9b6);border-radius:20px;transition:width .34s ease;
+}
+#affarsmatch-demo #sd-progress-bar::-moz-progress-bar {background:#248f98;border-radius:20px}
+#affarsmatch-demo #sd-result-panel {scroll-margin-top:96px}
+@keyframes sd-stage-pulse {0%,100% {box-shadow:0 0 0 4px #20999f20}50% {box-shadow:0 0 0 6px #20999f10}}
+@media(max-width:720px) {
+  #affarsmatch-demo #sd-progress {padding:13px 15px;gap:10px}
+  #affarsmatch-demo .sd-progress-heading {align-items:flex-start;flex-direction:column;gap:5px}
+  #affarsmatch-demo #sd-progress-detail {padding-left:18px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #affarsmatch-demo #sd-progress[data-state="running"] #sd-progress-label::before {animation:none}
+  #affarsmatch-demo #sd-progress-bar::-webkit-progress-value {transition:none}
+}

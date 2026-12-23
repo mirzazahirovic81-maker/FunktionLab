@@ -1,0 +1,47 @@
+
+#fl-business-demo.fl-service-page .fl-web-offerings {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 24px;
+}
+#fl-business-demo.fl-service-page .fl-web-offering {
+  min-width:0;padding:clamp(20px,3vw,30px);border:1px solid #dce7ed;border-radius:20px;
+  background:#fff;display:flex;flex-direction:column;align-items:flex-start;
+}
+#fl-business-demo.fl-service-page .fl-web-offering h3 {
+  color:#153448;font-size:clamp(20px,2.2vw,27px);line-height:1.2;font-weight:800;
+  letter-spacing:-.025em;margin:0 0 12px;
+}
+#fl-business-demo.fl-service-page .fl-web-offering p {
+  margin:0;color:#456174;font-size:clamp(15px,1.35vw,18px);line-height:1.6;
+}
+#fl-business-demo.fl-service-page .fl-web-offering .fl-web-seo-copy {margin-top:12px;}
+.fl-web-offering .fl-web-offering-note {
+  margin-top:16px;padding-top:14px;border-top:1px solid #dce7ed;width:100%;
+}
+#fl-business-demo.fl-service-page .fl-offering-link,
+#catalog-view.fl-service-page .fl-offering-link {
+  display:inline-block;color:#185a68;font-weight:750;text-decoration:underline;
+  text-underline-offset:3px;line-height:1.5;
+}
+#fl-business-demo.fl-service-page .fl-offering-link {margin-top:10px}
+#catalog-view.fl-service-page .fl-service-copy .fl-tool-website-inspiration {
+  margin-top:clamp(16px,2vw,22px);
+  padding-top:clamp(14px,1.6vw,18px);
+  border-top:1px solid #cfe2e4;
+}
+#catalog-view.fl-service-page .fl-tool-website-inspiration strong {
+  display:block;
+  color:#153448;
+  font-weight:700;
+  margin-bottom:5px;
+  line-height:1.45;
+}
+#catalog-view.fl-service-page .fl-offering-link {margin-top:4px}
+#fl-business-demo.fl-service-page .fl-offering-link:hover,
+#catalog-view.fl-service-page .fl-offering-link:hover {color:#227780}
+#catalog-view.fl-service-page .fl-offering-link:focus-visible {outline:3px solid #2ba5ae;outline-offset:3px}
+@media(max-width:850px) {
+  #fl-business-demo.fl-service-page .fl-web-offerings {grid-template-columns:1fr}
+}
+@media(max-width:650px) {
+  #fl-business-demo.fl-service-page .fl-web-offering {border-radius:17px;padding:18px}
+}

@@ -1,0 +1,6 @@
+/* FunktionLab: gemensam integritetsinformation i alla vyer */
+.fl-data-note{margin:26px 0 2px;padding:17px 20px;border:1px solid #dce8ed;border-radius:13px;background:#f1f8fa;color:#344c60}
+.fl-data-note-heading{display:flex;align-items:center;gap:9px;color:#173d52;font-size:13px}
+.fl-data-note-heading span{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#d9f2ef;color:#087e83;font-size:21px}
+.fl-data-note p{margin:9px 0 0;font-size:12px;line-height:1.65;color:#53697b}
+@media(max-width:760px){.fl-data-note{padding:15px 16px;margin-top:22px}.fl-data-note p{font-size:11.5px}}

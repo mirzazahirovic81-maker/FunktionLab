@@ -1,0 +1,27 @@
+
+/* Preserve the photographs and animate only the light mapped onto each wave. */
+/* Keep the containing block on the photograph, even when the mobile layout stacks it. */
+[data-fl-wave] {position:relative!important;overflow:hidden}
+#fl-start .fl-main-hero-photo[data-fl-wave] {position:relative!important;overflow:hidden}
+
+[data-fl-wave] .fl-home-wave-light {
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;overflow:hidden;
+  -webkit-clip-path:inset(0);clip-path:inset(0);
+  opacity:0;mix-blend-mode:screen;
+}
+[data-fl-wave].fl-home-wave-visible .fl-home-wave-light {opacity:1}
+.fl-home-wave-pulse {
+  animation:fl-eff-wave-flow 6.8s linear infinite;
+  animation-play-state:paused;
+}
+[data-fl-wave].fl-home-wave-visible .fl-home-wave-pulse {animation-play-state:running}
+@keyframes fl-eff-wave-flow {
+  0%,6% {transform:translateX(var(--fl-wave-start,65px))}
+  78%,100% {transform:translateX(var(--fl-wave-end,1145px))}
+}
+@media (prefers-reduced-motion:reduce) {
+  .fl-home-wave-light {display:none!important}
+  .fl-home-wave-pulse {animation:none!important}
+}
+@media print {[data-fl-wave] .fl-home-wave-light {display:none!important}}

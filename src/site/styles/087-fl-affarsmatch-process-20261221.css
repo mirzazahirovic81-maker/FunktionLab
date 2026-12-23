@@ -1,0 +1,41 @@
+
+/* Tre tydliga steg från förfrågan till en levererad kundlista. */
+#affarsmatch-page-hero.fl-match-light {padding:clamp(18px,2.4vw,27px)}
+#affarsmatch-page-hero .fl-match-method-feature {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+  gap:clamp(18px,2.7vw,32px);
+  align-items:center;
+}
+#affarsmatch-page-hero .fl-match-intro h2 {margin:0 0 15px}
+#affarsmatch-page-hero .fl-match-method {margin:0;gap:14px}
+#affarsmatch-page-hero .fl-match-method li {gap:11px}
+#affarsmatch-page-hero .fl-match-method li::before {
+  flex-basis:30px;
+  height:30px;
+  font-size:13px;
+}
+#affarsmatch-page-hero .fl-match-method strong {
+  font-size:clamp(15px,1.3vw,17px);
+  line-height:1.35;
+}
+#affarsmatch-page-hero .fl-match-method p {font-size:14px;line-height:1.5;margin:3px 0 0}
+#affarsmatch-page-hero .am-radar-stage {
+  box-sizing:border-box;
+  width:100%;
+  max-width:475px;
+  justify-self:end;
+  padding:clamp(12px,1.6vw,18px);
+}
+#affarsmatch-page-hero .am-stage-caption {margin-bottom:10px}
+#affarsmatch-page-hero .am-stage-offer {padding:8px 10px}
+#affarsmatch-page-hero .am-stage-content {margin-top:9px;gap:6px}
+#affarsmatch-page-hero .am-center .am-radar {max-width:152px}
+#affarsmatch-page-hero .am-stage-tag {padding:6px 8px}
+#affarsmatch-demo .sd-demo-heading h2 {margin-top:0}
+@media(max-width:1000px) {
+  #affarsmatch-page-hero .am-radar-stage {max-width:none;justify-self:stretch}
+}
+@media(max-width:550px) {
+  #affarsmatch-page-hero .fl-match-method-feature {grid-template-columns:minmax(0,1fr);gap:18px}
+  #affarsmatch-page-hero .am-center .am-radar {max-width:138px}
+}

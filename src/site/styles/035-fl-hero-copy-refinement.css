@@ -1,0 +1,11 @@
+
+/* Enbart startsidans introduktion: tydlig hierarki, behåll övrig design. */
+.hero .fl-hero-copy .fl-hero-message{display:grid;gap:16px;max-width:565px}
+.hero .fl-hero-copy .fl-hero-message p{margin:0;max-width:none}
+.hero .fl-hero-copy .fl-hero-message .fl-lead{font-size:clamp(18px,1.7vw,23px);font-weight:500;line-height:1.48;color:#fff}
+.hero .fl-hero-copy .fl-hero-message .fl-lead strong{color:#77f2d7;font-weight:750}
+.hero .fl-hero-copy .fl-hero-benefits{font-size:clamp(14px,1.2vw,16px);line-height:1.75;color:#d0e1eb}
+.hero .fl-hero-copy .fl-hero-benefits span{color:#fff;font-weight:650}
+.hero .fl-hero-copy .fl-hero-offer{font-size:clamp(13px,1.08vw,15px);line-height:1.7;color:#c0d6e1;padding-left:16px;border-left:2px solid #55efcf}
+.hero .fl-hero-copy .fl-hero-offer strong{color:#fff;font-weight:750}
+@media(max-width:600px){.hero .fl-hero-copy .fl-hero-message{gap:14px}.hero .fl-hero-copy .fl-hero-message .fl-lead{font-size:18px}.hero .fl-hero-copy .fl-hero-benefits{font-size:14px}.hero .fl-hero-copy .fl-hero-offer{font-size:13px}}

@@ -1,0 +1,166 @@
+
+#fl-start > .fl-industry-home {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+  align-items:stretch;
+  gap:clamp(16px,2.4vw,30px);
+  padding:clamp(20px,2.7vw,32px);
+  background:#fff;
+  border:1px solid #d5e5e6;
+  border-radius:22px;
+  color:#153448;
+  overflow:hidden;
+  margin:0;
+}
+#fl-start .fl-industry-copy {
+  align-self:center;
+  min-width:0;
+  padding:0;
+}
+#fl-start .fl-industry-copy h2 {
+  margin:0 0 12px;
+  color:#153448;
+  font-size:clamp(23px,3vw,34px);
+  letter-spacing:-.04em;
+  line-height:1.16;
+  text-wrap:balance;
+}
+#fl-start .fl-industry-copy p {
+  margin:0 0 18px;
+  color:#456174;
+  line-height:1.55;
+}
+#fl-start .fl-industry-copy label {
+  display:block;
+  margin:0 0 6px;
+  color:#176b72;
+  font-size:14px;
+  font-weight:700;
+}
+#fl-start .fl-industry-select-wrap {
+  position:relative;
+  max-width:430px;
+}
+#fl-start #fl-industry-select {
+  display:block;
+  box-sizing:border-box;
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  min-height:49px;
+  margin:0;
+  padding:11px 41px 11px 14px;
+  border:1px solid #b6d0d2;
+  border-radius:10px;
+  background:#fff;
+  color:#153448;
+  color-scheme:light;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:650;
+  line-height:1.4;
+  cursor:pointer;
+}
+#fl-start #fl-industry-select option {background:#fff;color:#153448}
+#fl-start #fl-industry-select:hover {border-color:#176b72;background:#f3f8f8}
+#fl-start #fl-industry-select:focus-visible {outline:2px solid #176b72;outline-offset:3px}
+#fl-start .fl-industry-chevron {
+  position:absolute;
+  right:17px;
+  top:50%;
+  width:9px;
+  height:9px;
+  border-right:2px solid #176b72;
+  border-bottom:2px solid #176b72;
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+#fl-start .fl-industry-panel {
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(88px,.72fr) minmax(0,1.28fr);
+  gap:clamp(12px,1.6vw,19px);
+  align-items:stretch;
+  padding:clamp(12px,1.4vw,18px);
+  border:1px solid #d2e5e4;
+  border-radius:16px;
+  background:linear-gradient(145deg,#f3f9f8,#eaf5f3);
+}
+#fl-start .fl-industry-media {
+  position:relative;
+  display:block!important;
+  min-width:0;
+  min-height:180px;
+  margin:0;
+  border-radius:10px;
+  overflow:hidden;
+  background:#e4efee;
+}
+#fl-start .fl-industry-media img {
+  position:absolute;
+  inset:0;
+  display:block!important;
+  width:100%;
+  max-width:none;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+#fl-start .fl-industry-detail {
+  align-self:center;
+  min-width:0;
+  display:grid;
+  gap:14px;
+}
+#fl-start .fl-industry-detail h3 {
+  margin:0 0 8px;
+  color:#176b72;
+  font-size:clamp(17px,1.6vw,21px);
+  line-height:1.22;
+  overflow-wrap:break-word;
+}
+#fl-start .fl-industry-detail p {
+  margin:0;
+  color:#456174;
+  font-size:clamp(14px,1.1vw,16px);
+  line-height:1.5;
+}
+#fl-start #fl-industry-request {
+  display:inline-flex;
+  width:fit-content;
+  max-width:100%;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  min-height:44px;
+  box-sizing:border-box;
+  border:1px solid #d12c82!important;
+  border-radius:10px;
+  background:#d12c82!important;
+  color:#fff!important;
+  padding:10px 14px;
+  font-size:14px;
+  font-weight:750;
+  line-height:1.35;
+  white-space:normal;
+  text-align:center;
+}
+#fl-start #fl-industry-request:hover {background:#a91f68!important;border-color:#a91f68!important}
+#fl-start #fl-industry-request:focus-visible {outline:2px solid #176b72;outline-offset:3px}
+@media(max-width:850px) {
+  #fl-start > .fl-industry-home {grid-template-columns:minmax(0,1fr)}
+  #fl-start .fl-industry-select-wrap {max-width:none}
+}
+@media(max-width:550px) {
+  #fl-start > .fl-industry-home {padding:20px;gap:16px}
+  #fl-start .fl-industry-copy {padding:0}
+  #fl-start .fl-industry-panel {grid-template-columns:minmax(0,1fr)}
+  #fl-start .fl-industry-media {min-height:0;height:auto;aspect-ratio:auto}
+  #fl-start .fl-industry-media img {position:static;inset:auto;display:block!important;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover}
+  #fl-start #fl-industry-request {width:100%}
+}

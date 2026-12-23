@@ -1,0 +1,8 @@
+
+/* Enbart större visning av den befintliga, oförändrade logotypen. */
+@media(max-width:760px){
+ .topbar{height:96px;padding-left:9px;padding-right:9px;gap:6px}
+ .mobile-menu{flex-basis:40px;width:40px;height:44px}
+ .mobile-brand img{max-width:340px;max-height:90px;width:100%;height:auto;object-fit:contain}
+}
+@media(max-width:380px){.mobile-brand img{max-height:90px}}

@@ -1,0 +1,58 @@
+
+/* Affärsmatchning på startsidan: samma rubriknivå som övriga tjänstepresentationer. */
+#affarsmatch-home-card>h2 {
+  font-size:clamp(23px,3vw,34px);
+  line-height:1.2;
+  letter-spacing:-.03em;
+}
+/* Offertassistenterna introduceras som ett konkret exempel efter behovsväljaren. */
+#fl-business-demo .fl-web-offer-intro {
+  margin:28px 0 0;
+  padding:clamp(20px,3.2vw,34px);
+  border-radius:17px;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);
+  gap:clamp(16px,3vw,32px);
+  background:linear-gradient(125deg,#102d40,#165362);
+}
+#fl-business-demo .fl-web-offer-intro:before {
+  background-size:40px 40px;
+  opacity:.65;
+}
+#fl-business-demo .fl-web-offer-intro h3 {
+  color:#fff;
+  font-size:clamp(23px,3vw,34px);
+  line-height:1.18;
+  letter-spacing:-.03em;
+  margin:9px 0 12px;
+}
+#fl-business-demo .fl-web-offer-intro p {
+  margin:0 0 10px;
+  font-size:15px;
+  line-height:1.6;
+  color:#deedf1;
+  max-width:67ch;
+}
+#fl-business-demo .fl-web-offer-intro p:last-child {
+  margin-bottom:0;
+}
+#fl-business-demo .fl-web-offer-intro .fl-modern-art {
+  max-width:275px;
+  width:100%;
+  justify-self:center;
+  padding:0;
+}
+#fl-business-demo .fl-web-offer-intro+.fl-web-demos-heading {
+  margin-top:26px;
+}
+#fl-business-demo .fl-product-content {
+  align-self:center;
+}
+@media(max-width:850px) {
+  #fl-business-demo .fl-web-offer-intro {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #fl-business-demo .fl-web-offer-intro .fl-modern-art {
+    display:block;
+    max-width:220px;
+  }
+}

@@ -1,0 +1,15 @@
+
+/* Kompaktare funktionskort utan att påverka verktygens innehåll. */
+.tools{gap:14px}
+.tool-card{padding:20px;display:flex;flex-direction:column}
+.tool-card h3{margin:13px 0 6px}
+.tool-card p{min-height:0;margin:0 0 18px;flex:1}
+.tool-card .card-foot{margin-top:auto}
+@media(max-width:760px){
+ .tools{gap:12px}
+ .tool-card{padding:17px 18px;border-radius:15px}
+ .tool-icon{width:43px;height:43px;font-size:22px;border-radius:11px}
+ .tool-card h3{font-size:17px;margin:11px 0 5px}
+ .tool-card p{font-size:12px;line-height:1.55;margin:0 0 15px}
+ .open-tool{padding:9px 13px;font-size:12px}
+}

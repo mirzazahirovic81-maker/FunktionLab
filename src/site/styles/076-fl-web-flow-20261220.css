@@ -1,0 +1,140 @@
+
+/* Samlad tjänstepresentation. Heroformatet delas med övriga tjänstesidor. */
+#fl-business-demo.fl-service-page .fl-web-examples {
+  margin:0 0 24px;
+  padding:clamp(20px,3vw,30px);
+  border:1px solid #dce7ed;
+  border-radius:22px;
+  background:#fff;
+  scroll-margin-top:100px;
+}
+#fl-business-demo.fl-service-page .fl-web-examples:focus {outline:none}
+#fl-business-demo.fl-service-page .fl-web-examples-intro {max-width:76ch;margin:0 0 22px}
+#fl-business-demo.fl-service-page :is(.fl-web-examples-intro,.fl-web-next) h3 {
+  color:#153448;
+  font-size:clamp(24px,3vw,34px);
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-.03em;
+  margin:0 0 10px;
+}
+#fl-business-demo.fl-service-page :is(.fl-web-examples-intro,.fl-web-next,.fl-web-adaptation) p {
+  margin:0;
+  color:#456174;
+  font-size:clamp(15px,1.35vw,18px);
+  line-height:1.6;
+}
+#fl-business-demo.fl-service-page .fl-web-examples-intro .fl-web-demo-note {
+  margin-top:10px;
+  font-size:14px;
+  color:#227780;
+  font-weight:700;
+}
+#fl-business-demo.fl-service-page .fl-web-examples-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+#fl-business-demo.fl-service-page .fl-web-example-card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid #dce7ed;
+  border-radius:17px;
+  overflow:hidden;
+}
+#fl-business-demo.fl-service-page .fl-web-example-photo {
+  margin:0;
+  overflow:hidden;
+  background:#edf6f6;
+}
+#fl-business-demo.fl-service-page .fl-web-example-photo img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:2.1 / 1;
+  object-fit:cover;
+  object-position:50% 54%;
+}
+#fl-business-demo.fl-service-page .fl-web-example-body {
+  padding:clamp(18px,2.4vw,25px);
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+}
+#fl-business-demo.fl-service-page :is(.fl-web-example-body,.fl-web-adaptation) h4 {
+  margin:0 0 9px;
+  color:#153448;
+  font-size:clamp(19px,2vw,24px);
+  font-weight:750;
+  letter-spacing:-.025em;
+  line-height:1.25;
+}
+#fl-business-demo.fl-service-page .fl-web-example-body p {
+  margin:0 0 20px;
+  color:#456174;
+  font-size:15px;
+  line-height:1.55;
+}
+#fl-business-demo.fl-service-page .fl-web-example-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:auto;
+  width:100%;
+  min-height:48px;
+  padding:12px 15px;
+  box-sizing:border-box;
+  background:var(--fl-brand-accent,#cc2575);
+  color:#fff!important;
+  border:1px solid var(--fl-brand-accent,#cc2575);
+  border-radius:11px;
+  text-decoration:none;
+  text-align:center;
+  font-size:15px;
+  line-height:1.35;
+  font-weight:750;
+}
+#fl-business-demo.fl-service-page .fl-web-example-link:hover {
+  background:var(--fl-brand-accent-hover,#a91b60);
+  border-color:var(--fl-brand-accent-hover,#a91b60);
+}
+#fl-business-demo.fl-service-page .fl-web-adaptation {
+  border-top:1px solid #dce7ed;
+  margin-top:24px;
+  padding-top:20px;
+}
+#fl-business-demo.fl-service-page .fl-web-adaptation h4 {font-size:clamp(17px,1.7vw,21px)}
+#fl-business-demo.fl-service-page .fl-web-next {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px 34px;
+  margin:0 0 24px;
+  padding:clamp(20px,3vw,30px);
+  border:1px solid #cfe2e4;
+  border-radius:22px;
+  background:linear-gradient(115deg,#f5fafb,#eaf5f4);
+}
+#fl-business-demo.fl-service-page .fl-web-next-copy {flex:1 1 350px;min-width:0}
+#fl-business-demo.fl-service-page .fl-web-next .fl-web-primary {flex:0 1 233px;min-height:54px}
+@media(max-width:850px) {
+  #fl-business-demo.fl-service-page .fl-web-examples-grid {grid-template-columns:1fr}
+}
+@media(max-width:650px) {
+  #fl-business-demo.fl-service-page :is(.fl-web-examples,.fl-web-next) {border-radius:17px;padding:18px}
+  #fl-business-demo.fl-service-page .fl-web-next .fl-web-primary {flex:1 1 100%;width:100%}
+  #fl-business-demo.fl-service-page .fl-web-example-card {border-radius:15px}
+  #fl-business-demo.fl-service-page .fl-web-example-photo img {aspect-ratio:1672 / 941}
+}
+/* Kompletta webbplatser först, demonstrationer som konkreta exempel. */
+#fl-business-demo.fl-service-page .fl-service-actions-stack {flex-basis:260px}
+#fl-business-demo.fl-service-page .fl-web-next .fl-web-primary {flex-basis:260px}
+@media(max-width:650px) {
+  #fl-business-demo.fl-service-page .fl-service-actions-stack,
+  #fl-business-demo.fl-service-page .fl-web-next .fl-web-primary {flex-basis:100%}
+}

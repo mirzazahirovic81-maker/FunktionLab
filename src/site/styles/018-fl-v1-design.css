@@ -1,0 +1,12 @@
+/* FunktionLab 1.0 – gemensam visuell upplevelse */
+.fl-v1-tool .section-head{margin-bottom:14px}
+.fl-v1-intro{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:linear-gradient(105deg,#08243c,#0a5363);color:white;padding:17px 20px;border-radius:15px;margin:0 0 22px;box-shadow:0 9px 22px #08243c14}
+.fl-v1-eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:#83f3dc}
+.fl-v1-steps{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#e2f6f6;font-weight:650}
+.fl-v1-steps span{white-space:nowrap}.fl-v1-steps b{color:#75efd1;font-size:10px;margin-right:5px}
+.fl-v1-method{background:#fff;border:1px solid #d9e8ed;border-radius:15px;margin:25px 0 12px;overflow:hidden;color:#19394e}
+.fl-v1-method summary{cursor:pointer;padding:17px 20px;font-weight:750;font-size:14px;list-style-position:inside}
+.fl-v1-method summary:hover{background:#f2fafb}.fl-v1-method[open] summary{border-bottom:1px solid #d9e8ed}
+.fl-v1-method-body{padding:6px 20px 17px;font-size:13px;line-height:1.7;color:#53667a}.fl-v1-method-body strong{color:#12344a}
+.fl-v1-tool button:focus-visible,.fl-v1-tool input:focus-visible,.fl-v1-tool select:focus-visible,.fl-v1-method summary:focus-visible{outline:3px solid #19bdb6;outline-offset:2px}
+@media(max-width:760px){.fl-v1-intro{padding:16px}.fl-v1-steps{gap:10px;font-size:11px}.fl-v1-steps span{white-space:normal}}

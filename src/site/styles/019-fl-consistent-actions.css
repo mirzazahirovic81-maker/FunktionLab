@@ -1,0 +1,6 @@
+
+/* Samma grundstil för åtgärdsknappar i samtliga verktyg. */
+.tool-view button:not(.fls-tab):not(.wf-step button),.tool-view .flchart-upload,.tool-view .ab-upload{font-family:inherit;font-size:clamp(14px,1vw,16px);font-weight:700;border-radius:11px;min-height:44px;line-height:1.25;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.tool-view button:focus-visible,.tool-view label[for]:focus-visible{outline:3px solid #21c6bd;outline-offset:3px}
+.tool-view button:disabled{cursor:not-allowed;opacity:.55}
+@media print{@page{size:A4;margin:0}body{background:white!important}.sidebar,.topbar,.mobile-overlay,.fl-p1-flow,.fl-p1-method,.back,.hero,.pill{display:none!important}}

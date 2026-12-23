@@ -1,0 +1,9 @@
+
+/* Riktade korrigeringar för desktop: demoetiketter, förhandsvisning och kontaktknapp. */
+@media (min-width:851px){
+  .topbar > .fl-contact-button{margin-left:auto;}
+  .fl-preview-bar{gap:5px;padding-left:9px;padding-right:9px;letter-spacing:0;}
+  .fl-preview-bar .fl-preview-label{font-size:clamp(9px,.75vw,11px);letter-spacing:0;flex-shrink:0;}
+  .fl-preview-bar > .fl-demo-wave{font-size:clamp(8px,.67vw,10px);letter-spacing:0;gap:.2em;flex-shrink:1;}
+  .fl-product-preview iframe{transform:scale(.48);}
+}

@@ -1,0 +1,10 @@
+
+.fl-business{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.75fr);gap:32px;align-items:center;background:#0c2639;color:#fff;border-radius:24px;padding:clamp(26px,4vw,56px);margin:28px 0 36px;box-shadow:0 14px 34px #0c26391a}
+.fl-business-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:.13em;color:#65e2d0;margin-bottom:14px}
+.fl-business h2{font-size:clamp(26px,3vw,40px);line-height:1.14;letter-spacing:-.035em;margin:0 0 17px;color:#fff}
+.fl-business-copy>p:not(.fl-business-demo-note){font-size:16px;line-height:1.65;color:#d0e1e8;max-width:660px;margin:0 0 18px}
+.fl-business-features{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}.fl-business-features span{border:1px solid #53717c;border-radius:100px;padding:7px 11px;font-size:12px;color:#e0f1f1}
+.fl-business-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;border-radius:11px;background:#5ee2cf;color:#082d37!important;text-decoration:none!important;font-weight:800;padding:15px 19px;transition:background .2s,transform .2s}.fl-business-button:hover{background:#89f1e1;transform:translateY(-2px)}
+.fl-business-demo-note{font-size:12px;color:#a8c3cc;margin:12px 0 0}
+.fl-business-price{background:#183c4d;border:1px solid #386174;border-radius:19px;padding:29px 25px;min-width:0}.fl-business-price>span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#9ed8d6;margin-bottom:14px}.fl-business-price strong{display:block;font-size:clamp(34px,3vw,46px);letter-spacing:-.05em;line-height:1.1;white-space:nowrap;color:#fff}.fl-business-price strong span{font-size:17px;font-weight:500;letter-spacing:0;color:#d0e1e8}.fl-business-price p{color:#c5d7df;margin:8px 0 21px;font-size:13px}.fl-business-price small{display:block;border-top:1px solid #416270;padding-top:17px;line-height:1.6;color:#c5d7df;font-size:13px}
+@media(max-width:750px){.fl-business{grid-template-columns:1fr;gap:22px;margin:18px 0 26px;border-radius:18px}.fl-business-price{padding:22px}.fl-business-button{width:100%;box-sizing:border-box}}

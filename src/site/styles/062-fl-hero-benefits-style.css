@@ -1,0 +1,10 @@
+
+.fl-start .fl-start-hero .fl-modern-copy{min-width:0}
+.fl-start .fl-start-hero h1{font-size:clamp(30px,3.35vw,54px);text-wrap:balance}
+.fl-start .fl-start-hero .fl-hero-intro{margin:0 0 16px}
+.fl-start .fl-start-hero .fl-hero-list-label{margin:0 0 9px;font-weight:650}
+.fl-start .fl-hero-benefits{display:grid;gap:12px;list-style:none;padding:0;margin:0 0 25px;color:#d8e8f0;font-size:clamp(15px,1.3vw,19px);line-height:1.55;max-width:54ch}
+.fl-start .fl-hero-benefits li{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.fl-start .fl-hero-benefits li>span:last-child{min-width:0}
+.fl-start .fl-hero-check{flex:0 0 21px;display:inline-grid;place-items:center;width:21px;height:21px;margin-top:3px;border:1.5px solid #91e1e4;border-radius:50%;font-size:13px;font-weight:800;line-height:1;color:#91e1e4}
+@media(max-width:550px){.fl-start .fl-start-hero h1{font-size:clamp(29px,7vw,36px)}.fl-start .fl-hero-benefits{gap:10px;margin-bottom:22px}}

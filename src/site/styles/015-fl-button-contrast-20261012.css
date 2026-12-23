@@ -1,0 +1,7 @@
+
+/* Accessible contrast for tool actions, especially export and inactive controls. */
+.tool-view button.secondary,.tool-view button.filter,.tool-view .secondary:not(a){background:#e7f1f5;color:#163b50;border:1px solid #8eafc1;font-weight:750}
+.tool-view button.secondary:hover:not(:disabled),.tool-view .secondary:hover:not(:disabled){background:#ccebf0;color:#0a3446;border-color:#468fa4}
+.tool-view button:disabled,.tool-view button[disabled],.tool-view [role="button"][aria-disabled="true"]{opacity:1!important;background:#e2e8ee!important;color:#40566c!important;border:1px solid #9eafbf!important;box-shadow:none!important;cursor:not-allowed!important;text-shadow:none!important}
+.tool-view button:disabled svg,.tool-view button[disabled] svg{color:#40566c!important;stroke:#40566c!important}
+.tool-view button:focus-visible,.tool-view [role="button"]:focus-visible{outline:3px solid #057f99;outline-offset:3px}

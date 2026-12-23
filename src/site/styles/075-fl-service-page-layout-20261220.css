@@ -1,0 +1,266 @@
+
+/* Affärsmatchningens bildformat, kortkanter och ljusa textyta som
+   gemensam undersideslayout. Tjänstesidorna och verktygskatalogen omfattas. */
+#effektiviseringsanalys.fl-service-page,
+#fl-business-demo.fl-service-page,
+#catalog-view.fl-service-page {
+  padding:0;
+  margin:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:visible;
+  min-width:0;
+  color:#153448;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page>.fl-service-hero {
+  display:block;
+  position:relative;
+  isolation:isolate;
+  max-width:none;
+  margin:0 0 24px;
+  padding:0;
+  gap:0;
+  overflow:hidden;
+  border:1px solid #cfe2e4;
+  border-radius:22px;
+  background:#f1f8f8;
+  color:#153448;
+  box-shadow:none;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-media {
+  display:block;
+  position:relative;
+  margin:0;
+  width:100%;
+  height:auto;
+  padding:0;
+  aspect-ratio:auto;
+  overflow:hidden;
+  background:#edf6f6;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-media img {
+  display:block;
+  position:static;
+  width:100%;
+  max-width:none;
+  height:auto;
+  aspect-ratio:2.12 / 1;
+  object-fit:cover;
+  object-position:50% 53%;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-media::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  height:auto;
+  background:linear-gradient(180deg,transparent 90%,#edf6f6a0 100%);
+  pointer-events:none;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-deck {
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:20px 34px;
+  min-width:0;
+  margin:0;
+  padding:clamp(20px,3vw,30px);
+  background:linear-gradient(115deg,#f5fafb,#eaf5f4);
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-copy {
+  flex:1 1 350px;
+  min-width:0;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-copy :is(h1,h2) {
+  margin:0 0 13px;
+  max-width:none;
+  color:#153448;
+  font-size:clamp(30px,4vw,48px);
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.04em;
+  overflow-wrap:anywhere;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-copy p {
+  margin:0;
+  max-width:76ch;
+  font-size:clamp(15px,1.35vw,18px);
+  line-height:1.6;
+  color:#456174;
+}
+#effektiviseringsanalys.fl-service-page .fl-eff-intro-illustrated .fl-eff-intro-copy .fl-eff-intro-kicker {
+  color:#227780;
+  letter-spacing:.055em;
+  margin:0 0 8px;
+  font-size:11px;
+}
+#fl-business-demo.fl-service-page .fl-service-copy .fl-web-hero-lead {
+  color:var(--fl-subpage-subtitle);
+  font-weight:750;
+  margin:0 0 8px;
+  font-size:clamp(17px,1.6vw,22px);
+  line-height:1.35;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-actions-stack {
+  flex:0 1 233px;
+  min-width:0;
+  width:auto;
+  max-width:none;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+}
+:is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-actions-stack button {
+  width:100%;
+  min-height:54px;
+  padding:13px 15px;
+  margin:0;
+  font-size:15px;
+  line-height:1.35;
+  white-space:normal;
+  border-radius:12px;
+  box-shadow:none;
+}
+#fl-business-demo.fl-service-page .fl-service-actions-stack .fl-web-outline {
+  background:white;
+  border:1px solid #a9ced1;
+  color:#185a68;
+}
+#fl-business-demo.fl-service-page .fl-service-actions-stack .fl-web-outline:hover {
+  background:#e9f6f5;
+  border-color:#4b9ca1;
+  color:#124d56;
+}
+#fl-business-demo.fl-service-page .fl-service-actions-stack .fl-web-outline {
+  min-height:47px;
+}
+#fl-business-demo.fl-service-page .fl-service-actions-stack p {
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+  color:#526f7c;
+  margin:0;
+}
+#effektiviseringsanalys.fl-service-page .fl-eff-intro-illustrated .fl-eff-intro-meta {
+  display:grid;
+  justify-items:center;
+  text-align:center;
+  gap:3px;
+  padding:0;
+  border:0;
+  flex:auto;
+}
+#effektiviseringsanalys.fl-service-page .fl-eff-intro-illustrated .fl-eff-intro-meta strong {
+  color:#153448;
+  font-size:17px;
+  line-height:1.3;
+}
+#effektiviseringsanalys.fl-service-page .fl-eff-intro-illustrated .fl-eff-intro-meta span {
+  color:#526f7c;
+  font-size:12px;
+  line-height:1.5;
+}
+/* Självanalysen ligger som ett eget arbetskort, precis som Affärsmatch-demon. */
+#effektiviseringsanalys.fl-service-page #fl-eff-app {
+  margin:0 0 24px;
+  background:#fff;
+  border:1px solid #dce7ed;
+  border-radius:22px;
+  padding:clamp(16px,2.6vw,28px);
+  box-shadow:none;
+}
+#effektiviseringsanalys.fl-service-page #fl-eff-early-inquiry {
+  margin:0 0 12px;
+  padding:clamp(19px,3vw,30px);
+  border:1px solid #cfe2e5;
+  border-radius:18px;
+  background:linear-gradient(115deg,#fff,#edf8f7);
+}
+#effektiviseringsanalys.fl-service-page #fl-eff-early-inquiry h3 {
+  color:#163247;
+  font-size:clamp(19px,2.1vw,25px);
+  margin:0 0 8px;
+}
+#effektiviseringsanalys.fl-service-page #fl-eff-early-inquiry p {
+  font-size:14px;
+  line-height:1.55;
+  color:#456174;
+}
+#effektiviseringsanalys.fl-service-page #fl-eff-early-inquiry button {
+  font-size:14px;
+}
+#effektiviseringsanalys.fl-service-page>.fl-eff-disclaimer {
+  padding:0 0 20px!important;
+  color:#597481;
+}
+#effektiviseringsanalys.fl-service-page .fl-eff-insight {
+  color:#153448;
+  background:linear-gradient(120deg,#edf8f7,#f6fafb);
+  border:1px solid #cfe2e5;
+}
+#effektiviseringsanalys.fl-service-page .fl-eff-insight-label {color:#237782}
+#effektiviseringsanalys.fl-service-page .fl-eff-insight h4 {color:#153448}
+#effektiviseringsanalys.fl-service-page .fl-eff-insight p {color:#456174}
+@media(max-width:900px) {
+  :is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-media img {
+    aspect-ratio:1672 / 941;
+    object-fit:contain;
+  }
+}
+@media(max-width:650px) {
+  :is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-deck {
+    padding:18px;
+    gap:18px;
+  }
+  :is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-copy {flex-basis:100%}
+  :is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-actions-stack {flex:1 1 100%}
+  :is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page .fl-service-copy :is(h1,h2) {
+    font-size:clamp(28px,7vw,36px);
+  }
+  :is(#effektiviseringsanalys,#fl-business-demo,#catalog-view).fl-service-page>.fl-service-hero {border-radius:17px}
+}
+
+/* Verktygskatalogen följer tjänstesidornas bildhero. */
+#catalog-view.fl-service-page .fl-service-copy h1 em {
+  display:block;
+  color:var(--fl-subpage-subtitle);
+  font-style:normal;
+  font-size:clamp(20px,2.4vw,27px);
+  font-weight:750;
+  line-height:1.35;
+  letter-spacing:-.02em;
+  margin-top:5px;
+}
+#catalog-view.fl-service-page .fl-service-actions-stack a.fl-modern-cta {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:54px;
+  padding:13px 15px;
+  box-sizing:border-box;
+  width:100%;
+  margin:0;
+  font-size:15px;
+  line-height:1.35;
+  white-space:normal;
+  text-align:center;
+  border-radius:12px;
+  box-shadow:none;
+}
+/* Katalogens arbetskort: ljus innehållsyta, oförändrade foton och funktioner. */
+#catalog-view.fl-service-page .lab-heading h2 {color:#153448}
+#catalog-view.fl-service-page .tool-card {
+  background:#fff;
+  color:#153448;
+  border:1px solid #dce7ed;
+}
+#catalog-view.fl-service-page .tool-card.fl-photo-card {border-radius:18px}
+#catalog-view.fl-service-page .tool-card h3 {color:#153448}
+#catalog-view.fl-service-page .tool-card p {color:#456174}
+#catalog-view.fl-service-page .tool-card .tag {color:#227780}
+#catalog-view.fl-service-page .tool-card .card-foot {border-top:1px solid #dce7ed}
+#catalog-view.fl-service-page .tool-card .open-tool:focus-visible {outline-color:#227780}
