@@ -163,8 +163,14 @@ with sync_playwright() as pw:
         expect(page).to_have_title("B2B-prospektering och affärsmatchning | FunktionLab")
         expect(page.locator(".fl-am-signal")).to_have_count(4)
         expect(page.locator("#affarsmatch-demo .sd-result")).to_have_count(3)
-        expect(page.locator(".fl-am-report-fields > div")).to_have_count(4)
+        expect(page.locator(".fl-am-report-fields > div")).to_have_count(3)
         expect(page.locator(".fl-am-report-email")).to_contain_text("energikartläggning och driftoptimering")
+        expect(page.locator(".fl-am-report-company")).to_contain_text("Nordhamn Fastigheter AB")
+        expect(page.locator(".fl-am-report-contact-info")).to_contain_text("karin.ek@nordhamn.example")
+        expect(page.locator(".fl-am-report-email-subject")).to_contain_text("Stöd med ert energiarbete")
+        assert page.locator(".fl-am-report-body, .fl-am-report-analysis, .fl-am-report-outreach, .fl-am-report-email").evaluate_all(
+            "(els) => els.every(e => e.scrollWidth <= e.clientWidth + 1)"
+        ), ("Affärsmatch report overflow", width)
         expect(page.locator(".fl-am-questions details")).to_have_count(6)
         assert page.locator(".fl-am-signal-grid").evaluate("(e) => getComputedStyle(e).display") == "grid"
         page.locator("#fl-am-industry-image").scroll_into_view_if_needed()
