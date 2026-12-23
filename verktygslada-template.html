@@ -1930,16 +1930,27 @@ body.fl-modal-open{overflow:hidden}
   max-width:100%;
   white-space:normal;
 }
-#affarsmatch-home-card .fl-match-actions button,#affarsmatch-section .sd-signature-actions .sd-request-cta {
+#affarsmatch-home-card .fl-match-actions button {
   color:#185a68!important;
   background:#fff!important;
   border:1px solid #a9ced1!important;
   box-shadow:none;
 }
-#affarsmatch-home-card .fl-match-actions button:hover,#affarsmatch-section .sd-signature-actions .sd-request-cta:hover {
+#affarsmatch-home-card .fl-match-actions button:hover {
   background:#e9f6f5!important;
   color:#124d56!important;
   border-color:#4b9ca1!important;
+}
+#affarsmatch-section .sd-signature-actions .sd-request-cta {
+  color:#fff!important;
+  background:var(--fl-brand-accent,#d12c82)!important;
+  border:1px solid var(--fl-brand-accent,#d12c82)!important;
+  box-shadow:none;
+}
+#affarsmatch-section .sd-signature-actions .sd-request-cta:hover {
+  background:var(--fl-brand-accent-hover,#ad1f67)!important;
+  color:#fff!important;
+  border-color:var(--fl-brand-accent-hover,#ad1f67)!important;
 }
 #affarsmatch-home-card .fl-match-actions a:focus-visible,
 #affarsmatch-home-card .fl-match-actions button:focus-visible,
@@ -3140,9 +3151,9 @@ body.fl-modal-open{overflow:hidden}
   </figure>
 </div><button type="button" class="fl-main-hero-scroll" aria-label="Scrolla ned till våra tjänster" title="Scrolla nedåt" aria-controls="fl-home-benefits" data-hero-scroll><span aria-hidden="true">↓</span></button>
 <section id="fl-home-benefits" class="fl-home-benefits" aria-labelledby="fl-home-benefits-title" tabindex="-1">
-  <h2 id="fl-home-benefits-title">Ökade intäkter. Lägre kostnader. Frigjord tid.</h2>
+  <h2 id="fl-home-benefits-title">Digitalisering ska vara tillgänglig även för mindre företag.</h2>
   <span class="fl-home-benefits-line" aria-hidden="true"></span>
-  <p>Affärsmatch hjälper er att öka era intäkter. Effektivisering hjälper er att minska era kostnader och frigöra arbetstid.</p>
+  <p>FunktionLabs ambition är att göra digital teknik tillgänglig och användbar i er verksamhet, utan stora investeringar eller krav på egen specialistkompetens.</p>
   <button type="button" class="fl-home-benefits-next" data-hero-scroll aria-controls="affarsmatch-home-card" aria-label="Visa våra tjänster"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
 <article id="affarsmatch-home-card" class="fl-affarsmatch-product fl-match-light" tabindex="-1">
@@ -3308,12 +3319,11 @@ body.fl-modal-open{overflow:hidden}
       <p class="fl-match-service-delivery"><strong>Vi utför arbetet åt er</strong>, så att ni slipper lära er ytterligare ett system.</p>
     </div>
     <div class="sd-signature-actions">
-      <button type="button" id="sd-play" data-sd-start aria-controls="sd-workspace">▶ Starta interaktiv demo</button>
       <button type="button" class="sd-request-cta" data-contact-trigger data-contact-topic="Affärsmatchning">Skicka förfrågan</button>
-      <p class="sd-demo-hint">Demon visar en simulerad sökning. Inga egna uppgifter behövs.</p>
     </div>
   </div>
   <div class="fl-match-service-details">
+  <p class="fl-match-delivery-intro">Ni får ett konkret underlag som ni kan använda direkt i ert säljarbete:</p>
   <div class="fl-match-description" aria-label="Det här får ni">
     <div class="fl-match-benefit-card">
       <h3>Relevanta kundförslag</h3>
@@ -3338,8 +3348,9 @@ body.fl-modal-open{overflow:hidden}
       <h2 id="affarsmatch-method-title">Så fungerar Affärsmatch</h2>
       <ol class="fl-match-method">
         <li><div><strong>Ni skickar en förfrågan</strong><p>Berätta vad ni erbjuder och vilka kunder ni söker.</p></div></li>
-        <li><div><strong>FunktionLab gör matchningen</strong><p>Vi matchar era erbjudanden med marknadens behov.</p></div></li>
-        <li><div><strong>Ni får resultatet</strong><p>Gå vidare med de kundförslag som är intressanta för er.</p></div></li>
+        <li><div><strong>Vi bedömer marknadspotentialen</strong><p>Vi gör en första analys av marknadens efterfrågan och återkommer med ett paket- och prisförslag utifrån den aktuella matchningspotentialen.</p></div></li>
+        <li><div><strong>Bevakning och matchning startar</strong><p>När ni accepterat offerten påbörjar vi löpande marknadsbevakning och identifierar potentiella kunder som matchar ert erbjudande.</p></div></li>
+        <li><div><strong>Ni får löpande kundförslag</strong><p>Vi levererar relevanta kundförslag och kontaktunderlag enligt överenskommet paket.</p></div></li>
       </ol>
     </div>
   </div>
@@ -3440,6 +3451,11 @@ body.fl-modal-open{overflow:hidden}
 </div>
 
 
+<section id="fl-web-benefits" class="fl-web-benefits" aria-labelledby="fl-web-benefits-title">
+  <h3 id="fl-web-benefits-title">Engagera era besökare. Förenkla kunddialogen.</h3>
+  <span class="fl-home-benefits-line" aria-hidden="true"></span>
+  <p>Gör er webbplats till en aktiv del av kunddialogen och fånga upp potentiella kunders behov redan innan den första personliga kontakten.</p>
+</section>
 <div class="fl-web-offerings" aria-label="Våra erbjudanden">
   <article class="fl-web-offering">
     <h3>Kompletta interaktiva webbplatser</h3>
@@ -3543,7 +3559,12 @@ body.fl-modal-open{overflow:hidden}
       </a>
     </div>
   </section>
-  <div class="fl-editorial-lead fl-founder"><span class="fl-founder-kicker">GRUNDARE</span><h3>Personen bakom FunktionLab</h3><p>Jag heter Mirza Zahirovic och är grundare av FunktionLab.</p><p>Jag vill att mindre och medelstora företag ska få nytta av den digitala utvecklingen. De skapar arbetstillfällen och bidrar till vår gemensamma välfärd.</p><p>Jag är utbildad grafisk ingenjör och energispecialist. Jag har tio års erfarenhet från mediebranschen inom marknadsföring, webbutveckling och grafisk teknik. Jag har även tio års erfarenhet från fastighetsbranschen inom energieffektivisering, fastighetsteknik och digitala system.</p><p>Nyfikenhet, skaparglädje och förmågan att förstå olika behov har alltid präglat mitt arbete.</p><p>Vid sidan av min anställning förenar jag genom FunktionLab mina utbildningar och yrkeserfarenheter för att utveckla konkreta digitala funktioner som förenklar svenska företags arbetsvardag.</p><div class="fl-founder-signature"><span>Mirza Zahirovic</span><a class="fl-founder-link fl-linkedin-icon" href="https://www.linkedin.com/in/mirza-zahirovic-776790a8" target="_blank" rel="noopener noreferrer" aria-label="Mirza Zahirovic på LinkedIn" title="Mirza Zahirovic på LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="white" d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9h3v1.4c.7-1 1.6-1.6 3-1.6 2.7 0 3.5 1.7 3.5 4.3V19h-3v-5.2c0-1.4-.3-2.2-1.6-2.2-1.4 0-1.9 1-1.9 2.2V19h-3z"/></svg></a></div></div>
+  <section id="fl-about-working" class="fl-about-working" aria-labelledby="fl-about-working-title">
+    <h3 id="fl-about-working-title">Så arbetar vi</h3>
+    <span class="fl-home-benefits-line" aria-hidden="true"></span>
+    <p>FunktionLab utvecklar egna digitala tjänster och behovsanpassade lösningar. Om ett uppdrag kräver extern specialistkompetens är vi tydliga med detta och hur ansvaret fördelas.</p>
+  </section>
+  <div class="fl-editorial-lead fl-founder"><span class="fl-founder-kicker">GRUNDARE</span><h3>Personen bakom FunktionLab</h3><p>Jag heter Mirza Zahirovic och är grundare av FunktionLab.</p><p>I en tid då stora företag har betydligt större ekonomiska och tekniska resurser att investera i digitalisering, vill jag med FunktionLab bidra till att även mindre och medelstora företag får ta del av digitaliseringens möjligheter och fördelar.</p><p>Det är dessa företag som skapar många arbetstillfällen och bidrar till vår gemensamma välfärd.</p><p>Jag är utbildad grafisk ingenjör och energispecialist. Jag har tio års erfarenhet från mediebranschen inom marknadsföring, webbutveckling och grafisk teknik. Jag har även tio års erfarenhet från fastighetsbranschen inom energieffektivisering, fastighetsteknik och digitala system.</p><p>Vid sidan av min anställning förenar jag genom FunktionLab mina utbildningar och yrkeserfarenheter för att utveckla konkreta digitala funktioner som förenklar svenska företags arbetsvardag.</p><div class="fl-founder-signature"><span>Mirza Zahirovic</span><a class="fl-founder-link fl-linkedin-icon" href="https://www.linkedin.com/in/mirza-zahirovic-776790a8" target="_blank" rel="noopener noreferrer" aria-label="Mirza Zahirovic på LinkedIn" title="Mirza Zahirovic på LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="white" d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5M10 9h3v1.4c.7-1 1.6-1.6 3-1.6 2.7 0 3.5 1.7 3.5 4.3V19h-3v-5.2c0-1.4-.3-2.2-1.6-2.2-1.4 0-1.9 1-1.9 2.2V19h-3z"/></svg></a></div></div>
   <div class="fl-about-contact">
     <div><h3>Har ert företag ett behov?</h3><p>Berätta vad ni vill ha hjälp med. Era behov hjälper oss att utveckla nya funktioner.</p></div>
     <a class="fl-about-contact-cta" data-go="forslag" href="#forslag">Kontakta FunktionLab <span aria-hidden="true">→</span></a>
@@ -5798,6 +5819,33 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 #affarsmatch-page-hero .fl-match-method li {
   min-width:0;
   align-items:flex-start;
+  gap:clamp(11px,1.4vw,16px);
+  padding:clamp(13px,1.6vw,19px);
+  border:1px solid #d5e5e6;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 3px 10px #123e4d07;
+}
+#affarsmatch-page-hero .fl-match-method li::before {
+  flex:0 0 34px;
+  height:34px;
+  font-size:14px;
+  color:#fff;
+  background:#1b6672;
+}
+#affarsmatch-page-hero .fl-match-method li > div {
+  min-width:0;
+  flex:1 1 auto;
+}
+#affarsmatch-page-hero .fl-match-method strong {
+  font-size:clamp(16px,1.5vw,19px);
+  font-weight:750;
+  line-height:1.35;
+}
+#affarsmatch-page-hero .fl-match-method p {
+  margin:5px 0 0;
+  font-size:clamp(14px,1.25vw,16px);
+  line-height:1.6;
 }
 #affarsmatch-section #affarsmatch-page-hero #affarsmatch-demo {
   margin:0 clamp(18px,3vw,32px);
@@ -5990,14 +6038,18 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 
 <style id="fl-home-benefits-and-match-20261222">
 /* En luftig redaktionell brygga, direkt efter huvudheron. */
-#fl-start > .fl-home-benefits {
+#fl-start > .fl-home-benefits,
+#fl-business-demo > .fl-web-benefits,
+#about-section > .fl-about-working {
   text-align:center;
   padding:clamp(34px,5vw,68px) clamp(10px,4vw,36px) clamp(24px,3vw,38px);
   margin:0;
   scroll-margin-top:24px;
   min-width:0;
 }
-#fl-start > .fl-home-benefits h2 {
+#fl-start > .fl-home-benefits h2,
+#fl-business-demo > .fl-web-benefits h3,
+#about-section > .fl-about-working h3 {
   max-width:860px;
   margin:0 auto;
   font-size:clamp(27px,3.8vw,47px);
@@ -6007,7 +6059,9 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   color:#153448;
   text-wrap:balance;
 }
-#fl-start > .fl-home-benefits .fl-home-benefits-line {
+#fl-start > .fl-home-benefits .fl-home-benefits-line,
+#fl-business-demo > .fl-web-benefits .fl-home-benefits-line,
+#about-section > .fl-about-working .fl-home-benefits-line {
   display:block;
   width:52px;
   height:3px;
@@ -6015,7 +6069,9 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   border-radius:999px;
   background:var(--fl-brand-accent,#d12c82);
 }
-#fl-start > .fl-home-benefits p {
+#fl-start > .fl-home-benefits p,
+#fl-business-demo > .fl-web-benefits p,
+#about-section > .fl-about-working p {
   max-width:710px;
   margin:0 auto;
   color:#456174;
@@ -6060,6 +6116,13 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
 /* Affärsmatch: en samlad tjänstebeskrivning inom den egna sidans hero. */
 #affarsmatch-section #affarsmatch-intro-hero .fl-match-service-details {
   padding:0 clamp(20px,3vw,34px) clamp(24px,3.2vw,36px);
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-delivery-intro {
+  margin:0 0 14px;
+  color:#153448;
+  font-size:clamp(16px,1.55vw,19px);
+  font-weight:650;
+  line-height:1.45;
 }
 #affarsmatch-section #affarsmatch-intro-hero .fl-match-description {
   display:grid;
@@ -6122,11 +6185,17 @@ body .fl-toolbox .cta:hover, body .offer-open:hover {
   margin:0 0 12px;
 }
 @media (max-width:730px) {
-  #fl-start > .fl-home-benefits {
+  #fl-start > .fl-home-benefits,
+  #fl-business-demo > .fl-web-benefits,
+  #about-section > .fl-about-working {
     padding:32px 13px 22px;
   }
-  #fl-start > .fl-home-benefits h2 {font-size:clamp(26px,7vw,35px)}
-  #fl-start > .fl-home-benefits p {font-size:16px;line-height:1.6}
+  #fl-start > .fl-home-benefits h2,
+  #fl-business-demo > .fl-web-benefits h3,
+  #about-section > .fl-about-working h3 {font-size:clamp(26px,7vw,35px)}
+  #fl-start > .fl-home-benefits p,
+  #fl-business-demo > .fl-web-benefits p,
+  #about-section > .fl-about-working p {font-size:16px;line-height:1.6}
   #affarsmatch-section #affarsmatch-intro-hero .fl-match-service-details {padding:0 18px 22px}
   #affarsmatch-section #affarsmatch-intro-hero .fl-match-description {grid-template-columns:minmax(0,1fr)}
   #affarsmatch-section #affarsmatch-intro-hero .fl-match-outcome > p strong {display:block}
