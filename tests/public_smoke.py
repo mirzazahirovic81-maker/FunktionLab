@@ -158,8 +158,37 @@ with sync_playwright() as pw:
         page.goto(BASE+"demovvs.html", wait_until="load")
         page.get_by_role("button",name="Öka antal",exact=True).click()
         page.get_by_text("7 850 kr",exact=True).first.wait_for(state="visible")
+        # Affärsmatch: the new delivery example, industry selector and native FAQ.
+        go("affarsmatch")
+        expect(page).to_have_title("B2B-prospektering och affärsmatchning | FunktionLab")
+        expect(page.locator(".fl-am-signal")).to_have_count(4)
+        expect(page.locator(".fl-am-report-fields > div")).to_have_count(4)
+        expect(page.locator(".fl-am-questions details")).to_have_count(6)
+        assert page.locator(".fl-am-signal-grid").evaluate("(e) => getComputedStyle(e).display") == "grid"
+        page.locator("#fl-am-industry-image").scroll_into_view_if_needed()
+        for value, name in (
+            ("tech", "Teknikkonsulter"),
+            ("recruit", "Rekryteringsföretag"),
+            ("it", "IT-företag"),
+            ("service", "Serviceföretag"),
+            ("property", "Fastighetsrelaterade företag"),
+        ):
+            page.locator("#fl-am-industry-select").select_option(value)
+            expect(page.locator("#fl-am-industry-name")).to_have_text(name)
+            page.wait_for_function(
+                "() => { const img = document.getElementById('fl-am-industry-image'); return img.complete && img.naturalWidth > 0; }",
+                timeout=8000,
+            )
+            assert page.locator(".fl-am-industry-panel").evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
+        for question in page.locator(".fl-am-questions details").all():
+            question.locator("summary").click()
+            expect(question.locator("p")).to_be_visible()
+            question.locator("summary").click()
+            expect(question.locator("p")).not_to_be_visible()
+        assert page.locator(".fl-am-section").evaluate_all(
+            "(sections) => sections.every(e => e.scrollWidth <= e.clientWidth + 1)"
+        ), ("Affärsmatch section overflow", width)
         if width == 1440:
-            go("affarsmatch")
             page.get_by_role("button",name="▶ Starta interaktiv demo",exact=True).first.click()
             page.get_by_text("Demonstrationen är klar",exact=True).first.wait_for(state="visible",timeout=30000)
             go("foretag")

@@ -25,7 +25,7 @@ class Page:
 
 SERVICES = (
     Page("hem", "/", "FunktionLab | Digitalt serviceföretag för mindre företag", "FunktionLab hjälper mindre och medelstora företag med affärsmatchning, effektivisering och interaktiva webblösningar.", "home"),
-    Page("affarsmatch", "/affarsmatchning/", "Affärsmatchning för företag | FunktionLab", "Hitta potentiella B2B-kunder med Affärsmatch. Vi bedömer marknadspotentialen och tar fram relevanta kundförslag och kontaktunderlag.", "affarsmatchning"),
+    Page("affarsmatch", "/affarsmatchning/", "B2B-prospektering och affärsmatchning | FunktionLab", "Datadriven B2B-prospektering och leadsgenerering för mindre företag. Affärsmatch identifierar affärssignaler och tar fram kvalificerade kundförslag för er kundanskaffning.", "affarsmatchning"),
     Page("effektiviseringsanalys", "/effektivisering/", "Effektivisering och automatisering för företag | FunktionLab", "Identifiera tidskrävande arbetsuppgifter och möjligheter till förenkling och automatisering. Börja med en kostnadsfri självanalys.", "effektivisering"),
     Page("foretag", "/interaktiva-webblosningar/", "Interaktiva webbplatser och digitala kundverktyg | FunktionLab", "Behovsanpassade interaktiva webbplatser, offertassistenter och kalkylatorer. Vi utvecklar kompletta webbplatser och integrerar funktioner i befintliga.", "interaktiva-webblosningar"),
     Page("verktyg", "/kostnadsfria-verktyg/", "Kostnadsfria digitala arbetsverktyg | FunktionLab", "Räkna, jämför och analysera med våra digitala arbetsverktyg utan kostnad och utan konto. Hitta verktyg för ekonomi, energi och arbetsuppgifter.", "kostnadsfria-verktyg"),
