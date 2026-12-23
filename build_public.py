@@ -3,9 +3,9 @@ from pathlib import Path
 import html as html_lib
 import re
 import shutil
-import subprocess
-import sys
 import tempfile
+import hashlib
+from site_pages import PAGES, BY_ID, ORIGIN, render, legacy_script
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -34,14 +34,14 @@ REDIRECTS = {
     "offertjamforelse-verktyg.html": "#offert",
 }
 BLOCK = re.compile(r"<(style|script)\b([^>]*)>(.*?)</\1\s*>", re.I | re.S)
-ASSET = re.compile(r"(?<![\w/])assets/[a-zA-Z0-9_./-]+\.(?:css|js|webp|png|jpe?g|svg|ico|woff2?|gif|avif)(?![\w.])", re.I)
+ASSET = re.compile(r"(?<![\w-])assets/[a-zA-Z0-9_./-]+\.(?:css|js|webp|png|jpe?g|svg|ico|woff2?|gif|avif)(?![\w.])", re.I)
 
 def slug(attrs, fallback):
     m = re.search(r'\bid=["\x27]([^"\x27]+)', attrs)
     return re.sub(r"[^a-z0-9-]+", "-", m[1].lower()).strip("-") if m else fallback
 
 def make_redirect(fragment):
-    target = "index.html" + fragment
+    target = BY_ID[fragment.lstrip("#")].path
     return (
         '<!doctype html>\n<html lang="sv"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -72,7 +72,7 @@ def externalize(page, output):
                     break
                 group.append(nxt)
             css_count += 1
-            rel = f"assets/generated/css/{css_count:02d}-{slug(attrs, 'site')}.css"
+            
             css = "\n".join(f"/* {slug(x[2], 'layout')} */\n{x[3]}" for x in group)
             def fix_url(match):
                 url = match[1].strip().strip('"\x27')
@@ -81,11 +81,18 @@ def externalize(page, output):
                 return 'url("../../../' + url + '")'
             # Existing inline CSS resolves URLs against root index.html. Preserve that after moving.
             css = re.sub(r"url\(([^)]*)\)", fix_url, css, flags=re.I)
+            # Promote top-level page headings without changing the existing h2 selector specificity.
+            css = re.sub(r"(?<![\w.#-])h[12](?![\w-])", lambda m: {
+                "h1": ":is(h1:where(:not(.fl-page-heading)),h2:where(.fl-subheading))",
+                "h2": ":is(h2:where(:not(.fl-subheading)),h1:where(.fl-page-heading))",
+            }[m[0]], css)
+            # Hide filtered static cards even when legacy CSS assigns display:flex.
+            rel = f"assets/generated/css/{hashlib.sha256(css.encode()).hexdigest()[:16]}.css"
             dest = output / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(css, encoding="utf-8")
             # No source style IDs are referenced by JS; adjacent sheets preserve the cascade order.
-            parts.append(f'<link rel="stylesheet" href="{rel}">')
+            parts.append(f'<link rel="stylesheet" href="/{rel}">')
             last = group[-1].end()
             i += len(group)
             continue
@@ -93,12 +100,12 @@ def externalize(page, output):
             typ = re.search(r'\btype=["\x27]([^"\x27]+)', attrs, re.I)
             if not typ or typ[1].lower() in ("text/javascript", "application/javascript", "module"):
                 js_count += 1
-                rel = f"assets/generated/js/{js_count:02d}-{slug(attrs, 'feature')}.js"
+                rel = f"assets/generated/js/{slug(attrs, 'feature')}-{hashlib.sha256(body.encode()).hexdigest()[:16]}.js"
                 dest = output / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(body, encoding="utf-8")
                 # Do not defer: some modules depend on document.currentScript and their original position.
-                parts.append(f'<script{attrs} src="{rel}"></script>')
+                parts.append(f'<script{attrs} src="/{rel}"></script>')
                 last = m.end()
                 i += 1
                 continue
@@ -119,20 +126,40 @@ def require_asset(rel, output):
     return target
 
 def build():
-    # Build from source every time; no stale generated page.
-    subprocess.run([sys.executable, str(ROOT / "build.py")], check=True, cwd=ROOT)
+    # Generate every page from the same layout, but only its own content and modules.
     with tempfile.TemporaryDirectory(prefix="funktionlab-public-", dir=ROOT) as temp:
         out = Path(temp)
-        page = (ROOT / "index.html").read_text(encoding="utf-8")
-        index, css, js = externalize(page, out)
-        (out / "index.html").write_text(index, encoding="utf-8")
+        legacy = out / "assets/generated/legacy-navigation.js"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_text(legacy_script(),encoding="utf-8")
+        for page in PAGES:
+            index, css, js = externalize(render(page), out)
+            dest = out / page.output
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(index,encoding="utf-8")
+        # A normal legacy entry URL still preserves existing hash bookmarks and query strings.
+        (out/"verktygslada.html").write_text(
+            '<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">'
+            '<title>Kostnadsfria verktyg | FunktionLab</title></head><body>'
+            '<script>location.replace((location.hash?"/":"/kostnadsfria-verktyg/")+location.search+location.hash)</script>'
+            '<a href="/kostnadsfria-verktyg/">Till kostnadsfria verktyg</a></body></html>',encoding="utf-8")
+        (out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+            ''.join(f'  <url><loc>{ORIGIN}{page.path}</loc></url>\n' for page in PAGES)+'</urlset>\n',encoding="utf-8")
+        (out/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n",encoding="utf-8")
+        shutil.copy2(ROOT/"assets/favicon.ico",out/"favicon.ico")
+        (out/"404.html").write_text(
+            '<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="robots" content="noindex,follow"><title>Sidan hittades inte | FunktionLab</title>'
+            '<link rel="icon" href="/favicon.ico"><style>body{font-family:system-ui,sans-serif;color:#14303d;background:#f3f7fa;margin:0;padding:24px}main{max-width:680px;margin:12vh auto;padding:32px;background:#fff;border-radius:20px}a{color:#17616b;font-weight:650}img{width:min(230px,100%);height:auto}</style>'
+            '</head><body><main><img src="/assets/images/logo.png" alt="FunktionLab"><h1>Sidan hittades inte</h1>'
+            '<p>Adressen kan ha ändrats. Välkommen tillbaka till FunktionLab.</p><p><a href="/">Till startsidan</a> · <a href="/kostnadsfria-verktyg/">Kostnadsfria verktyg</a></p></main></body></html>',encoding="utf-8")
         # Retain exact URLs and exact bytes for customer demonstrations.
-        for name in DEMO_PAGES + ("verktygslada.html",):
+        for name in DEMO_PAGES:
             shutil.copy2(ROOT / name, out / name)
         for name, anchor in REDIRECTS.items():
             (out / name).write_text(make_redirect(anchor), encoding="utf-8")
         # Resolve all literal asset references and recursively scan copied text assets.
-        queue = list(out.glob("*.html")) + list(out.glob("assets/generated/**/*.*"))
+        queue = list(out.rglob("*.html")) + list(out.glob("assets/generated/**/*.*"))
         seen = set()
         while queue:
             file = queue.pop()
@@ -160,8 +187,7 @@ def build():
                 raise RuntimeError("dist är inte en verifierad byggmapp; avbryter")
             shutil.rmtree(DIST)
         shutil.move(str(out), str(DIST))
-        print(f"Publik byggmapp: {css} CSS-filer, {js} JS-filer, {len(DEMO_PAGES)} demo-/kundsidor.")
-        print(f"index.html: {len(index.encode('utf-8')):,} byte. Publicera endast dist/.")
+        print(f"Publik byggmapp: {len(PAGES)} riktiga sidor, {len(DEMO_PAGES)} oförändrade demo-/kundsidor. Publicera endast dist/.")
 
 if __name__ == "__main__":
     build()

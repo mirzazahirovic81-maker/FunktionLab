@@ -1,8 +1,12 @@
-# Kvalitetskontroll 2026-12-15
-Kör `python build.py`, `pip install playwright`, `playwright install chromium`, `python tests/smoke.py`.
-12 verktyg öppnades och exempelknappar aktiverades i Chromium med 390 px viewport. Tre initialiseringsfel åtgärdades: dubbla äldre skript för investeringsanalys och återbruk samt ett skript för en borttagen samordningsfunktion. Efter ombyggnad: inga observerade JavaScript-fel i testsekvensen.
-Investeringsanalys: 100000 kr, 25000 kr/år, 10 år, 5 %, utan restvärde/reinvestering: förväntat och faktiskt NPV 93043 kr, återbetalning 4 år. Ogiltig kalkylperiod 0 avvisades. Övriga resultat i results.jsonl är observationer, inte fullständiga numeriska acceptanstest.
-Begränsningar: direkt HTML-inläsning, externa resurser blockerade, externa skript borttagna ur testkopian, programmatisk knappaktivering. Ingen verifiering av livehosting, faktisk pekinteraktion, exportfiler, samtliga importformat, integritet eller backend. Demostatus kvarstår. GitHub-workflow tillagd men inte körd på GitHub.
+# Tester
 
-## Gemensamt kvalitetslyft
-12 verktyg har individuella arbetsinstruktioner och gemensam visuell arbetsgång. Befintliga resultatpaneler och beräkningsmotorer är bevarade. Sju filytor har gemensam filkontroll och dra-och-släpp, inklusive två TXT-ytor för textjämförelse. Offertjämförelse har separat CSV-import med mall och validering. PDF/DOCX-tolkning ingår inte. Kör `python tests/import_lift.py` efter byggning. Grundtest och tre importfall godkända i Chromium med externa nätverksanrop blockerade. Fullständig export-, Excel-, mobil- och beräkningsvalidering återstår. Demostatus bevarad.
+Bygg med `python3 build_public.py`.
+
+- `python3 tests/quality.py`: HTML-struktur, URL:er, metadata, resurser, sitemap, isolering, JS-syntax och oförändrade kundsidor.
+- `node tests/scenario.test.cjs`: oberoende numeriska regressionstester.
+- `python3 tests/public_smoke.py`: Chromium på 1440 och 390 px, gamla länkar, historik, katalog, alla tolv exempel, investering, import/export och kontaktmodal utan inskickning.
+
+Installera Chromium via `python3 -m pip install playwright` och `python3 -m playwright install chromium`.
+För äldre Mac kan `python3 tests/quality.py --skip-node` användas som lokal statisk kontroll. GitHub Actions kör samtliga tester utan undantag.
+
+Dessa tester ersätter äldre testskript som förutsatte hash-navigering och en enda HTML-fil. De utgör inte en fullständig kontroll av alla möjliga beräkningar, filformat, webbläsare eller verklig leverans av kontaktformulär.

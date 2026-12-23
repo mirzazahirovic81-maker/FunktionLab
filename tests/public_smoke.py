@@ -5,8 +5,33 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import os
+import sys
+import io
+import zipfile
+from xml.sax.saxutils import escape
+from playwright.sync_api import expect
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from site_pages import BY_ID, LEGACY_HASHES
+
+def xlsx(rows):
+    """Minimal stored XLSX fixture, without external libraries."""
+    sheet = []
+    for i, row in enumerate(rows,1):
+        cells = []
+        for j, value in enumerate(row):
+            ref = f"{chr(65+j)}{i}"
+            if isinstance(value, (int, float)):
+                cells.append(f'<c r="{ref}"><v>{value}</v></c>')
+            else:
+                cells.append(f'<c r="{ref}" t="inlineStr"><is><t>{escape(value)}</t></is></c>')
+        sheet.append(f'<row r="{i}">{"".join(cells)}</row>')
+    data = io.BytesIO()
+    with zipfile.ZipFile(data,"w",compression=zipfile.ZIP_STORED) as z:
+        z.writestr("xl/worksheets/sheet1.xml",'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+"".join(sheet)+"</sheetData></worksheet>")
+    return data.getvalue()
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -37,15 +62,39 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: missing.append(r.url) if r.url.startswith(BASE) and r.status >= 400 else None)
         page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        def go(route):
+            page.goto(BASE.rstrip("/") + BY_ID[route].path, wait_until="load")
+            assert page.url == BASE.rstrip("/") + BY_ID[route].path
+            assert page.evaluate("document.querySelectorAll('main h1').length") == 1
         page.goto(BASE, wait_until="load")
+        # A legacy bookmark, query-string preservation and native history.
+        page.goto(BASE + "?source=test#affarsmatch")
+        page.wait_for_url(BASE + "affarsmatchning/?source=test")
+        page.goto(BASE + "verktygslada.html#chart")
+        page.wait_for_url(BASE.rstrip("/") + BY_ID["chart"].path)
+        go("verktyg")
+        expect(page.locator("#catalog-results article")).to_have_count(12)
+        page.locator("#search").fill("zzzz-inget-resultat")
+        expect(page.locator("#catalog-empty")).to_be_visible()
+        page.locator("#search").fill("")
+        expect(page.locator("#catalog-results article:visible")).to_have_count(12)
+        page.locator('#catalog-results a[data-go="chart"]').click()
+        page.wait_for_url(BASE.rstrip("/") + BY_ID["chart"].path)
+        page.reload(wait_until="load")
+        expect(page.locator("#chart-view")).to_be_visible()
+        page.go_back(wait_until="load")
+        page.wait_for_url(BASE.rstrip("/") + BY_ID["verktyg"].path)
+        page.go_forward(wait_until="load")
+        expect(page.locator("#chart-view")).to_be_visible()
+
         for route,selector in VIEWS.items():
-            page.goto(BASE+"#"+route, wait_until="domcontentloaded")
+            go(route)
             if route=="foretag":
                 page.get_by_role("heading",name="Interaktiva webblösningar",exact=True).first.wait_for(state="visible")
             else:
                 page.locator(selector).wait_for(state="visible")
         for route,buttons in TOOLS.items():
-            page.goto(BASE+"#"+route, wait_until="domcontentloaded")
+            go(route)
             section=page.locator("#"+route+"-view")
             section.wait_for(state="visible")
             # Visible example workflow is common to all twelve tools.
@@ -56,13 +105,51 @@ with sync_playwright() as pw:
                 if element.count():
                     element.evaluate("(e)=>{if(e.tagName==='FORM') e.requestSubmit(); else e.click()}")
         # Independent example from the previous calculation regression test.
-        page.goto(BASE+"#invest", wait_until="domcontentloaded")
+        go("invest")
         section = page.locator("#invest-view")
         for field,value in {"inv-years":"10","inv-rate":"5","inv-energy-change":"0","inv-0-cost":"100000",
             "inv-0-saving":"25000","inv-0-annual":"0","inv-0-residual":"0","inv-0-life":"0","inv-0-replacement":"0"}.items():
             section.locator("#"+field).fill(value)
         row = section.locator("#inv-result-rows tr").first.inner_text().replace("\u00a0"," ").replace("\u202f"," ")
         assert "93 043" in row and "4 år" in row, row
+        section.locator("#inv-years").fill("0")
+        assert section.locator("#inv-error").inner_text().strip()
+        if width == 1440:
+            # Exercise actual user-file import in the independently loaded tools.
+            hourly = [["DatumTid","Energi_kWh"]] + [[f"2026-01-01 {i:02}:00",i+1] for i in range(24)]
+            monthly = [["Månad","2025","2026"]] + [[i,100+i,90+i] for i in range(1,13)]
+            for route, key, rows in (("savings","fls",hourly),("period","flp",monthly),
+                                     ("anomaly","fla",hourly),("chart","flchart",hourly)):
+                go(route)
+                page.locator("#"+key+"-file").set_input_files({
+                    "name":"test.xlsx", "mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "buffer":xlsx(rows)})
+                if route == "chart":
+                    expect(page.locator("#flchart-x option").first).to_contain_text("DatumTid")
+                    expect(page.locator("#flchart-error")).to_have_text("")
+                    # Actual local spreadsheet export, no external traffic.
+                    with page.expect_download() as downloaded:
+                        page.locator("#flchart-excel").evaluate("(e)=>e.click()")
+                    assert downloaded.value.suggested_filename.endswith(".xlsx")
+                    with zipfile.ZipFile(downloaded.value.path()) as archive:
+                        assert "xl/workbook.xml" in archive.namelist()
+                else:
+                    expect(page.locator("#"+key+"-status")).to_contain_text("test.xlsx")
+            def upload(id,name,data):
+                page.locator("#"+id).set_input_files({"name":name,"mimeType":"text/plain","buffer":data.encode()})
+            go("forandringar")
+            upload("fd-old-file","old.txt","Budget 100 kr")
+            upload("fd-new-file","new.txt","Budget 200 kr")
+            expect(page.locator("#fd-old")).to_have_value("Budget 100 kr")
+            expect(page.locator("#fd-new")).to_have_value("Budget 200 kr")
+            go("peak")
+            upload("peak-file","test.csv","DatumTid;Effekt_kW\n2026-01-01 00:00;10\n2026-01-01 01:00;30")
+            expect(page.locator("#peak-summary")).to_contain_text("30")
+            go("offert")
+            upload("offerCsv","offers.csv","product;volume;supplier;list;discount;freight;fees;lead;quality;payment;warranty;minimum;current\nFilter;100;A;50;0;0;0;5;4;30;12;1;1\nFilter;100;B;45;0;0;0;5;4;30;12;1;0")
+            expect(page.locator("#offerCsvStatus")).to_contain_text("2 offertrader")
+            page.locator("#offert-view #run").evaluate("(e)=>e.click()")
+            expect(page.locator("#offert-view #result")).to_be_visible()
         # The two public demonstrations use local, fictitious prices; no form is sent.
         page.goto(BASE+"demomaleri.html", wait_until="load")
         assert "Admin (test)" not in page.locator("body").inner_text()
@@ -72,16 +159,17 @@ with sync_playwright() as pw:
         page.get_by_role("button",name="Öka antal",exact=True).click()
         page.get_by_text("7 850 kr",exact=True).first.wait_for(state="visible")
         if width == 1440:
-            page.goto(BASE+"#affarsmatch", wait_until="domcontentloaded")
+            go("affarsmatch")
             page.get_by_role("button",name="▶ Starta interaktiv demo",exact=True).first.click()
             page.get_by_text("Demonstrationen är klar",exact=True).first.wait_for(state="visible",timeout=30000)
-            page.goto(BASE+"#foretag", wait_until="domcontentloaded")
+            go("foretag")
             page.get_by_role("button",name="Skicka förfrågan",exact=True).first.click()
             page.get_by_role("dialog").wait_for(state="visible")
+            expect(page.locator("#fl-web-request-form input[name=company]")).to_be_visible()
             page.get_by_role("button",name="Stäng rutan",exact=True).click()
         assert not errors, (width, errors)
         assert not missing, (width, missing)
-        print(f"PASS: 8 views, 12 example flows and 2 demos, viewport {width}px")
+        print(f"PASS: 8 service pages, 12 example flows and 2 demos, viewport {width}px")
         page.close()
     browser.close()
 server.shutdown()

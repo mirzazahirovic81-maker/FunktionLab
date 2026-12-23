@@ -10,7 +10,7 @@ def remove_unavailable_import(body, logic):
         raise ValueError('Inconsistent retired purchase import panel/handler')
     return body, logic
 
-def integrate_native_tools(page):
+def integrate_native_tools(page, expected=3):
     def convert(m):
         tag=m.group(0)
         if 'fl-workframe' not in tag: return tag
@@ -39,5 +39,5 @@ LOGIC
         js=js.replace('</script','<\\/script')
         return '<style>'+reportcss+'</style><div class="fl-native-workspace" style="display:block;min-width:0;width:100%;overflow:visible"></div><script>'+js+'</script>'
     page,n=re.subn(r'<iframe\b(?=[^>]*\bdata-srcdoc=)[^>]*>\s*</iframe>',convert,page,flags=re.S|re.I)
-    if n!=3: raise ValueError(f'Expected three workspaces, got {n}')
+    if n!=expected: raise ValueError(f'Expected {expected} workspaces, got {n}')
     return page

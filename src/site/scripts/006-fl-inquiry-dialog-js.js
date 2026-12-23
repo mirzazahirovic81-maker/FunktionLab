@@ -6,7 +6,7 @@
   if(!overlay||!close||!content)return;
   let previousFocus=null,previousOverflow='';
   function renderInquiry(templateId,formId,subject){
-    const source=document.getElementById('fl-inline-form');
+    const source=document.getElementById('fl-contact-config')?.content.querySelector('form');
     const template=document.getElementById(templateId);
     if(!source||!template||!source.action||!source.querySelector('[name="access_key"]')?.value)return false;
     const fragment=template.content.cloneNode(true);

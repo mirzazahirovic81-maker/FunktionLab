@@ -7,7 +7,7 @@
     }
   }
   function section() {
-    return (location.hash || '#hem').replace(/^#/, '').split('?')[0].slice(0, 70);
+    return document.body.dataset.page || 'hem';
   }
   document.addEventListener('click', function (event) {
     var el = event.target.closest('a,button,input[type="radio"],label');
@@ -16,8 +16,8 @@
       track('kontakt_oppnad', { plats: section() });
       return;
     }
-    if (el.matches('a[href="demomaleri.html"],a[href="demovvs.html"]')) {
-      track('foretagsdemo_oppnad', { demo: el.getAttribute('href').replace('.html', '') });
+    if (el.matches('a[href="/demomaleri.html"],a[href="/demovvs.html"]')) {
+      track('foretagsdemo_oppnad', { demo: el.getAttribute('href').replace(/^\//,'').replace('.html', '') });
       return;
     }
     if (el.closest('#catalog-results') && el.closest('a,button')) {
@@ -25,21 +25,16 @@
       track('funktionsval', { funktion: (action.getAttribute('data-go') || action.getAttribute('href') || action.textContent || '').trim().slice(0, 90) });
       return;
     }
-    if (el.closest('.fl-viken') || el.closest('[class*="viken"]')) {
-      var label = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 65);
-      if (label && /^(2-sits|3-sits|Fåtölj|Sand|Marinblå|Salvia|Terrakotta)/i.test(label)) {
-        track('soffval', { val: label });
-      }
-    }
   });
   document.addEventListener('submit', function (event) {
     if (['fl-inline-form','fl-page-form','fl-affarsmatch-request-form','fl-web-request-form'].includes(event.target.id)) track('kontakt_skickforsok');
-    if (event.target.id === 'idea-form') track('forslag_skickforsok');
+    if (event.target.id === 'fl-idea-form') track('forslag_skickforsok');
   });
-  window.addEventListener('hashchange', function () {
-    var value = section();
-    if (value && value !== 'hem' && value !== 'verktyg') track('funktion_visad', { funktion: value });
-  });
+  const trackPage = () => {
+    const value = section();
+    if (value !== 'hem' && value !== 'verktyg') track('funktion_visad', { funktion: value });
+  };
+  if(document.readyState === 'complete') trackPage(); else window.addEventListener('load', trackPage, {once:true});
   // Registrera faktisk interaktion, inte bara att en funktion öppnas.
   var usedFunctions = Object.create(null);
   function markUsed(target) {

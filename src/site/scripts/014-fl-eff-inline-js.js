@@ -533,7 +533,7 @@
     if(e.target.id!=='fl-eff-contact-form')return;
     const form=e.target,send=form.querySelector('button[type=submit]'),status=form.querySelector('[role=status]');
     if(!form.reportValidity())return;
-    const existing=document.querySelector('#fl-inline-form');
+    const existing=document.getElementById('fl-contact-config')?.content.querySelector('form');
     const key=existing?.querySelector('[name=access_key]')?.value;
     if(!key||!existing.action){status.textContent='Kontaktformuläret är tillfälligt otillgängligt.';return;}
     const source=new FormData(form),payload=new FormData();
