@@ -1,0 +1,2 @@
+/* Dölj mobilmenyn på större skärmar; behåll den på mobil för navigering. */
+@media (min-width:761px){.topbar .mobile-menu{display:none!important}}

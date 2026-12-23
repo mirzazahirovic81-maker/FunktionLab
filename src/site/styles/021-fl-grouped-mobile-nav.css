@@ -1,0 +1,17 @@
+
+/* Grupperad funktionsmeny: behåller befintliga verktyg och navigeringslänkar. */
+.sidebar .tool-nav{display:block}
+.sidebar .fl-tool-group{margin:0 0 18px}
+.sidebar .fl-tool-group-title{display:flex;align-items:center;justify-content:space-between;
+  margin:0 3px 9px;padding:0 3px 8px;border-bottom:1px solid #e8eef4;
+  font-size:11px;font-weight:850;letter-spacing:.065em;color:#64778d}
+.sidebar .fl-tool-group-count{background:#edf3f8;border-radius:7px;padding:2px 7px;
+  font-size:11px;letter-spacing:0;color:#60748a}
+.sidebar .fl-tool-group-items{display:grid;gap:7px}
+.sidebar .tool-nav .nav-btn{min-height:52px}
+@media(max-width:760px){
+  .sidebar .fl-tool-group{margin-bottom:19px}
+  .sidebar .tool-nav .nav-btn{min-height:55px;padding:10px 11px;font-size:13px}
+  .sidebar .tool-nav .nav-tool-icon{width:35px;height:35px;flex-basis:35px}
+  .sidebar .fl-tool-group-items{gap:7px}
+}

@@ -1,0 +1,24 @@
+
+/* Samma diskreta live-indikator för samtliga tre demonstrationer. */
+
+
+
+.fl-preview-bar .fl-preview-dot{flex:none;animation:fl-demo-dot-pulse 3s ease-in-out infinite}
+.fl-preview-bar .fl-preview-label{white-space:nowrap;flex:0 0 auto;font-size:12px}
+.fl-preview-bar>.fl-demo-wave{display:inline-flex;align-items:center;gap:.28em;white-space:nowrap;min-width:0;margin-left:auto;font-size:clamp(9px,1vw,12px);letter-spacing:.025em}
+@media(max-width:760px){.fl-preview-bar{gap:5px;padding-left:9px;padding-right:9px}.fl-preview-bar .fl-preview-label{font-size:clamp(9px,1.9vw,11px);letter-spacing:0}.fl-preview-bar>.fl-demo-wave{font-size:clamp(8px,1.75vw,10px);letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.fl-preview-bar .fl-preview-dot{animation:none}}
+
+
+@keyframes fl-demo-dot-pulse{0%,100%{box-shadow:0 0 0 4px #00bda819;opacity:1}50%{box-shadow:0 0 0 8px #00bda83d;opacity:.65}}
+.fl-demo-wave>span{animation:fl-demo-word-wave 5.6s ease-in-out infinite;color:inherit}
+.fl-demo-wave>span:nth-child(1){animation-delay:0s}
+.fl-demo-wave>span:nth-child(2){animation-delay:.48s}
+.fl-demo-wave>span:nth-child(3){animation-delay:.96s}
+.fl-demo-wave>span:nth-child(4){animation-delay:1.44s}
+@keyframes fl-demo-word-wave{0%,9%,29%,100%{color:inherit}15%,23%{color:#00bda8}}
+@media(prefers-reduced-motion:reduce){.fl-demo-wave>span{animation:none}}
+
+/* Samma grundutseende för menyknappar som för menylänkar */
+.sidebar button.nav-btn{appearance:none;-webkit-appearance:none;background:transparent;border:0;width:100%;font:inherit;text-align:left;cursor:pointer;}
+.sidebar button.nav-btn:hover{background:#f0f7fa;}

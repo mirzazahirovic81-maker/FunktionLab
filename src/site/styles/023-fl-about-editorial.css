@@ -1,0 +1,39 @@
+
+#about-section.fl-about-story{background:transparent;border:0;padding:0;display:grid;gap:20px}
+.fl-about-story *{box-sizing:border-box}
+.fl-about-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 15%,#126b78 0,transparent 36%),linear-gradient(125deg,#071b30,#0c344a);border-radius:24px;color:#fff;padding:clamp(28px,5vw,56px);min-height:380px}
+.fl-about-kicker{display:flex;align-items:center;gap:10px;color:#8ff2d6;font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+.fl-about-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#77f3ce}
+.fl-about-hero h2{font-size:clamp(35px,5vw,64px);line-height:1.09;letter-spacing:-.055em;max-width:780px;margin:27px 0 22px;color:#fff}
+.fl-about-hero h2 span{color:#80f0d1}
+.fl-about-hero>p{color:#d0e1e9;font-size:clamp(15px,1.7vw,19px);line-height:1.7;max-width:680px;margin:0}
+.fl-about-orbit{position:absolute;right:-95px;bottom:-180px;width:370px;height:370px;border:1px solid #80f0d155;border-radius:50%;pointer-events:none}
+.fl-about-orbit:after{content:"";position:absolute;inset:45px;border:1px solid #80f0d144;border-radius:50%}
+.fl-about-section{background:#fff;border:1px solid #e2eaf0;border-radius:20px;padding:clamp(22px,3.5vw,38px)}
+.fl-about-eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;color:#078e9a;text-transform:uppercase}
+.fl-about-section h3{font-size:clamp(23px,2.8vw,34px);line-height:1.2;letter-spacing:-.04em;margin:12px 0 16px;color:#102d46}
+.fl-about-section p{font-size:15px;line-height:1.8;color:#566a7e;margin:0 0 13px}
+.fl-about-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl-about-tech{border:1px solid #e0eaf0;border-radius:18px;padding:25px;background:#fff}
+.fl-about-tech:nth-child(2){background:#eefaf7;border-color:#d2ece5}
+.fl-about-tech .fl-about-symbol{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#dff6f3;color:#087e83;font-size:23px;margin-bottom:17px}
+.fl-about-tech h3{font-size:20px;margin:0 0 10px;letter-spacing:-.025em}
+.fl-about-tech p{color:#5c7182;line-height:1.7;font-size:14px;margin:0}
+.fl-about-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.fl-about-step{position:relative;border:1px solid #dce9ee;border-radius:13px;padding:17px 12px;background:#f7fbfc;min-width:0}
+.fl-about-step b{display:block;color:#0b9298;font-size:11px;margin-bottom:12px}
+.fl-about-step strong{display:block;font-size:15px;color:#13364b}
+.fl-about-step small{display:block;font-size:11px;color:#6b7d8d;line-height:1.5;margin-top:6px}
+.fl-about-step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:45%;color:#0a9d9c;z-index:1;font-size:20px}
+.fl-about-image{margin:20px 0 0;overflow:hidden;border-radius:15px;background:#f3f8fa}
+.fl-about-image img{width:100%;height:auto;display:block}
+.fl-about-image figcaption{padding:11px 15px;color:#667a8a;font-size:12px}
+.fl-about-invite{background:linear-gradient(130deg,#e8f9f4,#f6fbfd);border:1px solid #cdebe4;border-radius:20px;padding:clamp(24px,4vw,42px)}
+.fl-about-invite h3{font-size:clamp(27px,3.5vw,43px);letter-spacing:-.05em;line-height:1.2;color:#0d3549;margin:15px 0}
+.fl-about-invite h3 span{color:#088c88}
+.fl-about-invite p{font-size:14px;color:#4b6878;line-height:1.7;max-width:670px}
+.fl-about-invite a{display:inline-flex;align-items:center;gap:18px;background:#0a3449;color:#fff;padding:15px 19px;border-radius:10px;font-size:14px;font-weight:800;margin:12px 0;text-decoration:none}
+.fl-about-signature{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #c9e4df;padding-top:19px;margin-top:20px;color:#2c5364;font-size:12px}
+.fl-about-signature strong{font-size:14px;color:#0d3549}
+@media(max-width:680px){.fl-about-hero{min-height:0}.fl-about-two{grid-template-columns:1fr}.fl-about-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-about-step:nth-child(2):after{display:none}.fl-about-signature{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){.fl-about-story .fl-about-tech{transition:transform .2s,box-shadow .2s}.fl-about-story .fl-about-tech:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0b334012}}

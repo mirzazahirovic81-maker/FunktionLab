@@ -1,0 +1,7 @@
+
+.sidebar .tool-nav{display:block!important}
+.sidebar .tool-nav .fl-tool-group{margin:8px 0 18px}
+.sidebar .tool-nav .fl-tool-group-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 4px 8px;padding:5px 2px;color:#657b91;font-size:11px;font-weight:850;letter-spacing:.055em}
+.sidebar .tool-nav .fl-tool-group-count{background:#edf3f7;border-radius:7px;padding:3px 7px;color:#47677c;letter-spacing:0}
+.sidebar .tool-nav .fl-tool-group-items{display:grid;gap:6px}
+@media(max-width:760px){.sidebar .tool-nav .nav-btn{min-height:53px!important;padding:8px 10px!important}.sidebar .tool-nav .nav-tool-icon{width:33px!important;height:33px!important;flex-basis:33px!important}.sidebar .tool-nav .fl-tool-group{margin-bottom:15px}}

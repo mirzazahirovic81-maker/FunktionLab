@@ -1,0 +1,6 @@
+
+/* Huvudmenyn har en gemensam bredd med arbetsytans vänstermarginal. */
+@media (min-width: 761px) {
+  .sidebar { width: 270px; padding-inline:12px; }
+  .main { margin-left: 270px; }
+}

@@ -13,6 +13,16 @@ for folder in (root / 'verktyg').iterdir():
 order = ['savings','period','anomaly','chart','peak','scenario','invest','workflow','aterbruk','forandringar','energy']
 entries.sort(key=lambda x: (order.index(x[0]['id']) if x[0]['id'] in order else len(order), x[0]['id']))
 html = (root/'verktygslada-template.html').read_text(encoding='utf-8')
+# Source styles and scripts are stored independently; keep their original order.
+def include_source(match):
+    path = root / match.group(1)
+    if not path.is_file() or not path.resolve().is_relative_to((root / "src/site").resolve()):
+        raise ValueError(f"Ogiltig källfil: {path}")
+    return path.read_text(encoding="utf-8")
+html = re.sub(r"<!-- FL_INCLUDE (src/site/[a-zA-Z0-9_./-]+) -->", include_source, html)
+if "<!-- FL_INCLUDE " in html:
+    raise ValueError("Oupplöst källfilsmarkör")
+
 def replace(marker, value):
     global html
     if html.count(marker) != 1:

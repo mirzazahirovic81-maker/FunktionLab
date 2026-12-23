@@ -1,0 +1,210 @@
+
+/* En luftig redaktionell brygga, direkt efter huvudheron. */
+#fl-start > .fl-home-benefits,
+#fl-business-demo > .fl-web-benefits,
+#about-section > .fl-about-working {
+  text-align:center;
+  padding:clamp(34px,5vw,68px) clamp(10px,4vw,36px) clamp(24px,3vw,38px);
+  margin:0;
+  scroll-margin-top:24px;
+  min-width:0;
+}
+#fl-start > .fl-home-benefits h2,
+#fl-business-demo > .fl-web-benefits h3,
+#about-section > .fl-about-working h3 {
+  max-width:860px;
+  margin:0 auto;
+  font-size:clamp(27px,3.8vw,47px);
+  line-height:1.16;
+  font-weight:750;
+  letter-spacing:-.043em;
+  color:#153448;
+  text-wrap:balance;
+}
+#fl-start > .fl-home-benefits .fl-home-benefits-line,
+#fl-business-demo > .fl-web-benefits .fl-home-benefits-line,
+#about-section > .fl-about-working .fl-home-benefits-line {
+  display:block;
+  width:52px;
+  height:3px;
+  margin:clamp(18px,2.4vw,26px) auto;
+  border-radius:999px;
+  background:var(--fl-brand-accent,#d12c82);
+}
+#fl-start > .fl-home-benefits p,
+#fl-business-demo > .fl-web-benefits p,
+#about-section > .fl-about-working p {
+  max-width:710px;
+  margin:0 auto;
+  color:#456174;
+  font-size:clamp(16px,1.8vw,20px);
+  line-height:1.65;
+  text-wrap:pretty;
+}
+#fl-start > .fl-home-benefits .fl-home-benefits-next {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  margin:16px auto 0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#53717e;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+#fl-start > .fl-home-benefits .fl-home-benefits-next:hover {
+  background:#e8eff2;
+  color:#153448;
+}
+#fl-start > .fl-home-benefits :focus-visible,
+#fl-start > .fl-home-benefits:focus-visible {
+  outline:2px solid #08788c;
+  outline-offset:3px;
+}
+#fl-start > .fl-home-benefits:focus:not(:focus-visible) {outline:none}
+
+/* Startsidan: den korta tjänsteintroduktionen. */
+#affarsmatch-home-card .fl-match-home-copy .fl-match-lead {
+  margin:0 0 12px;
+  color:#153448!important;
+  font-size:clamp(18px,1.8vw,23px);
+  letter-spacing:-.018em;
+  line-height:1.3;
+}
+
+/* Affärsmatch: en samlad tjänstebeskrivning inom den egna sidans hero. */
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-deck {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:clamp(18px,2.6vw,27px);
+  padding:clamp(20px,3vw,34px);
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy {
+  min-width:0;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy > p:not(.fl-match-service-lead) {
+  max-width:76ch;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(200px,240px);
+  align-items:center;
+  gap:16px 26px;
+  padding:clamp(14px,1.7vw,20px);
+  border:1px solid #d0e3e5;
+  border-radius:12px;
+  background:#ffffffb8;
+  min-width:0;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row .fl-match-service-delivery {
+  margin:0;
+  min-width:0;
+  color:#456174;
+  font-size:clamp(14px,1.35vw,17px);
+  line-height:1.55;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row .fl-match-service-delivery strong {
+  color:#153448;
+  font-weight:750;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row .sd-request-cta {
+  min-height:50px;
+  font-size:15px;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-service-details {
+  background:#fff;
+  border-top:1px solid #d4e5e6;
+  padding:clamp(20px,3vw,34px);
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-delivery-intro {
+  margin:0 0 clamp(17px,2vw,23px);
+  color:#153448;
+  font-size:clamp(17px,1.65vw,21px);
+  font-weight:700;
+  line-height:1.45;
+  max-width:76ch;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-description {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  border:1px solid #d5e5e6;
+  border-radius:14px;
+  background:#f4f9f9;
+  overflow:hidden;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-description > .fl-match-benefit-card {
+  min-width:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  padding:clamp(16px,2.1vw,25px);
+  background:transparent;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-description > .fl-match-benefit-card + .fl-match-benefit-card {
+  border-left:1px solid #d5e5e6;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-benefit-card h3 {
+  margin:0 0 9px;
+  color:#153448;
+  font-size:clamp(17px,1.65vw,20px);
+  font-weight:750;
+  line-height:1.3;
+  letter-spacing:-.015em;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-description p {
+  margin:0;
+  font-size:clamp(15px,1.25vw,17px);
+  line-height:1.65;
+  color:#456174;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-description strong {
+  color:#153448;
+  font-weight:700;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-outcome {
+  margin-top:clamp(17px,2.2vw,23px);
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-outcome > p {
+  margin:0;
+  padding-left:13px;
+  border-left:3px solid var(--fl-brand-accent,#d12c82);
+  color:#345d70;
+  font-size:clamp(16px,1.55vw,19px);
+  line-height:1.5;
+}
+#affarsmatch-section #affarsmatch-intro-hero .fl-match-outcome > p strong {
+  color:#153448;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy .fl-match-service-lead {
+  color:#153448;
+  font-weight:700;
+  font-size:clamp(19px,2vw,24px);
+  margin:0 0 12px;
+}
+@media (max-width:730px) {
+  #fl-start > .fl-home-benefits,
+  #fl-business-demo > .fl-web-benefits,
+  #about-section > .fl-about-working {
+    padding:32px 13px 22px;
+  }
+  #fl-start > .fl-home-benefits h2,
+  #fl-business-demo > .fl-web-benefits h3,
+  #about-section > .fl-about-working h3 {font-size:clamp(26px,7vw,35px)}
+  #fl-start > .fl-home-benefits p,
+  #fl-business-demo > .fl-web-benefits p,
+  #about-section > .fl-about-working p {font-size:16px;line-height:1.6}
+  #affarsmatch-section #affarsmatch-intro-hero .sd-signature-deck {padding:18px;gap:18px}
+  #affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row {grid-template-columns:minmax(0,1fr);padding:14px;gap:13px}
+  #affarsmatch-section #affarsmatch-intro-hero .fl-match-service-details {padding:20px 18px 22px}
+  #affarsmatch-section #affarsmatch-intro-hero .fl-match-description {grid-template-columns:minmax(0,1fr)}
+  #affarsmatch-section #affarsmatch-intro-hero .fl-match-description > .fl-match-benefit-card + .fl-match-benefit-card {border-left:0;border-top:1px solid #d5e5e6}
+  #affarsmatch-section #affarsmatch-intro-hero .fl-match-outcome > p strong {display:block}
+}
+@media (prefers-reduced-motion:reduce) {
+  #fl-start > .fl-home-benefits .fl-home-benefits-next {transition:none}
+}

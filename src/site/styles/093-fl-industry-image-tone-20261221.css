@@ -1,0 +1,15 @@
+
+/* Samma turkosa ton som huvudherons underrubrik. */
+#fl-start .fl-industry-copy .fl-industry-lead {color:#176b72!important}
+/* Branschbildernas toning styrs lokalt i presentationen. */
+#fl-start .fl-industry-media img {
+  filter:brightness(1.12) contrast(1.055) saturate(1.035);
+}
+/* Mer lyft i de mörkare tekniska miljöerna. */
+#fl-start .fl-industry-media img:is([src*="bransch-vvs.jpg"],[src*="bransch-fastighet.jpg"],[src*="bransch-industri.jpg"],[src*="bransch-energi.jpg"],[src*="bransch-stad.jpg"]) {
+  filter:brightness(1.19) contrast(1.05) saturate(1.035);
+}
+/* Skydda ljusa väggar, papper, skåp och fönster från överexponering. */
+#fl-start .fl-industry-media img:is([src*="bransch-maleri.jpg"],[src*="bransch-ekonomi.jpg"],[src*="bransch-el.jpg"]) {
+  filter:brightness(1.07) contrast(1.045) saturate(1.025);
+}

@@ -1,0 +1,69 @@
+
+#affarsmatch-home-card.fl-match-light {
+  padding:clamp(18px,2.4vw,27px);
+}
+#affarsmatch-home-card .fl-match-feature {
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(18px,2.7vw,32px);
+}
+#affarsmatch-home-card .am-radar-stage {
+  box-sizing:border-box;
+  width:100%;
+  max-width:475px;
+  justify-self:end;
+  padding:clamp(12px,1.6vw,18px);
+}
+#affarsmatch-home-card .am-stage-caption {margin-bottom:10px}
+#affarsmatch-home-card .am-stage-offer {padding:8px 10px}
+#affarsmatch-home-card .am-stage-content {margin-top:9px;gap:6px}
+#affarsmatch-home-card .am-center .am-radar {max-width:152px}
+#affarsmatch-home-card .am-stage-tag {padding:6px 8px}
+#affarsmatch-home-card .fl-match-actions {margin-top:17px}
+#fl-start .fl-free-intro.fl-home-showcase {
+  padding:0!important;
+  gap:0!important;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+  align-items:stretch;
+  overflow:hidden;
+}
+#fl-start .fl-free-intro .fl-showcase-copy {
+  align-self:center;
+  padding:clamp(20px,3vw,34px);
+}
+#fl-start .fl-free-intro .fl-showcase-copy h2 {margin-top:0}
+#fl-start .fl-free-intro .fl-showcase-copy p {margin-bottom:8px}
+#fl-start .fl-free-intro .fl-modern-cta {margin-top:8px}
+#fl-start .fl-free-photo {
+  isolation:isolate;
+  position:relative;
+  margin:0;
+  min-width:0;
+  min-height:215px;
+  background:#e9f4f4;
+  overflow:hidden;
+}
+#fl-start .fl-free-photo img {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+@media(max-width:1000px) {
+  #affarsmatch-home-card .fl-match-feature {grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  #affarsmatch-home-card .am-radar-stage {max-width:none;justify-self:stretch}
+}
+@media(max-width:850px) {
+  #fl-start .fl-free-intro.fl-home-showcase {grid-template-columns:minmax(0,1fr)!important}
+  #fl-start .fl-free-photo {grid-row:1;grid-column:1;min-height:0;height:auto;aspect-ratio:auto}
+  #fl-start .fl-free-photo img {position:static;inset:auto;display:block;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover}
+  #fl-start .fl-free-intro .fl-showcase-copy {grid-row:2;grid-column:1}
+}
+@media(max-width:550px) {
+  #affarsmatch-home-card .fl-match-feature {grid-template-columns:minmax(0,1fr);gap:16px}
+  #fl-start .fl-free-intro .fl-showcase-copy {padding:20px}
+  #affarsmatch-home-card .am-center .am-radar {max-width:138px}
+}

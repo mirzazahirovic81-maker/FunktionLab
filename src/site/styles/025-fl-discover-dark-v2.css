@@ -1,0 +1,24 @@
+
+/* Steg 1: mörkblå behovssökning, avgränsad till söksektionen. */
+#find-or-request.fl-discover{background:radial-gradient(circle at 100% 0%,#0c6072 0%,transparent 42%),linear-gradient(125deg,#071d34,#0b304b);border:1px solid #1b5366;color:#fff;box-shadow:0 20px 48px #092a4630;padding:clamp(24px,4vw,43px)}
+#find-or-request .mini{color:#72efd5}
+#find-or-request .fl-discover-head h2{color:#fff;font-size:clamp(29px,3.2vw,42px);line-height:1.15}
+#find-or-request .fl-discover-head p{color:#c6dce8;font-size:clamp(14px,1.4vw,16px);max-width:660px}
+#find-or-request .fl-discover-label{color:#f0fbff;font-size:14px;margin-top:25px}
+#find-or-request .fl-discover-input{background:#fff;border:2px solid #8ee7dc;border-radius:13px;min-width:0;box-shadow:0 6px 20px #001b2c35}
+#find-or-request .fl-discover-input input{color:#0b2c45;min-width:0}
+#find-or-request .fl-discover-input input::placeholder{color:#718397;opacity:1}
+#find-or-request .fl-discover-input>span{color:#0a8792}
+#find-or-request .fl-discover-examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 2px}
+#find-or-request .fl-discover-examples>span{font-size:12px;color:#b9d2df;margin-right:3px}
+#find-or-request .fl-example{border:1px solid #4e8292;border-radius:999px;background:#ffffff12;color:#e7fcff;padding:9px 13px;font-size:12px;font-weight:700;line-height:1.3}
+#find-or-request .fl-example:hover,#find-or-request .fl-example:focus-visible{background:#74efd2;color:#092c40;border-color:#74efd2}
+#find-or-request .fl-need-caption{color:#cde5ec}
+#find-or-request .fl-need-hit{background:#f6fcfd;border-color:#cce6e9}
+#find-or-request .fl-need-empty{background:#ffffff13;color:#e4f5fa;border:1px solid #467a8c}
+#find-or-request .fl-need-next{border-top:1px solid #ffffff36;margin-top:24px;padding-top:23px}
+#find-or-request .fl-need-next strong{color:#fff;font-size:16px}
+#find-or-request .fl-need-next span{color:#bdd3e0;font-size:13px}
+#find-or-request .fl-need-request{background:#75efd0;color:#073248;min-height:48px;box-shadow:0 5px 15px #001d2b30}
+#find-or-request .fl-need-request:hover{background:#a5ffe5}
+@media(max-width:650px){#find-or-request.fl-discover{padding:24px 20px;border-radius:19px}#find-or-request .fl-discover-head h2{font-size:30px}#find-or-request .fl-discover-input{padding:0 11px}#find-or-request .fl-discover-input input{font-size:14px;min-height:57px}#find-or-request .fl-discover-examples{gap:7px}#find-or-request .fl-example{padding:9px 11px;font-size:11px}#find-or-request .fl-need-next{gap:17px}}

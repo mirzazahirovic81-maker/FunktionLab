@@ -1,0 +1,13 @@
+
+/* Radarn ska inte konkurrera med huvudheron om uppmärksamheten. */
+:is(.fl-home-radar-signature,.fl-match-radar-hero) .fl-radar-point {
+  animation-play-state:paused!important;
+}
+:is(.fl-home-radar-signature,.fl-match-radar-hero).fl-radar-visible .fl-radar-point {
+  animation-play-state:running!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.fl-home-radar-signature,.fl-match-radar-hero) .fl-radar-point {
+    animation:none!important;
+  }
+}

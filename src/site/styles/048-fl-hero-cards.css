@@ -1,0 +1,20 @@
+
+/* Funktionskort: samma visuella profil som startsidans hero. */
+#catalog-view .tool-card{
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px),radial-gradient(ellipse at 100% 0%,#176574 0%,transparent 68%),linear-gradient(125deg,#0c233b,#102f48);
+  background-size:28px 28px,28px 28px,100% 100%,100% 100%;
+  background-color:#102f48;color:#fff;border:1px solid #28546a;
+  box-shadow:0 6px 18px #102d4912;
+}
+#catalog-view .tool-card:hover{border-color:#91e1e4;box-shadow:0 12px 26px #102d4926;transform:translateY(-3px)}
+#catalog-view .tool-card .lab-card-top>span{color:#a5e5e8}
+#catalog-view .tool-card .tool-icon{background:linear-gradient(145deg,#ffffff19,#91e1e41a);border:1px solid #91e1e44d;color:#91e1e4}
+#catalog-view .tool-card .tool-icon svg{color:inherit}
+#catalog-view .tool-card h3{color:#fff;line-height:1.3}
+#catalog-view .tool-card p{color:#d8e8f0}
+#catalog-view .tool-card .tag{color:#a5e5e8;font-weight:650}
+#catalog-view .tool-card .card-foot{padding-top:14px;border-top:1px solid #ffffff20}
+#catalog-view .tool-card .open-tool{background:#a5e5e8;color:#102d49}
+#catalog-view .tool-card .open-tool:hover{background:#d0f5f5;color:#102d49}
+#catalog-view .tool-card .open-tool:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#catalog-view .tool-card{transition:none}#catalog-view .tool-card:hover{transform:none}}

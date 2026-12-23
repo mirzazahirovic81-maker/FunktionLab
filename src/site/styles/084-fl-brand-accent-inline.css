@@ -1,0 +1,225 @@
+/* FunktionLab: magenta signalerar primära handlingar.
+   Logotyp, huvudrubriker, illustrationer, blå bakgrunder, ordinarie text-
+   och statusfärger behåller ursprunglig blå och turkos färgskala. */
+:root {
+  --fl-subpage-subtitle: #00759f;
+  --fl-brand-accent: #d12c82;
+  --fl-brand-accent-hover: #ad1f67;
+  --fl-brand-accent-ink: #a91a62;
+  --fl-brand-accent-light: #f6a2cf;
+  --fl-brand-accent-soft: #d12c821c;
+}
+
+/* Primära handlingsknappar i tjänstepresentationer, katalog och kontakt.
+   Varumärkets tokens är separata från verktygens lokala --fl-accent. */
+.fl-modern-hero .fl-modern-cta,
+.fl-home-showcase .fl-modern-cta,
+.fl-start .fl-free-intro a.fl-modern-cta,
+.fl-affarsmatch-page-link.fl-affarsmatch-cta-refined,
+.fl-product-content .fl-product-primary,
+#catalog-view .tool-card .open-tool,
+#request-section .fl-contact-send,
+#fl-contact-dialog .fl-contact-send,
+.fl-contact-dialog .fl-contact-send,
+#fl-contact-page .fl-contact-send,
+#find-or-request .fl-need-request,
+.sd-head button#sd-play {
+  background: var(--fl-brand-accent);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent);
+}
+
+.fl-modern-hero .fl-modern-cta:hover,
+.fl-home-showcase .fl-modern-cta:hover,
+.fl-start .fl-free-intro a.fl-modern-cta:hover,
+.fl-affarsmatch-page-link.fl-affarsmatch-cta-refined:hover,
+.fl-product-content .fl-product-primary:hover,
+#catalog-view .tool-card .open-tool:hover,
+#request-section .fl-contact-send:hover,
+#fl-contact-dialog .fl-contact-send:hover,
+.fl-contact-dialog .fl-contact-send:hover,
+#fl-contact-page .fl-contact-send:hover,
+#find-or-request .fl-need-request:hover,
+.sd-head button#sd-play:not(:disabled):hover {
+  background: var(--fl-brand-accent-hover);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent-hover);
+}
+
+.fl-affarsmatch-page-link.fl-affarsmatch-cta-refined > span,
+.fl-affarsmatch-page-link.fl-affarsmatch-cta-refined > svg {
+  color: #fff !important;
+}
+
+.fl-modern-cta:focus-visible,
+.fl-affarsmatch-cta-refined:focus-visible,
+.fl-product-primary:focus-visible,
+#catalog-view .open-tool:focus-visible,
+.fl-contact-send:focus-visible,
+.fl-need-request:focus-visible,
+#sd-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--fl-brand-accent-hover);
+}
+
+/* Förslagsformuläret ligger i verktygskatalogen. Begränsa överskrivningen
+   av arbetsytans viktigare standardregler till den här handlingsknappen. */
+#catalog-view #fl-idea-form button[type="submit"]:not(:disabled) {
+  background: var(--fl-brand-accent) !important;
+  color: #fff !important;
+  border-color: var(--fl-brand-accent) !important;
+}
+#catalog-view #fl-idea-form button[type="submit"]:not(:disabled):hover {
+  background: var(--fl-brand-accent-hover) !important;
+  border-color: var(--fl-brand-accent-hover) !important;
+}
+#catalog-view #fl-idea-form button[type="submit"]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--fl-brand-accent-hover) !important;
+}
+
+/* Huvudmeny: lugn blå/turkos navigering, skild från rosa handlingsknappar. */
+#sidebar {
+  background:linear-gradient(180deg,#fff 0%,#f8fafb 100%);
+  border-right-color:#e0e9ed;
+}
+#sidebar .side-label {
+  margin:12px 10px 6px;
+  color:#607989;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+#sidebar nav[aria-label="Huvudmeny"] {
+  gap:5px;
+  padding-top:2px;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn {
+  box-sizing:border-box;
+  min-height:46px!important;
+  padding:7px 10px!important;
+  gap:9px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:#294358;
+  font-size:13px;
+  font-weight:650;
+  line-height:1.35;
+  text-shadow:none;
+  box-shadow:none;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+#sidebar nav[aria-label="Huvudmeny"] .fl-main-icon {
+  width:29px!important;
+  height:29px!important;
+  flex:0 0 29px!important;
+  border-radius:8px;
+  background:#e8f2fb;
+  color:#08758c;
+  font-size:16px;
+  font-weight:700;
+  transition:background .16s ease,color .16s ease;
+}
+#sidebar nav[aria-label="Huvudmeny"] .fl-main-icon svg {
+  width:17px;
+  height:17px;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn:hover {
+  background:#eff6fc;
+  color:#164e60;
+  border-color:#dfeaf4;
+  box-shadow:none;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn:hover .fl-main-icon {
+  background:#dcebf8;
+  color:#086780;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn.active {
+  background:linear-gradient(110deg,#e1eef9,#edf5fc);
+  color:#16515d;
+  border-color:#c8ddeb;
+  font-weight:750;
+  box-shadow:inset 3px 0 0 #2584a6;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn.active .fl-main-icon {
+  background:#14394b;
+  color:#91e1e4;
+}
+#sidebar nav[aria-label="Huvudmeny"] .count {
+  padding:2px 6px;
+  border-radius:6px;
+  background:#e8f2fb;
+  color:#456777;
+  font-size:10px;
+  font-weight:700;
+  flex-shrink:0;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn.active .count {
+  color:#14616d;
+  background:#d6e8f7;
+}
+#sidebar nav[aria-label="Huvudmeny"] > .nav-btn:focus-visible {
+  outline:2px solid #2584a6;
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce) {
+  #sidebar nav[aria-label="Huvudmeny"] > .nav-btn,
+  #sidebar nav[aria-label="Huvudmeny"] .fl-main-icon {
+    transition:none!important;
+  }
+}
+
+/* Samma accent i den äldre, separat åtkomliga startsidemallen. */
+header .cta,
+.newhero .cta,
+.assist-copy .cta,
+.fl-toolbox .cta,
+.offer-open,
+#kontakt .fl-contact-send,
+#fl-business-demo .fl-product-primary,
+#offertdemo .fl-product-primary {
+  background: var(--fl-brand-accent);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent);
+}
+
+header .cta:hover,
+.newhero .cta:hover,
+.assist-copy .cta:hover,
+.fl-toolbox .cta:hover,
+.offer-open:hover,
+#kontakt .fl-contact-send:hover,
+#fl-business-demo .fl-product-primary:hover,
+#offertdemo .fl-product-primary:hover {
+  background: var(--fl-brand-accent-hover);
+  color: #fff !important;
+  border-color: var(--fl-brand-accent-hover);
+}
+
+.fl-section-links a.is-active {
+  background: var(--fl-brand-accent-soft);
+  color: var(--fl-brand-accent-ink);
+  box-shadow: inset 0 -2px 0 var(--fl-brand-accent);
+}
+
+
+/* Primary actions: override legacy gradients and workspace theme rules. */
+body .fl-modern-cta, body .fl-affarsmatch-page-link.fl-affarsmatch-cta-refined,
+body .fl-product-primary, body #catalog-view .open-tool,
+body .fl-contact-send, body .fl-need-request, body #sd-play:not(:disabled),
+body header .cta, body .newhero .cta, body .assist-copy .cta,
+body .fl-toolbox .cta, body .offer-open {
+ background: #d12c82 !important; color: #fff !important; border-color: #d12c82 !important;
+}
+body .fl-modern-cta:hover, body .fl-affarsmatch-page-link.fl-affarsmatch-cta-refined:hover,
+body .fl-product-primary:hover, body #catalog-view .open-tool:hover,
+body .fl-contact-send:hover, body .fl-need-request:hover, body #sd-play:not(:disabled):hover,
+body header .cta:hover, body .newhero .cta:hover, body .assist-copy .cta:hover,
+body .fl-toolbox .cta:hover, body .offer-open:hover {
+ background: #ad1f67 !important; border-color: #ad1f67 !important;
+}
+.fl-founder-link { color: #a91a62; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.fl-about-popup-copy .fl-founder { margin: 24px 0; padding: 0; background: transparent; border: 0; box-shadow: none; }

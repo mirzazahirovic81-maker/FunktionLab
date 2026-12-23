@@ -1,0 +1,8 @@
+
+/* FunktionLab: one consistent line-icon system across navigation and catalog */
+.fl-line-icon{display:block;width:22px;height:22px;flex:none;color:inherit;stroke:currentColor}
+.sidebar .tool-nav .nav-tool-icon{font-size:initial}
+.sidebar .tool-nav .nav-tool-icon .fl-line-icon{width:23px;height:23px}
+.fl-category-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;margin-right:12px;vertical-align:middle}
+.fl-category-icon .fl-line-icon{width:20px;height:20px}
+.tool-icon .fl-line-icon{width:29px;height:29px}

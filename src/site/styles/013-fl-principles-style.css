@@ -1,0 +1,27 @@
+
+.fl-principles{padding:52px clamp(20px,5vw,72px);margin:0 auto 24px;max-width:1200px}
+.fl-principles-kicker{display:block;font-size:.72rem;font-weight:750;letter-spacing:.12em;color:#129c9c;margin-bottom:12px}
+.fl-principles h2{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2}
+.fl-principles-intro{max-width:680px;line-height:1.65;margin:0 0 26px;opacity:.82}
+.fl-principles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fl-principle{padding:24px;border:1px solid rgba(125,150,165,.24);border-radius:16px;background:rgba(125,150,165,.045)}
+.fl-principle strong{display:block;font-size:1.06rem;margin-bottom:8px}
+.fl-principle p{margin:0;line-height:1.55;opacity:.83}
+@media(max-width:700px){.fl-principles{padding:32px 20px}.fl-principles-grid{grid-template-columns:1fr}.fl-principle{padding:20px}}
+
+/* Uppdaterade principkort – endast detta avsnitt */
+.fl-principles .fl-principles-grid{gap:18px}
+.fl-principles .fl-principle{position:relative;overflow:hidden;min-width:0;padding:26px 24px 25px;border:1px solid #d6e9ec;border-radius:22px;background:linear-gradient(145deg,#ffffff 8%,#f1fbfb 100%);box-shadow:0 8px 25px rgba(14,45,68,.055);transition:transform .2s ease,box-shadow .2s ease}
+.fl-principles .fl-principle:nth-child(2){background:linear-gradient(145deg,#fff 8%,#f2f7ff 100%);border-color:#dbe6f5}
+.fl-principles .fl-principle:nth-child(3){background:linear-gradient(145deg,#fff 8%,#f0faf5 100%);border-color:#d7ebdf}
+.fl-principles .fl-principle:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#46d7d1,#158dba)}
+.fl-principles .fl-principle:nth-child(2):before{background:linear-gradient(#67b9ef,#5379cc)}
+.fl-principles .fl-principle:nth-child(3):before{background:linear-gradient(#66d9a9,#249d87)}
+.fl-principles .fl-principle-icon{display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin-bottom:20px;border-radius:15px;background:#e0f7f6;color:#087f94}
+.fl-principles .fl-principle:nth-child(2) .fl-principle-icon{background:#e6efff;color:#456fc0}
+.fl-principles .fl-principle:nth-child(3) .fl-principle-icon{background:#e0f6e9;color:#208d70}
+.fl-principles .fl-principle-icon svg{width:26px;height:26px;display:block}
+.fl-principles .fl-principle strong{color:#122341;font-size:1.12rem;margin-bottom:9px}
+.fl-principles .fl-principle p{color:#40506a;opacity:1}
+@media(hover:hover){.fl-principles .fl-principle:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(14,45,68,.095)}}
+@media(max-width:700px){.fl-principles .fl-principle{padding:22px 22px 23px}.fl-principles .fl-principle-icon{width:46px;height:46px;margin-bottom:15px}}

@@ -1,0 +1,162 @@
+
+/* Affärsmatchning: tjänstehero först, sedan metod, användningsområden och demonstration. */
+#affarsmatch-section #affarsmatch-intro-hero {
+  margin:0 0 24px;
+  border-radius:22px;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy h2 {
+  margin:0 0 13px;
+  font-size:clamp(30px,4vw,48px);
+  letter-spacing:-.04em;
+  line-height:1.12;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy p {
+  max-width:76ch;
+  font-size:clamp(15px,1.35vw,18px);
+  line-height:1.6;
+}
+#affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy strong {color:#153448}
+#affarsmatch-section #affarsmatch-page-hero {
+  margin-bottom:24px;
+}
+#affarsmatch-page-hero .fl-match-method-feature {
+  align-items:center;
+}
+#affarsmatch-page-hero .fl-match-intro h2 {
+  max-width:none;
+  text-wrap:initial;
+  font-size:clamp(24px,3vw,34px);
+}
+#affarsmatch-page-hero .fl-match-method {
+  display:grid;
+  gap:12px;
+  margin:20px 0 0;
+  padding:0;
+  list-style:none;
+  counter-reset:fl-match-method;
+}
+#affarsmatch-page-hero .fl-match-method li {
+  counter-increment:fl-match-method;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-width:0;
+  padding:0;
+}
+#affarsmatch-page-hero .fl-match-method li::before {
+  content:counter(fl-match-method);
+  display:grid;
+  place-items:center;
+  flex:0 0 28px;
+  height:28px;
+  border-radius:50%;
+  font-size:12px;
+  line-height:1;
+  font-weight:750;
+  color:#216d77;
+  background:#e1f1f0;
+}
+#affarsmatch-page-hero .fl-match-method strong {
+  display:block;
+  color:#153448;
+  font-size:15px;
+  line-height:1.4;
+}
+#affarsmatch-page-hero .fl-match-method p {
+  color:#456174;
+  font-size:13px;
+  line-height:1.5;
+  margin:3px 0 0;
+}
+#affarsmatch-page-hero .fl-match-use-cases {
+  border-top:1px solid #d5e5e6;
+  margin-top:26px;
+  padding-top:22px;
+}
+#affarsmatch-page-hero .fl-match-use-cases h2 {
+  color:#163247;
+  font-size:clamp(20px,2.4vw,27px);
+  line-height:1.2;
+  margin:0 0 8px;
+  letter-spacing:-.02em;
+}
+#affarsmatch-page-hero .fl-match-use-cases>p {
+  margin:0;
+  color:#456174;
+  font-size:14px;
+  line-height:1.6;
+}
+#affarsmatch-page-hero .fl-match-use-cases .fl-market-directions {margin:16px 0 0}
+#affarsmatch-section #affarsmatch-demo {margin:0 0 24px}
+#affarsmatch-demo .sd-demo-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin:0 0 22px;
+}
+#affarsmatch-demo .sd-demo-heading>div {flex:1 1 350px;min-width:0}
+#affarsmatch-demo .sd-demo-heading .sd-kicker {
+  color:#287a87;
+  font-size:11px;
+  letter-spacing:.045em;
+}
+#affarsmatch-demo .sd-demo-heading h2 {
+  margin:7px 0 8px;
+  color:#153448;
+  font-size:clamp(24px,3vw,34px);
+  line-height:1.15;
+  letter-spacing:-.03em;
+}
+#affarsmatch-demo .sd-demo-heading p {
+  margin:0;
+  font-size:15px;
+  line-height:1.55;
+  color:#456174;
+}
+#affarsmatch-demo .sd-demo-heading .sd-start-inline {
+  margin:0;
+  min-height:46px;
+  padding:12px 17px;
+  line-height:1.35;
+  white-space:normal;
+}
+#affarsmatch-section [data-sd-start]:disabled {
+  cursor:wait;
+  opacity:.75;
+}
+#affarsmatch-section .fl-match-bottom-inquiry {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin:0 0 24px;
+  padding:clamp(19px,3vw,30px);
+  border:1px solid #cfe2e5;
+  border-radius:18px;
+  background:linear-gradient(115deg,#fff,#edf8f7);
+}
+#affarsmatch-section .fl-match-bottom-inquiry>div {flex:1 1 380px;min-width:0}
+#affarsmatch-section .fl-match-bottom-inquiry h2 {
+  color:#163247;
+  font-size:clamp(20px,2.4vw,27px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+  margin:0 0 9px;
+}
+#affarsmatch-section .fl-match-bottom-inquiry p {
+  margin:0 0 8px;
+  color:#456174;
+  font-size:14px;
+  line-height:1.6;
+}
+#affarsmatch-section .fl-match-bottom-inquiry .fl-stage-note {font-size:12px;margin:0;color:#597481}
+#affarsmatch-section .fl-match-bottom-inquiry button {margin:0}
+@media(max-width:600px) {
+  #affarsmatch-section #affarsmatch-intro-hero {border-radius:17px}
+  #affarsmatch-section #affarsmatch-intro-hero .sd-signature-copy h2 {font-size:clamp(28px,7vw,36px)}
+  #affarsmatch-demo .sd-demo-heading .sd-start-inline,
+  #affarsmatch-section .fl-match-bottom-inquiry button {width:100%}
+}

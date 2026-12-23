@@ -1,0 +1,7 @@
+
+/* Text och formulär följer varandra utan tom vänsterkolumn på dator. */
+#request-section{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center}
+#request-section>.fl-request-copy,#request-section>.native-form-wrap{width:100%;max-width:790px;min-width:0}
+#request-section .fl-request-copy .fl-request-lead{font-weight:400;font-size:16px;line-height:1.65;color:#40566d;margin:0 0 14px}
+#request-section .fl-request-copy .fl-request-lead:last-child{margin-bottom:0}
+@media(max-width:760px){#request-section{gap:18px}#request-section .fl-request-copy .fl-request-lead{font-size:15px;line-height:1.6}}

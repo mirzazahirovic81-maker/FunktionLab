@@ -1,0 +1,21 @@
+
+/* FunktionLab: gemensamt designsystem för arbetsytor och navigation */
+.sidebar{background:linear-gradient(180deg,#fff,#f7fafc);border-right:1px solid #dce7ed;scrollbar-width:thin;scrollbar-color:#c3d6df transparent}
+.sidebar .brand{margin-bottom:20px!important}.sidebar nav[aria-label="Huvudmeny"]{display:grid;gap:5px;padding:6px 0 15px}
+.sidebar nav[aria-label="Huvudmeny"]>.nav-btn,.sidebar .tool-nav .nav-btn{position:relative;display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:11px;padding:9px 10px;min-height:44px;color:#294358;font-weight:650;transition:background .18s,border-color .18s,color .18s}
+.sidebar .fl-main-icon,.sidebar .tool-nav .nav-tool-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:#e8f3f6;color:#08788c}
+.sidebar nav[aria-label="Huvudmeny"]>.nav-btn:hover,.sidebar .tool-nav .nav-btn:hover{background:#edf6f8;border-color:#d6e8ed}
+.sidebar nav[aria-label="Huvudmeny"]>.nav-btn.active,.sidebar .tool-nav .nav-btn.active{background:linear-gradient(110deg,#102b43,#11566a);color:#fff;border-color:#17596a;box-shadow:none}
+.sidebar .nav-btn.active .fl-main-icon,.sidebar .nav-btn.active .nav-tool-icon{background:#ffffff19;color:#a3edf0}.sidebar .nav-btn.active .count,.sidebar .nav-btn.active .nav-tool-arrow{color:#b5edf0;background:transparent}
+.sidebar .tool-nav .fl-tool-group-title{color:#577386;font-size:11px;letter-spacing:.045em;padding:8px 6px;border-bottom:1px solid #dce8ee}.sidebar .tool-nav .fl-tool-group-items{gap:3px}.sidebar .tool-nav .nav-tool-text{line-height:1.35}
+.tool-view > .fl-tool-intro .fl-intro-symbol{animation:fl-float 5s ease-in-out infinite;transform:rotate(-5deg);position:relative;overflow:hidden}
+.fl-intro-symbol .fl-hero-glyph{width:62%;height:62%;color:#9cebf0;overflow:visible;animation:fl-glyph 3.8s ease-in-out infinite;filter:drop-shadow(0 3px 6px #041e3650)}
+@keyframes fl-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes fl-glyph{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.05);opacity:1}}
+.fl-modern-hero .fl-modern-art{animation:fl-float 6s ease-in-out infinite}
+.tool-view :is(.fls-panel,.flp-panel,.fla-panel,.flchart-panel,.peak-panel,.sc-panel,.panel,.wf-editor,.wf-preview-col,.fd-pane){background:#fff;border:1px solid #d8e5ec;border-radius:16px;box-shadow:0 5px 18px #102b4307;color:#102b43}
+.tool-view :is(.fls-panel,.flp-panel,.fla-panel,.flchart-panel,.peak-panel,.sc-panel,.panel,.wf-editor,.wf-preview-col,.fd-pane) :is(h3,h4){color:#102b43;letter-spacing:-.02em}
+.tool-view :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea){border-color:#c6d9e3;border-radius:9px;color:#102b43;accent-color:#087e94}
+.tool-view :is(input,select,textarea):focus-visible{outline:2px solid #0b91a5;outline-offset:2px}
+.tool-view :is(.flchart-primary,.flchart-upload,.fls-upload,.flp-upload,.fla-upload){background:#087e94;color:white;border-radius:9px;border-color:#087e94}
+@media(prefers-reduced-motion:reduce){.fl-intro-symbol,.fl-intro-symbol .fl-hero-glyph,.fl-modern-hero .fl-modern-art{animation:none!important}.sidebar .nav-btn{transition:none!important}}

@@ -1,0 +1,240 @@
+
+/* Samma ljusa kortyta, bildkant och rubrikhierarki som övriga tjänstesidor. */
+#request-section.fl-contact-page {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:stretch;
+  gap:20px;
+  min-width:0;
+  width:100%;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  color:#153448;
+}
+#request-section .fl-contact-grid {
+  display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  gap:0;
+  border:1px solid #cfe2e4;
+  border-radius:22px;
+  overflow:hidden;
+  background:#fff;
+}
+#request-section .contact-intro {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  margin:0;
+  padding:0;
+  background:linear-gradient(115deg,#f5fafb,#eaf5f4);
+  color:#153448;
+}
+#request-section .fl-contact-media {
+  display:block;
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  width:100%;
+  background:#edf6f6;
+}
+#request-section .fl-contact-media img {
+  display:block;
+  width:100%;
+  max-width:none;
+  height:auto;
+  aspect-ratio:1.75 / 1;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+#request-section .fl-contact-media::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 90%,#edf6f680);
+  pointer-events:none;
+}
+#request-section .fl-contact-intro-deck {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  padding:clamp(23px,3vw,34px);
+}
+#request-section #fl-contact-title {
+  color:#153448;
+  font-size:clamp(30px,3.8vw,46px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.04em;
+  margin:0 0 12px;
+}
+#request-section .fl-contact-heading {
+  margin:0 0 10px;
+  color:var(--fl-subpage-subtitle);
+  font-size:clamp(18px,1.65vw,22px);
+  line-height:1.35;
+  font-weight:750;
+}
+#request-section .contact-lead {
+  margin:0 0 24px;
+  max-width:62ch;
+  color:#456174;
+  font-size:clamp(15px,1.25vw,17px);
+  line-height:1.65;
+  font-weight:400;
+}
+#request-section .fl-contact-email {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  margin:auto 0 0;
+  color:#14596a;
+  font-size:clamp(13px,1.1vw,15px);
+  font-weight:650;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  cursor:default;
+  -webkit-user-select:text;
+  user-select:text;
+}
+#request-section .fl-contact-mail-icon,
+#request-section .fl-contact-form-icon {
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:38px;
+  height:38px;
+  background:#e1f0f0;
+  color:#127787;
+  border-radius:10px;
+}
+#request-section .fl-contact-mail-icon svg,
+#request-section .fl-contact-form-icon svg {width:21px;height:21px}
+#request-section .fl-contact-email .fl-contact-mail-icon {width:32px;height:32px;border-radius:8px}
+#request-section .fl-contact-email .fl-contact-mail-icon svg {width:18px;height:18px}
+#request-section .fl-contact-email>span:last-child {min-width:0}
+#request-section .fl-form-panel {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  background:#fff;
+  border-left:1px solid #dce8e9;
+  padding:clamp(25px,3.6vw,42px);
+}
+#request-section .fl-contact-form-heading {
+  display:flex;
+  align-items:flex-start;
+  min-width:0;
+  gap:12px;
+  margin:0 0 25px;
+}
+#request-section .fl-contact-form-icon {width:42px;height:42px}
+#request-section .fl-contact-form-heading > div {min-width:0}
+#request-section .fl-contact-form-heading h3 {
+  color:#153448;
+  font-size:clamp(20px,2vw,26px);
+  font-weight:750;
+  letter-spacing:-.025em;
+  line-height:1.25;
+  margin:0 0 6px;
+}
+#request-section .fl-contact-form-heading p {
+  color:#526b7a;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.5;
+  margin:0;
+}
+#request-section #fl-inline-form {
+  display:grid;
+  min-width:0;
+  gap:16px;
+  margin:0;
+}
+#request-section #fl-inline-form label {
+  display:grid;
+  gap:7px;
+  color:#183747;
+  font-size:14px;
+  line-height:1.4;
+  font-weight:650;
+  min-width:0;
+}
+#request-section #fl-inline-form input:not([type=hidden]):not([name=botcheck]),
+#request-section #fl-inline-form textarea {
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:12px 13px;
+  border:1px solid #c7d9de;
+  border-radius:9px;
+  background:#f7fafb;
+  color:#153448;
+  font:inherit;
+  font-size:16px;
+  line-height:1.45;
+  font-weight:400;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+#request-section #fl-inline-form input:not([type=hidden]):not([name=botcheck]) {min-height:46px}
+#request-section #fl-inline-form textarea {min-height:138px;resize:vertical}
+#request-section #fl-inline-form input::placeholder,
+#request-section #fl-inline-form textarea::placeholder {color:#738997;opacity:1;font-weight:400}
+#request-section #fl-inline-form :is(input:not([type=hidden]),textarea):focus {
+  outline:0;
+  border-color:#198995;
+  background:#fff;
+  box-shadow:0 0 0 3px #19899520;
+}
+#request-section #fl-inline-form .fl-contact-send {
+  width:100%;
+  min-height:48px;
+  margin:3px 0 0;
+  padding:13px 15px;
+  border:1px solid #d12c82;
+  border-radius:10px;
+  color:#fff;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.4;
+  box-shadow:none;
+}
+#request-section #fl-inline-form .fl-contact-send:focus-visible {
+  outline:2px solid #168491;
+  outline-offset:3px;
+}
+#request-section #fl-inline-form .fl-contact-status:not(:empty) {
+  padding:11px 13px;
+  background:#ecf6f6;
+  border:1px solid #d2e7e8;
+  border-radius:8px;
+  color:#245b65;
+  font-size:13px;
+}
+#request-section .fl-end-nav {width:100%;margin-top:0;}
+@media(max-width:1040px) {
+  #request-section .fl-contact-grid {grid-template-columns:minmax(0,1fr)}
+  #request-section .fl-contact-media img {aspect-ratio:2.12 / 1;object-position:50% 52%}
+  #request-section .fl-form-panel {border-left:0;border-top:1px solid #cfe2e4}
+}
+@media(max-width:550px) {
+  #request-section .fl-contact-grid {border-radius:17px}
+  #request-section .fl-contact-intro-deck,
+  #request-section .fl-form-panel {padding:20px}
+  #request-section .fl-contact-form-heading {margin-bottom:20px}
+  #request-section .contact-lead {margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #request-section #fl-inline-form :is(input,textarea) {transition:none}
+}

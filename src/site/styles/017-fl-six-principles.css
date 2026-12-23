@@ -1,0 +1,12 @@
+
+/* FunktionLabs sex principer – kompakta ikonrutor */
+.fl-principles .fl-principles-intro{max-width:790px;margin-bottom:24px}
+.fl-principles .fl-principles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fl-principles .fl-principle,.fl-principles .fl-principle:nth-child(n){display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;padding:18px;border:1px solid #e0e9ed;border-radius:15px;background:#f6f9fa;box-shadow:none;transform:none}
+.fl-principles .fl-principle:before{display:none}
+.fl-principles .fl-principle-icon,.fl-principles .fl-principle:nth-child(n) .fl-principle-icon{display:flex;align-items:center;justify-content:center;width:39px;height:39px;margin:0 0 12px;border-radius:11px;background:#e0f4f4;color:#159aa8;grid-column:auto;grid-row:auto}
+.fl-principles .fl-principle-icon svg{width:21px;height:21px}
+.fl-principles .fl-principle strong{grid-column:auto;margin:0 0 5px;font-size:.96rem;line-height:1.3}
+.fl-principles .fl-principle p{grid-column:auto;margin:0;font-size:.86rem;line-height:1.48;color:#526473}
+@media(max-width:760px){.fl-principles .fl-principles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fl-principles .fl-principle{padding:14px}.fl-principles .fl-principle strong{font-size:.88rem}.fl-principles .fl-principle p{font-size:.79rem}}
+@media(max-width:360px){.fl-principles .fl-principles-grid{grid-template-columns:1fr}}
