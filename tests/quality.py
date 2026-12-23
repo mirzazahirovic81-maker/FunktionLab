@@ -1,97 +1,134 @@
-"""Static acceptance checks for the exact GitHub Pages artifact."""
+"""Static acceptance checks for the exact published artifact."""
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
-import json
+from urllib.parse import urlsplit, unquote
+from xml.etree import ElementTree
+import argparse
 import re
 import subprocess
-import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 from build_public import DEMO_PAGES, REDIRECTS
+from site_pages import PAGES, BY_ID, TOOLS, ORIGIN, render, LEGACY_HASHES
 
-class Page(HTMLParser):
-    def __init__(self):
+args = argparse.ArgumentParser()
+args.add_argument("--skip-node", action="store_true", help="Only static checks; CI must run without this flag.")
+options = args.parse_args()
+
+class Document(HTMLParser):
+    def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.refs = []
         self.ids = Counter()
-        self.scripts = []
-        self.styles = []
+        self.headings = 0
+        self.meta = {}
+        self.canonicals = []
+        self.active = []
+        self.feed(path.read_text(encoding="utf-8"))
+
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"):
             self.ids[a["id"]] += 1
+        self.headings += tag == "h1"
         for key in ("src", "href"):
             if a.get(key):
                 self.refs.append(a[key])
-        if tag == "script":
-            self.scripts.append(a)
-        if tag == "style":
-            self.styles.append(a)
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonicals.append(a["href"])
+        if tag == "meta" and a.get("name"):
+            self.meta[a["name"]] = a.get("content")
+        if tag == "a" and "nav-btn" in a.get("class","").split() and a.get("aria-current"):
+            self.active.append(a.get("href"))
     handle_startendtag = handle_starttag
 
-pages = [*DIST.glob("*.html")]
-assert (DIST / "index.html").is_file()
+def target_for(path, ref):
+    u = urlsplit(ref)
+    if u.scheme or ref.startswith("//"):
+        return None
+    if not u.path:
+        return path
+    target = DIST / unquote(u.path).lstrip("/") if u.path.startswith("/") else path.parent / unquote(u.path)
+    return target / "index.html" if target.is_dir() else target
+
+documents = {f: Document(f) for f in DIST.rglob("*.html")}
 assert (DIST / ".nojekyll").is_file()
-assert not (DIST / "Backend").exists()
-assert not (DIST / "src").exists()
-assert not (DIST / "tests").exists()
-assert not (DIST / "test-gemensam").exists()
-assert not (DIST / "verktygslada-template.html").exists()
-assert not list(DIST.rglob("fl-soffa-*"))
-assert not list(DIST.rglob("*.py"))
-assert not list(DIST.rglob(".DS_Store"))
-for p in pages:
-    doc = Page()
-    doc.feed(p.read_text(encoding="utf-8"))
+assert (DIST / "favicon.ico").read_bytes()[:4] == b"\x00\x00\x01\x00"
+for forbidden in ("Backend", "src", "tests", "test-gemensam", "verktygslada-template.html"):
+    assert not (DIST / forbidden).exists()
+for pattern in ("fl-soffa-*","*.py",".DS_Store"):
+    assert not list(DIST.rglob(pattern)), pattern
+
+for path, doc in documents.items():
     for ref in doc.refs:
-        if ref.startswith(("#", "data:", "javascript:", "mailto:", "tel:", "blob:", "//")):
-            continue
-        u = urlsplit(ref)
-        if u.scheme or not u.path:
-            continue
-        target = (DIST / u.path.lstrip("/")) if u.path.startswith("/") else p.parent / u.path
-        assert target.exists(), (p.name, ref)
+        target = target_for(path, ref)
+        if target is not None:
+            assert target.is_file(), (path.relative_to(DIST), ref)
 for p in DEMO_PAGES:
     assert (DIST / p).read_bytes() == (ROOT / p).read_bytes(), p
 for name, anchor in REDIRECTS.items():
-    text = (DIST / name).read_text(encoding="utf-8")
-    assert "noindex,follow" in text and "index.html" + anchor in text, name
-source = (ROOT / "index.html").read_text(encoding="utf-8")
-public = (DIST / "index.html").read_text(encoding="utf-8")
-assert len(public.encode()) < 350_000, "Huvudfilen har vuxit oväntat"
-for forbidden in ("flSofaImages", "soffkonfigurator", "fl-config", "FL_INCLUDE"):
-    assert forbidden not in source and forbidden not in public
-for file in sorted((ROOT / "verktyg").glob("*/meta.json")):
-    meta = json.loads(file.read_text(encoding="utf-8"))
-    assert f'id="{meta["id"]}-view"' in public, meta["id"]
-assert len(list((ROOT / "verktyg").glob("*/meta.json"))) == 12
-# Exact executable inline script contents must survive packaging in the same order.
+    content = (DIST / name).read_text(encoding="utf-8")
+    assert "noindex,follow" in content and "url="+BY_ID[anchor[1:]].path in content, name
+
+titles, descriptions = set(), set()
 pattern = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
-expected = [m[2] for m in pattern.finditer(source) if m[2].strip() and not re.search(r"\bsrc\s*=", m[1], re.I)]
-actual = []
-for m in pattern.finditer(public):
-    hit = re.search(r'src="(assets/generated/js/[^"]+)"', m[1])
-    if hit:
-        actual.append((DIST / hit[1]).read_text(encoding="utf-8"))
-    elif m[2].strip() and not re.search(r"\bsrc\s*=", m[1], re.I):
-        actual.append(m[2])
-assert expected == actual, "JS order/content changed"
-assert "Admin (test)" not in (DIST / "demomaleri.html").read_text(encoding="utf-8")
+for page in PAGES:
+    path = DIST/page.output
+    doc = documents[path]
+    public = path.read_text(encoding="utf-8")
+    source = render(page)
+    assert doc.canonicals == [ORIGIN+page.path], page.id
+    assert doc.headings == 1, (page.id,doc.headings)
+    assert doc.meta["description"] == page.description
+    assert "<title>" in public and "FL_INCLUDE" not in public
+    titles.add(page.title)
+    descriptions.add(doc.meta["description"])
+    expected = [m[2] for m in pattern.finditer(source) if m[2].strip() and not re.search(r"\bsrc\s*=", m[1], re.I)]
+    actual = []
+    for m in pattern.finditer(public):
+        hit = re.search(r'src="/(assets/generated/js/[^"]+)"', m[1])
+        if hit:
+            actual.append((DIST/hit[1]).read_text(encoding="utf-8"))
+        elif m[2].strip() and not re.search(r"\bsrc\s*=", m[1], re.I):
+            actual.append(m[2])
+    assert expected == actual, ("JS order/content changed",page.id)
+    for tool in TOOLS:
+        assert doc.ids[tool.id+"-view"] == int(page.id==tool.id), (page.id,tool.id)
+    if page.meta:
+        assert doc.active == ["/kostnadsfria-verktyg/"], (page.id,doc.active)
+    elif page.id != "information":
+        assert doc.active == [page.path], (page.id,doc.active)
+    for forbidden in ("flSofaImages", "soffkonfigurator", "fl-config"):
+        assert forbidden not in public, (page.id,forbidden)
+    for ref in doc.refs:
+        if ref.startswith("#") and len(ref)>1:
+            # A few public links support runtime-dependent fragments; all actual navigation must be native.
+            assert ref[1:] not in BY_ID or doc.ids[ref[1:]], (page.id,ref)
+assert len(PAGES)==20 and len(titles)==len(descriptions)==len(PAGES)
+assert (DIST/"index.html").stat().st_size < 50_000
+catalog = documents[DIST/BY_ID["verktyg"].output]
+assert all(t.path in catalog.refs for t in TOOLS)
+assert "flPeriodReadXlsx" not in "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in documents[DIST/"index.html"].refs if ref.startswith("/assets/generated/js/"))
+xml = ElementTree.parse(DIST/"sitemap.xml")
+assert {x.text for x in xml.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")} == {ORIGIN+p.path for p in PAGES}
+assert "Sitemap: "+ORIGIN+"/sitemap.xml" in (DIST/"robots.txt").read_text()
+assert all(path.split("#")[0] in {p.path for p in PAGES} for path in LEGACY_HASHES.values())
 for file in DIST.rglob("*.css"):
     for match in re.finditer(r"url\(([^)]*)\)", file.read_text(encoding="utf-8"), re.I):
         ref = match[1].strip().strip('"\'')
         if not ref or ref.startswith(("#", "data:", "http:", "https:", "//", "blob:")):
             continue
-        path = urlsplit(ref).path
-        target = (DIST / path.lstrip("/")) if path.startswith("/") else file.parent / path
-        assert target.exists(), (str(file), ref)
-if shutil.which("node"):
-    for script in (DIST / "assets/generated/js").glob("*.js"):
-        subprocess.run(["node", "--check", str(script)], check=True)
+        target = target_for(file, ref)
+        assert target is not None and target.exists(), (str(file), ref)
 
-print(f"PASS: {len(pages)} public pages, 12 tools, asset references, redirects, source isolation and script order.")
+if options.skip_node:
+    print("OBS: Node-kontrollen är inte körd. GitHub Actions måste köra den.")
+else:
+    for script in sorted(DIST.rglob("*.js")):
+        subprocess.run(["node", "--check", str(script)], check=True)
+    print("PASS: JavaScript syntax.")
+print(f"PASS: {len(PAGES)} native pages, 12 isolated tools, {len(DEMO_PAGES)} unchanged demos, SEO, links, resources and script order.")

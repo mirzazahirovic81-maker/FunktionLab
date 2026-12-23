@@ -1,17 +1,17 @@
 # FunktionLab
 
-## Projektets struktur
+## Källkod och sidstruktur
 
-- `verktygslada-template.html` är sidornas gemensamma HTML-källa.
-- `src/site/styles/` och `src/site/scripts/` innehåller sidornas CSS och JavaScript.
-  Den numeriska ordningen bevarar befintlig CSS-kaskad och skriptens initieringsordning.
-  Källfilernas tidigare selektorer och beräkningslogik är medvetet inte omskrivna i denna etapp.
-- `core.js` innehåller navigering, verktygskatalog och delad kod.
-- `verktyg/<id>/` innehåller ett verktygs metadata, vy, stil och beräkningar.
-- `assets/` innehåller delade resurser. Bilder är separata filer, inte stora base64-strängar i huvudkoden.
-- `*-verktyg.html` är ingångar till arbetsverktyg som byggs in i huvudwebbplatsen.
-- Kund- och demonstrationssidor behåller sina filnamn och kundanpassningar.
-- `Backend/` är en inaktiv serverskiss. Den publiceras inte på GitHub Pages.
+- `site_pages.py`: sidregister, sökmetadata, URL:er och rendering.
+- `src/site/layout.html`: gemensam webbplatsram.
+- `src/site/components/`: meny, sidhuvud, sidfot, ikoner och dialoger.
+- `src/site/pages/`: åtta egna innehållssidor.
+- `src/site/styles/`: befintliga stilkomponenter i bevarad kaskadordning.
+- `src/site/scripts/` och `core.js`: delade och sidspecifika funktioner.
+- `verktyg/<id>/`: tolv verktyg med metadata, vy, stil och beräkningar.
+- `assets/`: bilder, stilar och gemensamma resurser.
+- Kund- och demonstrationssidor behåller befintliga adresser och kundanpassningar.
+- `Backend/` är en inaktiv serverskiss och publiceras inte.
 
 ## Bygg och förhandsgranska
 
@@ -21,29 +21,17 @@ python3 tests/quality.py
 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Öppna http://localhost:8765/ . Avsluta servern med Ctrl+C.
+Öppna http://127.0.0.1:8765/ . Avsluta med Ctrl+C.
 
-`build.py` bygger fortfarande den genererade `index.html` som lokala och äldre testflöden använder.
-`build_public.py` skapar dessutom `dist/`, den enda mapp som GitHub Pages publicerar.
-Den inkluderar endast avsedda publika sidor och resurser. CSS och JavaScript flyttas till separata filer
-utan att skriptens synkrona ordning ändras. Gamla innehållsadresser omdirigeras till aktuella tjänster.
+`build.py` är en alternativ ingång till samma byggfunktion.
+Endast `dist/` publiceras; ändra aldrig genererade filer där direkt.
+De 20 riktiga sidorna byggs från gemensamma komponenter, med egen titel, beskrivning och canonical.
+Gamla hash-länkar och äldre adresser har kompatibilitetsomdirigeringar.
 Kundspecifika offertassistenter kopieras oförändrade.
 
-## Kvalitetskontroll
+## Kvalitet och publicering
 
-```bash
-node tests/scenario.test.cjs
-python3 -m pip install playwright
-python3 -m playwright install chromium
-python3 tests/public_smoke.py
-```
-
-GitHub Actions bygget verifierar målstrukturen, beräkningstestet och webbläsarflöden i desktop- och mobilstorlek.
-En gren med namnet `kvalitetslyft-*` testas men publiceras inte. Endast `main` kan publiceras, efter godkända tester.
-Befintlig domäninställning behålls. Om en CNAME-fil finns i källan kopieras den.
-Ändra inte kundsidornas filnamn eller åtkomst utan ett separat beslut.
-
-## Nästa etapp
-
-Riktiga undersidesadresser, fullständig CSS-konsolidering, behovsstyrd laddning och fördjupad import-, export- och säkerhetstestning
-är separata utvecklingssteg, inte del av denna riskbegränsade ändring.
+Alla grenar med namnet `kvalitetslyft-*` testas utan att publiceras.
+Endast godkända byggen på `main` kan publiceras.
+Se `tests/README.md` för testkommandon och begränsningar.
+Den befintliga CSS-kaskaden och beräkningsmotorerna har avsiktligt bevarats för att begränsa förändringsrisken. Fortsatt konsolidering är en separat uppgift.
