@@ -163,18 +163,20 @@ with sync_playwright() as pw:
         expect(page).to_have_title("B2B-prospektering och affärsmatchning | FunktionLab")
         expect(page.locator(".fl-am-signal")).to_have_count(4)
         expect(page.locator(".fl-am-report-fields > div")).to_have_count(4)
+        expect(page.locator(".fl-am-report-email")).to_contain_text("energikartläggning och driftoptimering")
         expect(page.locator(".fl-am-questions details")).to_have_count(6)
         assert page.locator(".fl-am-signal-grid").evaluate("(e) => getComputedStyle(e).display") == "grid"
         page.locator("#fl-am-industry-image").scroll_into_view_if_needed()
-        for value, name in (
-            ("tech", "Teknikkonsulter"),
-            ("recruit", "Rekryteringsföretag"),
-            ("it", "IT-företag"),
-            ("service", "Serviceföretag"),
-            ("property", "Fastighetsrelaterade företag"),
+        for value, name, filename in (
+            ("tech", "Teknikkonsulter", "bransch-energi.webp"),
+            ("recruit", "Rekryteringsföretag", "affarsmatch-rekrytering.webp"),
+            ("it", "IT-företag", "affarsmatch-it.webp"),
+            ("service", "Serviceföretag", "bransch-stad.webp"),
+            ("property", "Fastighetsrelaterade företag", "bransch-fastighet.webp"),
         ):
             page.locator("#fl-am-industry-select").select_option(value)
             expect(page.locator("#fl-am-industry-name")).to_have_text(name)
+            expect(page.locator("#fl-am-industry-image")).to_have_attribute("src", "/assets/images/" + filename)
             page.wait_for_function(
                 "() => { const img = document.getElementById('fl-am-industry-image'); return img.complete && img.naturalWidth > 0; }",
                 timeout=8000,

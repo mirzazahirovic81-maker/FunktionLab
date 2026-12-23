@@ -5,11 +5,11 @@
   const image = document.getElementById('fl-am-industry-image');
   if (!selector || !name || !description || !image) return;
   const examples = {
-    tech: { name: 'Teknikkonsulter', description: 'Hitta företag med potentiella behov av teknisk specialistkompetens.', image: '/assets/images/bransch-energi.webp' },
-    recruit: { name: 'Rekryteringsföretag', description: 'Identifiera företag med aktuella rekryteringsbehov.', image: '/assets/images/funktionlab-huvudhero-foretagsmiljo.webp' },
-    it: { name: 'IT-företag', description: 'Identifiera verksamheter där tillväxt eller förändringar kan skapa behov av nya digitala lösningar.', image: '/assets/images/om-funktionlab-verktygslada-laptop.webp' },
-    service: { name: 'Serviceföretag', description: 'Hitta potentiella kunder i samband med etableringar och verksamhetsförändringar.', image: '/assets/images/bransch-vvs.webp' },
-    property: { name: 'Fastighetsrelaterade företag', description: 'Identifiera potentiella behov av installationer, underhåll och tekniska tjänster.', image: '/assets/images/bransch-fastighet.webp' }
+    tech: { name: 'Teknikkonsulter', description: 'Företag som förstärker sin tekniska organisation, planerar investeringar eller utvecklar produktionen kan behöva extern specialistkompetens inom exempelvis energi, installation eller projektering.', image: '/assets/images/bransch-energi.webp' },
+    recruit: { name: 'Rekryteringsföretag', description: 'Företag som annonserar efter kompetens inom de yrkesroller ni arbetar med kan vara relevanta att kontakta om rekryteringsstöd. Särskilt när de växer eller behöver tillsätta flera tjänster.', image: '/assets/images/affarsmatch-rekrytering.webp' },
+    it: { name: 'IT-företag', description: 'Företag som rekryterar IT-kompetens, etablerar nya kontor eller utvecklar sin digitala verksamhet kan behöva stöd inom IT-drift, systemintegration eller informationssäkerhet.', image: '/assets/images/affarsmatch-it.webp' },
+    service: { name: 'Serviceföretag', description: 'Nya etableringar, utökade lokaler eller verksamheter som växer kan skapa behov av exempelvis lokalvård, fastighetsservice eller andra återkommande servicetjänster.', image: '/assets/images/bransch-stad.webp' },
+    property: { name: 'Fastighetsrelaterade företag', description: 'Fastighetsägare som utvecklar sitt bestånd, rekryterar teknisk personal eller förändrar förvaltningen kan behöva hjälp med underhåll, installationer och energieffektivisering.', image: '/assets/images/bransch-fastighet.webp' }
   };
   function render() {
     const example = examples[selector.value];
