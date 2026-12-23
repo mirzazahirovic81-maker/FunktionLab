@@ -162,6 +162,7 @@ with sync_playwright() as pw:
         go("affarsmatch")
         expect(page).to_have_title("B2B-prospektering och affärsmatchning | FunktionLab")
         expect(page.locator(".fl-am-signal")).to_have_count(4)
+        expect(page.locator("#affarsmatch-demo .sd-result")).to_have_count(3)
         expect(page.locator(".fl-am-report-fields > div")).to_have_count(4)
         expect(page.locator(".fl-am-report-email")).to_contain_text("energikartläggning och driftoptimering")
         expect(page.locator(".fl-am-questions details")).to_have_count(6)
@@ -193,6 +194,9 @@ with sync_playwright() as pw:
         if width == 1440:
             page.get_by_role("button",name="▶ Starta interaktiv demo",exact=True).first.click()
             page.get_by_text("Demonstrationen är klar",exact=True).first.wait_for(state="visible",timeout=30000)
+            expect(page.locator("#affarsmatch-demo .sd-result:visible")).to_have_count(3)
+            expect(page.locator("#sd-status")).to_have_text("3 fiktiva kundförslag")
+            assert page.locator("#sd-progress-bar").evaluate("(e) => e.value === e.max && e.max === 8")
             go("foretag")
             page.get_by_role("button",name="Skicka förfrågan",exact=True).first.click()
             page.get_by_role("dialog").wait_for(state="visible")
