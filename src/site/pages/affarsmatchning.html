@@ -83,12 +83,44 @@
   </div>
   <p class="fl-am-note">Vilka signaler som används beror på ert erbjudande och vilka kunder ni söker.</p>
 </section>
+<article id="affarsmatch-page-hero" class="fl-affarsmatch-product fl-match-light" aria-labelledby="affarsmatch-method-title">
+  <div class="fl-match-method-layout">
+  <figure class="fl-match-radar-hero" aria-hidden="true">
+    <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".65"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><defs><clipPath id="fl-radar-clip-method" clipPathUnits="userSpaceOnUse"><circle cx="120" cy="120" r="100"/></clipPath></defs><g clip-path="url(#fl-radar-clip-method)"><g class="fl-radar-sweep" transform="rotate(0 120 120)"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".29"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2.4"/></g></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
+  </figure>
+  <div class="fl-match-intro">
+      <h2 id="affarsmatch-method-title">Så fungerar Affärsmatch</h2>
+      <ol class="fl-match-method">
+        <li><div><strong>Ni skickar en förfrågan</strong><p>Berätta vad ni erbjuder och vilka kunder ni söker.</p></div></li>
+        <li><div><strong>Marknadspotential och offert</strong><p>Ni får en första analys av efterfrågan och ett paket- och prisförslag utifrån matchningspotentialen.</p></div></li>
+        <li><div><strong>Bevakning och matchning</strong><p>När ni accepterat offerten söker vi löpande efter potentiella kunder som matchar ert erbjudande.</p></div></li>
+        <li><div><strong>Löpande kundförslag</strong><p>Ni får relevanta kundförslag och kontaktunderlag enligt överenskommet paket.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</article>
 <section class="fl-am-example fl-am-section" aria-labelledby="fl-am-example-title">
   <div class="fl-am-example-intro">
     <h2 id="fl-am-example-title">Från affärssignal till konkret kundförslag</h2>
-    <p>Varje kundförslag bygger på en konkret förändring hos ett företag. Vi bedömer vad förändringen kan innebära för företagets behov, matchar mot ert erbjudande och förbereder första kontakten.</p>
+    <p>En affärssignal kan visa var ett behov håller på att uppstå. Vi bedömer om ert erbjudande är relevant och tar fram ett kundförslag med motivering och underlag för första kontakt.</p>
   </div>
-  <article class="fl-am-report" aria-label="Fiktivt leveransexempel">
+  <div class="sd-demo" id="affarsmatch-demo">
+  <div class="sd-demo-heading">
+    <div>
+      <h3>Så hittar vi företag som matchar</h3>
+      <p>Se en simulerad sökning som leder fram till kundförslaget nedan.</p>
+    </div>
+    <button type="button" class="fl-inquiry-cta sd-start-inline" id="sd-play-inline" data-sd-start aria-controls="sd-workspace">▶ Visa sökprocessen</button>
+  </div>
+  <div id="sd-progress" class="sd-progress" hidden tabindex="-1">
+  <div class="sd-progress-heading">
+    <strong id="sd-progress-label" role="status" aria-live="polite">Demonstrationen startar</strong>
+    <span id="sd-progress-detail">Företag · Sökning · Resultat</span>
+  </div>
+  <progress id="sd-progress-bar" max="8" value="0" aria-label="Demonstrationens förlopp"></progress>
+</div>
+<div class="sd-grid" id="sd-workspace" hidden><div class="sd-panel"><span class="sd-kicker">01 / FÖRETAGET</span><h3>Företagets uppgifter</h3><label>Företagets namn<div class="sd-field" data-example="Demo Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder företaget?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vilka kunder söker företaget?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Starta demon ovan. De fiktiva uppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Möjliga kunder</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span><a class="fl-am-demo-report-link" href="#affarsmatch-leveransexempel">Visa hela kundförslaget <span aria-hidden="true">↓</span></a></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article></div></div></div></div>
+  <article id="affarsmatch-leveransexempel" class="fl-am-report" aria-label="Fiktivt leveransexempel" tabindex="-1">
     <header class="fl-am-report-header">
       <div class="fl-am-report-company">
         <span class="fl-am-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#fl-icon-building"/></svg></span>
@@ -157,38 +189,6 @@
     </footer>
   </article>
 </section>
-<article id="affarsmatch-page-hero" class="fl-affarsmatch-product fl-match-light" aria-labelledby="affarsmatch-method-title">
-  <div class="fl-match-method-layout">
-  <figure class="fl-match-radar-hero" aria-hidden="true">
-    <div class="am-radar"><svg viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false"><g stroke="#388f99" opacity=".65"><circle cx="120" cy="120" r="100"/><circle cx="120" cy="120" r="72"/><circle cx="120" cy="120" r="44"/><path d="M20 120h200M120 20v200"/></g><defs><clipPath id="fl-radar-clip-method" clipPathUnits="userSpaceOnUse"><circle cx="120" cy="120" r="100"/></clipPath></defs><g clip-path="url(#fl-radar-clip-method)"><g class="fl-radar-sweep" transform="rotate(0 120 120)"><path d="M120 120L120 20A100 100 0 0 1 220 120Z" fill="#33b8ae" opacity=".29"/><path d="M120 120H220" stroke="#148c8f" stroke-width="2.4"/></g></g><g fill="#168e90"><circle cx="120" cy="120" r="7"/><circle class="fl-radar-point" cx="93" cy="53" r="3"/><circle class="fl-radar-point" cx="147" cy="174" r="3"/><circle class="fl-radar-point" cx="170" cy="75" r="5"/><circle class="fl-radar-point" cx="65" cy="145" r="4"/><circle class="fl-radar-point" cx="184" cy="148" r="4"/></g></svg></div>
-  </figure>
-  <div class="fl-match-intro">
-      <h2 id="affarsmatch-method-title">Så fungerar Affärsmatch</h2>
-      <ol class="fl-match-method">
-        <li><div><strong>Ni skickar en förfrågan</strong><p>Berätta vad ni erbjuder och vilka kunder ni söker.</p></div></li>
-        <li><div><strong>Marknadspotential och offert</strong><p>Ni får en första analys av efterfrågan och ett paket- och prisförslag utifrån matchningspotentialen.</p></div></li>
-        <li><div><strong>Bevakning och matchning</strong><p>När ni accepterat offerten söker vi löpande efter potentiella kunder som matchar ert erbjudande.</p></div></li>
-        <li><div><strong>Löpande kundförslag</strong><p>Ni får relevanta kundförslag och kontaktunderlag enligt överenskommet paket.</p></div></li>
-      </ol>
-    </div>
-  </div>
-  <div class="sd-demo" id="affarsmatch-demo">
-  <div class="sd-demo-heading">
-    <div>
-      <h3>Se ett exempel på resultatet</h3>
-      <p>Prova vår interaktiva demo och se hur tre fiktiva kundförslag kan presenteras.</p>
-    </div>
-    <button type="button" class="fl-inquiry-cta sd-start-inline" id="sd-play-inline" data-sd-start aria-controls="sd-workspace">▶ Starta interaktiv demo</button>
-  </div>
-  <div id="sd-progress" class="sd-progress" hidden tabindex="-1">
-  <div class="sd-progress-heading">
-    <strong id="sd-progress-label" role="status" aria-live="polite">Demonstrationen startar</strong>
-    <span id="sd-progress-detail">Företag · Sökning · Resultat</span>
-  </div>
-  <progress id="sd-progress-bar" max="8" value="0" aria-label="Demonstrationens förlopp"></progress>
-</div>
-<div class="sd-grid" id="sd-workspace" hidden><div class="sd-panel"><span class="sd-kicker">01 / FÖRETAGET</span><h3>Företagets uppgifter</h3><label>Företagets namn<div class="sd-field" data-example="Demo Energi AB"><span></span></div></label><label>Verksamhet<div class="sd-field" data-example="Energikonsult inom fastigheter"><span></span></div></label><label>Vad erbjuder företaget?<div class="sd-field" data-example="Energikartläggning, energiuppföljning och driftoptimering"><span></span></div></label><label>Vilka kunder söker företaget?<div class="sd-field" data-example="Företag med behov av energieffektivisering i sina fastigheter"><span></span></div></label><div id="sd-scan" class="sd-scan">⌕ Skanna marknaden</div><p class="sd-note" id="sd-profile-note">Starta demon ovan. De fiktiva uppgifterna fylls i automatiskt.</p></div><div class="sd-transfer" aria-hidden="true"><span>→</span><i></i></div><div class="sd-panel" id="sd-result-panel"><span class="sd-kicker">02 / RESULTAT</span><h3>Möjliga kunder</h3><div id="sd-status">Starta demon för att se matchningarna</div><div class="sd-results"><article class="sd-result" hidden><span class="sd-num">01</span><div><h4>Nordhamn Fastigheter AB</h4><small>Fastighetsförvaltning</small><p>Söker uppföljning av energianvändning i sitt bestånd.</p><span class="sd-match">✓ Energiuppföljning</span></div></article><article class="sd-result" hidden><span class="sd-num">02</span><div><h4>Björkdal Lokaler AB</h4><small>Kommersiella lokaler</small><p>Planerar att minska driftkostnader i äldre lokaler.</p><span class="sd-match">✓ Driftoptimering</span></div></article><article class="sd-result" hidden><span class="sd-num">03</span><div><h4>Sundvik Industri AB</h4><small>Tillverkning</small><p>Vill kartlägga hög elanvändning i produktionslokaler.</p><span class="sd-match">✓ Energikartläggning</span></div></article></div></div></div></div>
-</article>
 <section class="fl-am-industry fl-am-section" aria-labelledby="fl-am-industry-title">
   <div class="fl-am-industry-copy">
     <h2 id="fl-am-industry-title">Hur kan Affärsmatch hjälpa ert företag?</h2>
