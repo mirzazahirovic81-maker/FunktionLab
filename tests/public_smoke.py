@@ -171,7 +171,7 @@ with sync_playwright() as pw:
             ("tech", "Teknikkonsulter", "bransch-energi.webp"),
             ("recruit", "Rekryteringsföretag", "affarsmatch-rekrytering.webp"),
             ("it", "IT-företag", "affarsmatch-it.webp"),
-            ("service", "Serviceföretag", "bransch-stad.webp"),
+            ("service", "Serviceföretag", "affarsmatch-service.webp"),
             ("property", "Fastighetsrelaterade företag", "bransch-fastighet.webp"),
         ):
             page.locator("#fl-am-industry-select").select_option(value)
