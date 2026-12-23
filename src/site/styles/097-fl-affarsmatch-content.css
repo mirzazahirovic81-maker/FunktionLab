@@ -459,6 +459,24 @@
 @media (max-width:900px) {
   #affarsmatch-section .fl-am-example-intro,
   #affarsmatch-section .fl-am-industry {grid-template-columns:minmax(0,1fr);}
+  /* Låt bilden själv bestämma höjden. En absolut positionerad bild kan
+     lämna grid-behållaren utan höjd i mobila webbläsare. */
+  #affarsmatch-section .fl-am-industry-media {
+    display:block;
+    height:auto;
+    min-height:0;
+    aspect-ratio:auto;
+  }
+  #affarsmatch-section .fl-am-industry-media img {
+    position:static;
+    inset:auto;
+    display:block;
+    width:100%;
+    max-width:none;
+    height:auto;
+    aspect-ratio:16/9;
+    object-fit:cover;
+  }
   #affarsmatch-section .fl-am-report-body {grid-template-columns:minmax(0,1fr);}
   #affarsmatch-section .fl-am-report-outreach {border-left:0;border-top:1px solid var(--am-new-line);}
 }
@@ -477,7 +495,7 @@
   #affarsmatch-section .fl-am-report-context {flex-basis:100%;max-width:none;}
   #affarsmatch-section .fl-am-report-note {padding:12px 14px;}
   #affarsmatch-section .fl-am-industry-panel {grid-template-columns:minmax(0,1fr);gap:13px;}
-  #affarsmatch-section .fl-am-industry-media {min-height:0;aspect-ratio:4/3;}
+  #affarsmatch-section .fl-am-industry-media img {aspect-ratio:4/3;}
   #affarsmatch-section .fl-am-industry-result {padding:2px 3px 5px;}
   #affarsmatch-section .fl-am-questions summary {padding-top:15px;padding-bottom:15px;}
   #affarsmatch-section .fl-am-questions details p {padding-right:10px;}

@@ -191,6 +191,19 @@ with sync_playwright() as pw:
                 "() => { const img = document.getElementById('fl-am-industry-image'); return img.complete && img.naturalWidth > 0; }",
                 timeout=8000,
             )
+            # A successfully decoded image may still have a collapsed layout box.
+            image = page.locator("#fl-am-industry-image")
+            expect(image).to_be_visible()
+            assert image.evaluate("""(img) => {
+                const picture = img.getBoundingClientRect();
+                const frame = img.parentElement.getBoundingClientRect();
+                return picture.width > 100 && picture.height > 60
+                    && frame.height >= picture.height - 1
+                    && picture.top >= frame.top - 1
+                    && picture.bottom <= frame.bottom + 1;
+            }"""), ("Affärsmatch industry image collapsed or clipped", width, value)
+            if width <= 900:
+                assert image.evaluate("(img) => getComputedStyle(img).position") == "static"
             assert page.locator(".fl-am-industry-panel").evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
         for question in page.locator(".fl-am-questions details").all():
             question.locator("summary").click()
