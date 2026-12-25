@@ -64,7 +64,7 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: missing.append(r.url) if r.url.startswith(BASE) and r.status >= 400 else None)
         page.context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
-        page.add_init_script("window.print = () => {};")
+        page.add_init_script("window.__flPrintCalls = 0; window.print = () => { window.__flPrintCalls++; };")
         def go(route):
             page.goto(BASE.rstrip("/") + BY_ID[route].path, wait_until="load")
             assert page.url == BASE.rstrip("/") + BY_ID[route].path
@@ -248,11 +248,17 @@ with sync_playwright() as pw:
         for field,value in {"inv-1-cost":"200000","inv-1-saving":"10000","inv-1-annual":"11000",
                             "inv-1-residual":"0","inv-1-life":"0","inv-1-replacement":"0"}.items():
             section.locator("#"+field).fill(value)
+        def print_investment_report():
+            button=section.get_by_role("button", name="Skriv ut / spara som PDF", exact=True)
+            expect(button).to_be_visible()
+            count=page.evaluate("window.__flPrintCalls")
+            button.click()
+            assert page.evaluate("window.__flPrintCalls") == count + 1
         def verify_pdf(label, all_negative):
             report_rows=section.locator("#inv-result-rows tr").all()
             screen=[[clean(td.inner_text()).replace(" kr","").replace(" år","") for td in r.locator("td").all()] for r in report_rows]
             recommendation=clean(section.locator("#inv-recommendation").inner_text())
-            section.locator("#inv-print").click()
+            print_investment_report()
             page.emulate_media(media="print")
             report=page.locator("#fl-native-report")
             expect(report).to_be_visible()
@@ -296,7 +302,7 @@ with sync_playwright() as pw:
             section.locator("#inv-paste").fill("\n".join(rows))
             section.locator("#inv-import-paste").click()
             expect(section.locator("#inv-result-rows tr")).to_have_count(30)
-            section.locator("#inv-print").click()
+            print_investment_report()
             pdf=page.pdf(prefer_css_page_size=True,print_background=True)
             texts=[clean(p.extract_text() or "") for p in PdfReader(io.BytesIO(pdf)).pages]
             assert len(texts)>1 and all(len(t)>60 for t in texts), texts
@@ -310,6 +316,10 @@ with sync_playwright() as pw:
             page.evaluate("window.dispatchEvent(new Event('afterprint'))")
         section.locator("#inv-years").fill("0")
         assert section.locator("#inv-error").inner_text().strip()
+        count=page.evaluate("window.__flPrintCalls")
+        section.get_by_role("button", name="Skriv ut / spara som PDF", exact=True).click()
+        expect(section.locator(".fl-export-panel [role=status]")).to_have_text("Korrigera uppgifterna innan export.")
+        assert page.evaluate("window.__flPrintCalls") == count
         if width == 1440:
             # Exercise actual user-file import in the independently loaded tools.
             hourly = [["DatumTid","Energi_kWh"]] + [[f"2026-01-01 {i:02}:00",i+1] for i in range(24)]

@@ -87,6 +87,26 @@ settings('inv-years',0);
 const before=prints;inv.node('inv-print').events.click();assert.equal(prints,before);
 console.log('PASS: verklig investeringsberäkning, PDF-markup, indata, rekommendation, negativa och positiva NPV, reinvestering samt ogiltiga värden.');
 
+// Exercise the real public export panel's PDF action (not only the hidden native button).
+const element=()=>({children:[],style:{},textContent:'',append(...els){this.children.push(...els)},setAttribute(){}});
+const nativePrint=inv.node('inv-print');nativePrint.click=()=>nativePrint.events.click();
+const shadow={querySelector:s=>s==='#inv-print'?nativePrint:null,querySelectorAll:()=>[]};
+let panel;
+const investSection={querySelector:s=>s==='.fl-native-workspace'?{shadowRoot:shadow}:null,insertBefore:p=>panel=p};
+const publicDocument={readyState:'complete',getElementById:id=>id==='invest-view'?investSection:null,createElement:element};
+vm.runInNewContext(source('assets/export.js'),{document:publicDocument});
+const publicPrint=panel.children.find(b=>b.textContent==='Skriv ut / spara som PDF');
+assert.ok(publicPrint,'Den publika PDF-knappen ska öppna investeringsrapporten.');
+assert.equal(nativePrint.style.display,'none');
+settings('inv-years',10);
+let printCount=prints;publicPrint.onclick();
+assert.equal(prints,printCount+1);
+assert.match(norm(inv.node('fl-report').innerHTML),/fl-invest-table/);
+settings('inv-years',0);printCount=prints;publicPrint.onclick();
+assert.equal(prints,printCount);
+assert.equal(panel.children.at(-1).textContent,'Korrigera uppgifterna innan export.');
+console.log('PASS: den synliga PDF-knappen använder investeringsrapporten och blockerar ogiltiga indata.');
+
 const link='<a class="fl-form-privacy-link" href="/informationshantering/" target="_blank" rel="noopener">Informationshantering</a>';
 const contact=source('src/site/pages/kontakt.html'),templates=source('src/site/components/inquiry-dialog.html');
 assert.equal(contact.split(link).length-1,1);
