@@ -158,11 +158,23 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.equal(peak.node('peak-results').hidden,true);
   settings('inv-years',10);
   inv.window.flPeriodReadXlsx=async()=>({rows:[['Namn','Investering','Årlig besparing'],['Excel A; test',100000,25000],['Excel B',200000,1000]]});
-  await inv.node('inv-file').events.change({target:input});
+  // A non-composed change event from a Shadow DOM can lose its target
+  // as soon as synchronous dispatch finishes, before the file read resolves.
+  const event={target:input};
+  input.value='test.xlsx';
+  const pending=inv.node('inv-file').events.change(event);
+  event.target=null;
+  await pending;
+  assert.equal(input.value,'');
   assert.equal(inv.node('inv-import-error').textContent,'');
   assert.match(inv.node('inv-result-rows').innerHTML,/Excel A; test/);
   inv.window.flPeriodReadXlsx=async()=>({rows:[['Namn','Fel rubrik'],['Ogiltig',10]]});
-  await inv.node('inv-file').events.change({target:input});
+  const invalidEvent={target:input};
+  input.value='invalid.xlsx';
+  const invalidPending=inv.node('inv-file').events.change(invalidEvent);
+  invalidEvent.target=null;
+  await invalidPending;
+  assert.equal(input.value,'');
   assert.match(inv.node('inv-import-error').textContent,/Rubrikerna/);
   assert.match(inv.node('inv-result-rows').innerHTML,/Excel A; test/);
   console.log('PASS: Excel-import med båda datumsystemen, minutprecision och investeringsmallens validering.');

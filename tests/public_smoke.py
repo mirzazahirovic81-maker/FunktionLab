@@ -38,7 +38,15 @@ def xlsx(rows, date1904=False):
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
-server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT / "dist")))
+class QuietServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # Navigation may cancel an in-flight local asset download. Only ignore
+        # the resulting client disconnect, not HTTP failures or browser errors.
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
+
+server = QuietServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT / "dist")))
 Thread(target=server.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{server.server_port}/"
 VIEWS = {
@@ -63,7 +71,11 @@ with sync_playwright() as pw:
     for width in (1440,390):
         page = browser.new_page(viewport={"width":width,"height":844})
         errors, missing = [], []
-        page.on("pageerror", lambda e: errors.append(str(e)))
+        def record_page_error(error):
+            detail = f"{page.url}: {getattr(error, 'stack', None) or str(error)}"
+            errors.append(detail)
+            print("BROWSER ERROR:", detail, flush=True)
+        page.on("pageerror", record_page_error)
         page.on("response", lambda r: missing.append(r.url) if r.url.startswith(BASE) and r.status >= 400 else None)
         page.context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
         page.add_init_script("window.__flPrintCalls = 0; window.print = () => { window.__flPrintCalls++; };")
