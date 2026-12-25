@@ -1,5 +1,6 @@
 """Static acceptance checks for the exact published artifact."""
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -83,6 +84,23 @@ for name, anchor in REDIRECTS.items():
     content = (DIST / name).read_text(encoding="utf-8")
     assert "noindex,follow" in content and "url="+BY_ID[anchor[1:]].path in content, name
 
+# Empty input guidance must survive the public build in all twelve isolated tools.
+empty_guidance = {
+    "peak": "Ladda upp en Excel- eller CSV-fil, klistra in mätdata först eller testa med exempeldata.",
+    "savings": "Ladda upp en Excel- eller CSV-fil eller testa med exempeldata.",
+    "period": "Ladda upp en Excel- eller CSV-fil eller testa med exempeldata.",
+    "anomaly": "Ladda upp en Excel- eller CSV-fil eller testa med exempeldata.",
+    "chart": "Ladda upp en Excel- eller CSV-fil, klistra in data eller testa med exempeldata.",
+    "forandringar": "Klistra in båda texterna, ladda upp två textfiler eller testa med exempeldata.",
+    "scenario": "Komplettera underlaget eller testa med exempeldata.",
+    "invest": "Komplettera investeringsalternativen eller testa med exempeldata.",
+    "aterbruk": "Fyll i uppgifter för varje alternativ eller testa med exempeldata.",
+    "offert": "Fyll i offertuppgifter manuellt, ladda upp en Excel- eller CSV-fil eller testa med exempeldata.",
+    "energy": "Lägg till åtgärder från banken, skapa egna åtgärder eller testa med exempeldata.",
+    "workflow": "Lägg till arbetssteg eller testa med exempeldata.",
+}
+assert set(empty_guidance) == {tool.id for tool in TOOLS}
+
 titles, descriptions = set(), set()
 pattern = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
 for page in PAGES:
@@ -106,6 +124,12 @@ for page in PAGES:
         elif m[2].strip() and not re.search(r"\bsrc\s*=", m[1], re.I):
             actual.append(m[2])
     assert expected == actual, ("JS order/content changed",page.id)
+    if page.id in empty_guidance:
+        assert empty_guidance[page.id] in unescape(public) + "\n".join(actual), page.id
+    if page.id in {"peak","invest","offert","savings","period","anomaly","chart"}:
+        assert "window.flPeriodReadXlsx=readXlsx" in "\n".join(actual), page.id
+        assert "Ladda upp en Excel- eller CSV-fil" in unescape(public) + "\n".join(actual), page.id
+
     # Visual motion must be included on every page with a wave overlay.
     has_wave = bool(re.search(r'\bdata-fl-wave="[^"]+"', public))
     has_wave_runtime = any("One visible photograph at a time" in script for script in actual)
@@ -186,6 +210,8 @@ for key, selector in (("om", ".fl-about-vision::after"), ("resurser", ".fl-resou
     sheets = re.findall(r'<link rel="stylesheet" href="(/assets/generated/css/[^"]+)">', markup)
     css = "\n".join((DIST/path.lstrip("/")).read_text(encoding="utf-8") for path in sheets)
     assert any("logo-symbol.webp" in m for m in re.findall(re.escape(selector)+r"\s*\{([^}]*)", css))
+about_markup = (DIST/BY_ID["om"].output).read_text(encoding="utf-8")
+assert about_markup.index('class="fl-editorial-lead fl-founder"') < about_markup.index('class="fl-about-vision"') < about_markup.index('class="fl-about-contact"')
 assert (DIST/"assets/images/logo-symbol.webp").is_file()
 catalog = documents[DIST/BY_ID["verktyg"].output]
 assert all(t.path in catalog.refs for t in TOOLS)

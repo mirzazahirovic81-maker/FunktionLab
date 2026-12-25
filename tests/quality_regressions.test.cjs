@@ -71,10 +71,22 @@ assert.match(html,/10 år/);
 assert.match(html,/5 %/);
 assert.match(html,/<img src="\/assets\/images\/logo.png"/);
 assert.equal((html.match(/<table class="fl-invest-table">/g)||[]).length,3);
+const graph=()=>norm(inv.node('inv-flow-chart').innerHTML);
+assert.match(graph(),/Ack\. kassaflöde \(tkr\)/);
+assert.match(graph(),/Kalkylår/);
+assert.match(graph(),/id="inv-flow-year" type="range" min="0" max="10" step="1" value="10"/);
+assert.match(graph(),/data-flow-value="0">150 000 kr/);
+assert.match(graph(),/data-flow-value="1">−210 000 kr/);
+assert.match(graph(),/Första år med minst 0 kr: År 4/);
+assert.match(graph(),/Första år med minst 0 kr: Ej inom kalkylperioden/);
+assert.equal((graph().match(/class="inv-flow-series"/g)||[]).length,2);
+assert.doesNotMatch(graph(),/NaN|Infinity/);
 field(0,'cost',1000000);html=report();
 assert.match(html,/Samtliga alternativ har negativt nettonuvärde/);
 assert.equal((html.match(/fl-invest-negative">/g)||[]).length,2);
 assert.doesNotMatch(html,/fl-invest-positive">/);
+assert.doesNotMatch(graph(),/NaN|Infinity/);
+assert.equal((graph().match(/Första år med minst 0 kr: Ej inom kalkylperioden/g)||[]).length,2);
 settings('inv-years',4);settings('inv-rate',0);settings('inv-energy-change',20);
 for(const [key,value] of Object.entries({cost:1000,saving:100,annual:10,residual:100,life:2,replacement:50}))field(0,key,value);
 html=report();
@@ -83,6 +95,14 @@ assert.match(html,/20 %/);
 assert.match(html,/<td class="fl-invest-number ">110<\/td>/);
 assert.match(html,/<td class="fl-invest-number ">50<\/td>/);
 assert.match(html,/<td class="fl-invest-number ">−510<\/td>/);
+assert.match(graph(),/data-flow-value="0">−510 kr/);
+// Zero costs, savings and residuals exercise the non-degenerate all-zero chart scale.
+for(let i=0;i<2;i++)for(const key of ['cost','saving','annual','residual','life','replacement'])field(i,key,0);
+assert.doesNotMatch(graph(),/NaN|Infinity/);
+assert.equal((graph().match(/Första år med minst 0 kr: År 0 \(start\)/g)||[]).length,2);
+assert.match(graph(),/Ack\. kassaflöde \(kr\)/);
+assert.match(graph(),/data-flow-value="0">0 kr/);
+console.log('PASS: kassaflödesdiagrammets axlar, årsvärden, nollpassage, reinvestering och nollvärden.');
 settings('inv-years',0);
 const before=prints;inv.node('inv-print').events.click();assert.equal(prints,before);
 console.log('PASS: verklig investeringsberäkning, PDF-markup, indata, rekommendation, negativa och positiva NPV, reinvestering samt ogiltiga värden.');
@@ -116,3 +136,34 @@ for(const template of templates.matchAll(/<template id="([^"]+)">([\s\S]*?)<\/te
   assert.match(template[2],/<div class="fl-inquiry-submit">[\s\S]*?Informationshantering<\/a><\/p>\s*<button class="fl-contact-send" type="submit">/);
 }
 console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogmallar; knappar kvar.');
+
+// Excel import handlers: reuse the calculated output and preserve validation.
+(async()=>{
+  const peak=harness({'peak-interval':'15','peak-count':'10'});
+  peak.node('peak-results').scrollIntoView=()=>{};
+  vm.runInContext(source('verktyg/peak/logic.js'),peak.context);
+  const input={files:[{name:'mätdata.xlsx',size:500}],value:''};
+  for(const date1904 of [false,true]){
+    const serial=(Date.UTC(2026,0,1)-Date.UTC(date1904?1904:1899,date1904?0:11,date1904?1:30))/86400000;
+    peak.window.flPeriodReadXlsx=async()=>({date1904,rows:[['DatumTid','Effekt_kW'],[serial,'17,5'],[serial+15/1440,42]]});
+    await peak.node('peak-file').onchange({target:input});
+    assert.equal(peak.node('peak-error').textContent,'');
+    assert.match(peak.node('peak-paste').value,/2026-01-01 00:15\t42/);
+    assert.match(peak.node('peak-summary').innerHTML,/42 kW/);
+    assert.equal(peak.node('peak-results').hidden,false);
+  }
+  peak.window.flPeriodReadXlsx=async()=>({date1904:false,rows:[['DatumTid','Effekt_kW'],[46023.123456,10],[46024,20]]});
+  await peak.node('peak-file').onchange({target:input});
+  assert.match(peak.node('peak-error').textContent,/hela minuter/);
+  assert.equal(peak.node('peak-results').hidden,true);
+  settings('inv-years',10);
+  inv.window.flPeriodReadXlsx=async()=>({rows:[['Namn','Investering','Årlig besparing'],['Excel A; test',100000,25000],['Excel B',200000,1000]]});
+  await inv.node('inv-file').events.change({target:input});
+  assert.equal(inv.node('inv-import-error').textContent,'');
+  assert.match(inv.node('inv-result-rows').innerHTML,/Excel A; test/);
+  inv.window.flPeriodReadXlsx=async()=>({rows:[['Namn','Fel rubrik'],['Ogiltig',10]]});
+  await inv.node('inv-file').events.change({target:input});
+  assert.match(inv.node('inv-import-error').textContent,/Rubrikerna/);
+  assert.match(inv.node('inv-result-rows').innerHTML,/Excel A; test/);
+  console.log('PASS: Excel-import med båda datumsystemen, minutprecision och investeringsmallens validering.');
+})().catch(err=>{console.error(err);process.exitCode=1;});

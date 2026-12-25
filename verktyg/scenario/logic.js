@@ -255,7 +255,7 @@
     $('sc-analysis').hidden=!current;
     if(!current){
       $('sc-error').textContent='Fyll i giltiga värden för nuläget och de alternativ som visas. Jämförelseperioden ska vara 1–30 hela år.';
-      $('sc-summary').textContent='Resultatet visas när underlaget är komplett.';
+      $('sc-summary').textContent='Komplettera underlaget eller testa med exempeldata.';
       $('sc-result-note').textContent='';$('sc-sensitivity-note').textContent='';
       outputs.forEach(id=>$(id).innerHTML='');$('sc-print-report').innerHTML='';report='';workbook=[];return;
     }

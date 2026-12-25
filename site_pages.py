@@ -82,7 +82,7 @@ SCRIPT_PAGES = {
 }
 CONTACT_PAGES = SCRIPT_PAGES["006-fl-inquiry-dialog-js.js"]
 MOTION_PAGES = {"hem", "affarsmatch", "effektiviseringsanalys", "verktyg", "foretag", "forslag"}
-XLSX_PAGES = {"savings", "period", "anomaly", "chart"}
+XLSX_PAGES = {"savings", "period", "anomaly", "chart", "peak", "invest", "offert"}
 
 def esc(value):
     return html.escape(str(value), quote=True)

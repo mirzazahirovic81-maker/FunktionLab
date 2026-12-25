@@ -183,70 +183,41 @@
   #fl-contact-overlay .fl-contact-send {width:100%;flex:1 1 100%}
 }
 
-/* Visionen: en egen redaktionell sektion på Om FunktionLab. */
+/* Visionen: kompakt, redaktionell ruta efter grundarpresentationen. */
 #about-section > .fl-about-vision {
   position:relative;isolation:isolate;overflow:hidden;
   box-sizing:border-box;min-width:0;width:100%;margin:0;
-  padding:clamp(25px,4.2vw,58px);border:1px solid #28546a;border-radius:20px;
-  color:#e3edf2;
-  background:
-    radial-gradient(ellipse at 0% 8%,#20647760 0%,transparent 54%),
-    radial-gradient(ellipse at 95% 100%,#1b577c70 0%,transparent 54%),
-    linear-gradient(132deg,#102c40 0%,#102638 57%,#123b51 100%);
-  box-shadow:0 12px 30px #15344812;
-}
-#about-section > .fl-about-vision::before {
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  top:0;left:clamp(25px,4.2vw,58px);width:min(44%,280px);height:2px;
-  background:linear-gradient(90deg,#61d9d4,#75beed,transparent);
-  box-shadow:0 0 15px #60d9d466;
+  padding:clamp(18px,2.1vw,26px);border:1px solid #d5e5e8;border-radius:14px;
+  color:#153448;background:#f5f9fa;box-shadow:none;
 }
 #about-section > .fl-about-vision::after {
   content:"";position:absolute;z-index:-1;pointer-events:none;
-  right:clamp(12px,3.6vw,42px);top:clamp(16px,3vw,40px);bottom:auto;
-  width:clamp(190px,29%,330px);aspect-ratio:470 / 660;
+  right:clamp(12px,2.5vw,28px);top:14px;bottom:auto;
+  width:clamp(95px,13%,150px);aspect-ratio:470 / 660;
   background:url("/assets/images/logo-symbol.webp") center / contain no-repeat;
-  opacity:.13;
+  opacity:.045;
 }
-@media(max-width:700px) {
-  #about-section > .fl-about-vision::after {
-    right:10px;top:auto;bottom:12px;width:172px;opacity:.09;
-  }
-}
-#about-section .fl-vision-layout {
-  display:flex;flex-wrap:wrap;align-items:flex-start;
-  gap:clamp(24px,4.2vw,60px);min-width:0;
-}
+#about-section .fl-vision-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 #about-section #fl-about-vision-title {
-  flex:1 1 260px;min-width:0;max-width:16ch;margin:0;
-  color:#f4fafc;font-size:clamp(27px,3.8vw,46px);
-  font-weight:750;line-height:1.13;letter-spacing:-.043em;
-  text-wrap:balance;overflow-wrap:break-word;
+  min-width:0;max-width:100%;margin:0;
+  color:#153448;font-size:clamp(19px,2.1vw,24px);
+  font-weight:750;line-height:1.28;letter-spacing:-.02em;overflow-wrap:break-word;
 }
-#about-section #fl-about-vision-title span {color:#8ce4df}
-#about-section .fl-vision-copy {flex:1.45 1 330px;min-width:0}
+#about-section #fl-about-vision-title span {color:#24656b}
+#about-section .fl-vision-copy {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;min-width:0}
 #about-section .fl-vision-copy p {
-  color:#d5e5ee;font-size:clamp(15px,1.3vw,18px);
-  line-height:1.7;margin:0 0 17px;max-width:72ch;
+  color:#456174;font-size:15px;line-height:1.6;margin:0;max-width:76ch;min-width:0;
 }
-#about-section .fl-vision-copy p:last-child {margin:0}
 #about-section > .fl-about-vision .fl-vision-principle {
-  position:relative;min-width:0;max-width:none;
-  color:#edf9fb;font-size:clamp(16px,1.7vw,21px);line-height:1.55;font-weight:600;
-  margin:clamp(24px,3.6vw,42px) 0 0;padding:clamp(18px,2.4vw,27px) 0 0 18px;
-  border-top:1px solid #a4e7f32c;
+  min-width:0;max-width:none;color:#365666;font-size:14px;line-height:1.6;font-weight:600;
+  margin:14px 0 0;padding:0 0 0 11px;border-left:2px solid #a6c8cc;
 }
-#about-section .fl-vision-principle::before {
-  content:"";position:absolute;left:0;top:clamp(18px,2.4vw,27px);bottom:0;
-  width:3px;border-radius:4px;background:linear-gradient(#8ce4df,#61a8eb);
+@media(max-width:900px) {
+  #about-section .fl-vision-copy {grid-template-columns:minmax(0,1fr);gap:10px}
 }
-@media(max-width:700px) {
-  #about-section > .fl-about-vision {padding:24px;border-radius:17px}
-  #about-section .fl-vision-layout {flex-direction:column;gap:19px}
-  #about-section #fl-about-vision-title {flex:auto;max-width:22ch;font-size:clamp(27px,6.5vw,36px)}
-  #about-section .fl-vision-copy {flex:auto}
-  #about-section .fl-vision-copy p {font-size:15px;line-height:1.65;margin-bottom:14px}
-  #about-section > .fl-about-vision .fl-vision-principle {font-size:16px;line-height:1.55}
+@media(max-width:600px) {
+  #about-section > .fl-about-vision {padding:18px;border-radius:14px}
+  #about-section > .fl-about-vision::after {right:10px;top:auto;bottom:12px;width:95px;opacity:.035}
 }
 
 /* Privacy information is reachable without losing a drafted inquiry. */

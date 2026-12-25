@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from site_pages import BY_ID, LEGACY_HASHES
 
-def xlsx(rows):
+def xlsx(rows, date1904=False):
     """Minimal stored XLSX fixture, without external libraries."""
     sheet = []
     for i, row in enumerate(rows,1):
@@ -31,6 +31,8 @@ def xlsx(rows):
     data = io.BytesIO()
     with zipfile.ZipFile(data,"w",compression=zipfile.ZIP_STORED) as z:
         z.writestr("xl/worksheets/sheet1.xml",'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+"".join(sheet)+"</sheetData></worksheet>")
+        if date1904:
+            z.writestr("xl/workbook.xml", '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><workbookPr date1904="1"/><sheets><sheet name="Blad1" sheetId="1"/></sheets></workbook>')
     return data.getvalue()
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -130,6 +132,24 @@ with sync_playwright() as pw:
                     return getComputedStyle(el).display === 'block' &&
                         Math.abs(copy.getBoundingClientRect().width - el.clientWidth) < 2;
                 }"""), "About hero must not reserve an empty image column"
+                vision = page.locator("#about-section > .fl-about-vision")
+                expect(vision).to_be_visible()
+                assert vision.evaluate("""el => {
+                    const title=el.querySelector('#fl-about-vision-title');
+                    const paragraphs=[...el.querySelectorAll('.fl-vision-copy p')];
+                    const r=paragraphs.map(p=>p.getBoundingClientRect());
+                    return el.previousElementSibling.classList.contains('fl-founder') &&
+                        el.nextElementSibling.classList.contains('fl-about-contact') &&
+                        parseFloat(getComputedStyle(el).paddingTop)<=26 &&
+                        parseFloat(getComputedStyle(title).fontSize)<=24 &&
+                        r.length===2 && r.every(x=>x.width>0 && x.height>0) &&
+                        (innerWidth<=900 ? r[1].top>=r[0].bottom-1 : r[1].left>=r[0].right-1) &&
+                        el.scrollWidth<=el.clientWidth+1;
+                }"""), "Visionen ska vara kompakt och ligga efter grundaren"
+                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                if visual_dir:
+                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                    vision.screenshot(path=str(dest/f"om-vision-{width}px.png"), animations="disabled")
             if route == "effektiviseringsanalys":
                 # Keep the existing wizard and contact block independent of the editorial section.
                 expect(page.locator("#fl-eff-question-form")).to_be_visible()
@@ -226,8 +246,36 @@ with sync_playwright() as pw:
             go(route)
             section=page.locator("#"+route+"-view")
             section.wait_for(state="visible")
-            # Visible example workflow is common to all twelve tools.
+            # All twelve tools: the actual empty-input path must explain how to
+            # recover, including the visible common example button.
+            empty_paths = {
+                "peak": ("peak-analyze", "peak-error", "Ladda upp en Excel- eller CSV-fil, klistra in mätdata först eller testa med exempeldata."),
+                "savings": ("fls-run", "fls-error", "Ladda upp en Excel- eller CSV-fil eller testa med exempeldata."),
+                "period": ("flp-run", "flp-error", "Ladda upp en Excel- eller CSV-fil eller testa med exempeldata."),
+                "anomaly": ("fla-run", "fla-error", "Ladda upp en Excel- eller CSV-fil eller testa med exempeldata."),
+                "chart": ("flchart-use-paste", "flchart-error", "Ladda upp en Excel- eller CSV-fil, klistra in data eller testa med exempeldata."),
+                "forandringar": ("fd-clear", "fd-status", "Klistra in båda texterna, ladda upp två textfiler eller testa med exempeldata."),
+                "scenario": ("sc-reset", "sc-summary", "Komplettera underlaget eller testa med exempeldata."),
+                "invest": ("inv-clear", "inv-recommendation", "Komplettera investeringsalternativen eller testa med exempeldata."),
+                "aterbruk": ("clear", "mode", "Fyll i uppgifter för varje alternativ eller testa med exempeldata."),
+                "offert": ("clearOffers", "offerMode", "Fyll i offertuppgifter manuellt, ladda upp en Excel- eller CSV-fil eller testa med exempeldata."),
+                "energy": ("ea-clear", "ea-actions", "Lägg till åtgärder från banken, skapa egna åtgärder eller testa med exempeldata."),
+                "workflow": (None, "wf-status", "Lägg till arbetssteg eller testa med exempeldata."),
+            }
+            trigger, status_id, message = empty_paths[route]
+            if route == "chart":
+                section.locator("#flchart-paste").fill("")
+            if route == "workflow":
+                delete = section.locator(".wf-delete")
+                while delete.count():
+                    delete.last.click()
+            else:
+                section.locator("#"+trigger).click()
+            status=section.locator("#"+status_id)
+            expect(status).to_have_text(message)
+            expect(status).to_be_visible()
             section.get_by_role("button",name="Testa med exempeldata",exact=True).first.click()
+            expect(status).not_to_contain_text(message)
             # Existing tool-specific smoke checks; no external forms or exports.
             for bid in buttons:
                 element=section.locator("#"+bid)
@@ -248,6 +296,25 @@ with sync_playwright() as pw:
         for field,value in {"inv-1-cost":"200000","inv-1-saving":"10000","inv-1-annual":"11000",
                             "inv-1-residual":"0","inv-1-life":"0","inv-1-replacement":"0"}.items():
             section.locator("#"+field).fill(value)
+        chart=section.locator("#inv-flow-chart")
+        expect(chart.locator(".inv-flow-svg")).to_be_visible()
+        expect(chart.locator(".inv-flow-series")).to_have_count(2)
+        expect(chart.locator("#inv-flow-year")).to_have_value("10")
+        expect(chart.locator(".inv-flow-svg")).to_contain_text("Ack. kassaflöde (tkr)")
+        expect(chart.locator(".inv-flow-details").first).to_contain_text("Första år med minst 0 kr: År 4")
+        expect(chart.locator(".inv-flow-details").last).to_contain_text("Ej inom kalkylperioden")
+        slider=chart.locator("#inv-flow-year")
+        slider.fill("4")
+        expect(chart.locator("[data-flow-year-label]")).to_have_text("År 4")
+        expect(chart.locator('[data-flow-value="0"]')).to_have_text("0 kr")
+        assert clean(chart.locator('[data-flow-value="1"]').inner_text())=="-204 000 kr"
+        assert chart.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), ("Chart overflow", width)
+        slider.fill("10")
+        assert clean(chart.locator('[data-flow-value="0"]').inner_text())=="150 000 kr"
+        visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+        if visual_dir:
+            dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+            chart.screenshot(path=str(dest/f"investeringsdiagram-{width}px.png"), animations="disabled")
         def print_investment_report():
             button=section.get_by_role("button", name="Skriv ut / spara som PDF", exact=True)
             expect(button).to_be_visible()
@@ -350,9 +417,41 @@ with sync_playwright() as pw:
             go("peak")
             upload("peak-file","test.csv","DatumTid;Effekt_kW\n2026-01-01 00:00;10\n2026-01-01 01:00;30")
             expect(page.locator("#peak-summary")).to_contain_text("30")
+            def upload_excel(id, rows, date1904=False):
+                page.locator("#"+id).set_input_files({
+                    "name":"test.xlsx", "mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "buffer":xlsx(rows,date1904)})
+            # Numeric Excel timestamps in both supported workbook date systems.
+            from datetime import date
+            for date1904 in (False,True):
+                serial=(date(2026,1,1)-date(1904,1,1) if date1904 else date(2026,1,1)-date(1899,12,30)).days
+                upload_excel("peak-file", [["DatumTid","Effekt_kW"],[serial,17],[serial+15/1440,42 if date1904 else 41]],date1904)
+                expect(page.locator("#peak-summary")).to_contain_text("42 kW" if date1904 else "41 kW")
+                expect(page.locator("#peak-rows")).to_contain_text("2026-01-01 00:15")
+                expect(page.locator("#peak-error")).to_have_text("")
+            # The same public investment parser must handle Excel grids without
+            # silently changing semicolons in names or replacing a valid table on error.
+            go("invest")
+            section=page.locator("#invest-view")
+            section.locator("details").filter(has=page.locator("#inv-paste")).locator("summary").click()
+            upload_excel("inv-file",[["Namn","Investering","Årlig besparing"],["Excel A; test",100000,25000],["Excel B",200000,1000]])
+            expect(section.locator("#inv-result-rows")).to_contain_text("Excel A; test")
+            expect(section.locator("#inv-result-rows tr")).to_have_count(2)
+            expect(section.locator("#inv-import-error")).to_have_text("")
+            upload_excel("inv-file",[["Namn","Fel rubrik"],["Ogiltig",10]])
+            expect(section.locator("#inv-import-error")).not_to_have_text("")
+            expect(section.locator("#inv-result-rows")).to_contain_text("Excel A; test")
             go("offert")
             upload("offerCsv","offers.csv","product;volume;supplier;list;discount;freight;fees;lead;quality;payment;warranty;minimum;current\nFilter;100;A;50;0;0;0;5;4;30;12;1;1\nFilter;100;B;45;0;0;0;5;4;30;12;1;0")
             expect(page.locator("#offerCsvStatus")).to_contain_text("2 offertrader")
+            page.locator("#offert-view #run").evaluate("(e)=>e.click()")
+            expect(page.locator("#offert-view #result")).to_be_visible()
+            upload_excel("offerCsv",[
+                ["product","volume","supplier","list","discount","freight","fees","lead","quality","payment","warranty","minimum","current"],
+                ["Testprodukt",100,"Leverantör X",50,0,0,0,5,4,30,12,1,1],
+                ["Testprodukt",100,"Leverantör Y",45,0,0,0,5,4,30,12,1,0]])
+            expect(page.locator("#offert-view #offerMode")).to_have_text("Eget importerat underlag.")
+            expect(page.locator("#offert-view #offers tr").first.locator('input[data-key="supplier"]')).to_have_value("Leverantör X")
             page.locator("#offert-view #run").evaluate("(e)=>e.click()")
             expect(page.locator("#offert-view #result")).to_be_visible()
         # The two public demonstrations use local, fictitious prices; no form is sent.

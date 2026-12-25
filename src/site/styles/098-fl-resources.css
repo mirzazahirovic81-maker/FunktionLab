@@ -16,8 +16,8 @@
 .fl-resource-promo > a {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#176d78;font-size:15px;font-weight:700}
 .fl-resource-promo > a:hover {text-decoration:underline;text-underline-offset:3px}
 #about-section .fl-about-vision .fl-vision-resource-link {
-  display:inline-flex;align-items:center;gap:8px;margin:17px 0 0;min-height:44px;
-  color:#9ce7e1;font-size:15px;font-weight:650;line-height:1.5;
+  display:inline-flex;align-items:center;gap:8px;margin:6px 0 0;min-height:44px;
+  color:#176d78;font-size:14px;font-weight:650;line-height:1.5;
 }
 #about-section .fl-about-vision .fl-vision-resource-link:hover {text-decoration:underline;text-underline-offset:3px}
 #about-section .fl-about-vision .fl-vision-resource-link span {flex:none}
