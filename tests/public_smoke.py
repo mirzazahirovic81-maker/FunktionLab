@@ -144,24 +144,22 @@ with sync_playwright() as pw:
                     return getComputedStyle(el).display === 'block' &&
                         Math.abs(copy.getBoundingClientRect().width - el.clientWidth) < 2;
                 }"""), "About hero must not reserve an empty image column"
-                vision = page.locator("#about-section > .fl-about-vision")
-                expect(vision).to_be_visible()
-                assert vision.evaluate("""el => {
-                    const title=el.querySelector('#fl-about-vision-title');
-                    const paragraphs=[...el.querySelectorAll('.fl-vision-copy p')];
-                    const r=paragraphs.map(p=>p.getBoundingClientRect());
-                    return el.previousElementSibling.classList.contains('fl-founder') &&
-                        el.nextElementSibling.classList.contains('fl-about-contact') &&
-                        parseFloat(getComputedStyle(el).paddingTop)<=26 &&
-                        parseFloat(getComputedStyle(title).fontSize)<=24 &&
-                        r.length===2 && r.every(x=>x.width>0 && x.height>0) &&
-                        (innerWidth<=900 ? r[1].top>=r[0].bottom-1 : r[1].left>=r[0].right-1) &&
+                expect(page.locator("#about-section > .fl-about-vision")).to_have_count(0)
+                founder = page.locator("#about-section > .fl-founder")
+                expect(founder.get_by_text("Min övertygelse är att digital teknik ska anpassas efter företagens arbetssätt och behov, inte tvärtom.", exact=True)).to_be_visible()
+                expect(page.locator("#about-section > .fl-about-contact")).to_be_visible()
+                expect(page.locator("#about-section .fl-about-contact-cta")).to_have_attribute("href", "/kontakt/")
+                assert founder.evaluate("""el => {
+                    const signature=el.querySelector('.fl-founder-signature');
+                    const principle=signature?.previousElementSibling;
+                    return principle?.tagName==='P' &&
+                        el.nextElementSibling?.classList.contains('fl-about-contact') &&
                         el.scrollWidth<=el.clientWidth+1;
-                }"""), "Visionen ska vara kompakt och ligga efter grundaren"
+                }"""), "Grundarpresentationen ska följas direkt av kontaktrutan"
                 visual_dir=os.environ.get("FL_TEST_PDF_DIR")
                 if visual_dir:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
-                    vision.screenshot(path=str(dest/f"om-vision-{width}px.png"), animations="disabled")
+                    founder.screenshot(path=str(dest/f"om-founder-{width}px.png"), animations="disabled")
             if route == "effektiviseringsanalys":
                 # Keep the existing wizard and contact block independent of the editorial section.
                 expect(page.locator("#fl-eff-question-form")).to_be_visible()
@@ -192,8 +190,8 @@ with sync_playwright() as pw:
                 expect(info.locator(".fl-editorial-hero")).to_be_visible()
                 assert info.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
                 assert info.locator(".info-card p").first.evaluate("(e) => parseFloat(getComputedStyle(e).fontSize)") <= 15
-            if route in ("om", "resurser"):
-                panel = page.locator(".fl-about-vision" if route == "om" else ".fl-resources-hero")
+            if route == "resurser":
+                panel = page.locator(".fl-resources-hero")
                 assert panel.evaluate("(e) => getComputedStyle(e, '::after').backgroundImage.includes('logo-symbol.webp')")
                 assert panel.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
             if route == "resurser":

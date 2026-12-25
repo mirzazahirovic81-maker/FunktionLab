@@ -15,13 +15,6 @@
 .fl-resource-promo p {margin:0;color:#456174;font-size:15px;line-height:1.6}
 .fl-resource-promo > a {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#176d78;font-size:15px;font-weight:700}
 .fl-resource-promo > a:hover {text-decoration:underline;text-underline-offset:3px}
-#about-section .fl-about-vision .fl-vision-resource-link {
-  display:inline-flex;align-items:center;gap:8px;margin:6px 0 0;min-height:44px;
-  color:#176d78;font-size:14px;font-weight:650;line-height:1.5;
-}
-#about-section .fl-about-vision .fl-vision-resource-link:hover {text-decoration:underline;text-underline-offset:3px}
-#about-section .fl-about-vision .fl-vision-resource-link span {flex:none}
-
 /* Resurssidan: egen hero, filtrerbar katalog och samverkansavsnitt. */
 #fl-resources-page {
   display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0;width:100%;
@@ -116,8 +109,8 @@
 #fl-resources-page .fl-resource-collab-contact p {margin:0 0 15px;color:#d5e5ee;font-size:15px;line-height:1.65}
 #fl-resources-page .fl-resource-collab-contact a {display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:44px;max-width:100%;margin-top:auto;padding:10px 14px;border:1px solid #7ac5cd;border-radius:9px;color:#edf9fb;font-size:14px;font-weight:700;line-height:1.35}
 #fl-resources-page .fl-resource-collab-contact a:hover {background:#ffffff16}
-#fl-resources-page :is(a,select):focus-visible,.fl-resource-promo a:focus-visible,#about-section .fl-vision-resource-link:focus-visible {outline:2px solid #169ba9;outline-offset:3px}
-#fl-resources-page .fl-resource-collaboration a:focus-visible,#about-section .fl-vision-resource-link:focus-visible {outline-color:#a6e9eb}
+#fl-resources-page :is(a,select):focus-visible,.fl-resource-promo a:focus-visible {outline:2px solid #169ba9;outline-offset:3px}
+#fl-resources-page .fl-resource-collaboration a:focus-visible {outline-color:#a6e9eb}
 #fl-resources-page .fl-end-nav {width:100%;margin:0}
 @media(max-width:700px) {
   #fl-resources-page {gap:16px}

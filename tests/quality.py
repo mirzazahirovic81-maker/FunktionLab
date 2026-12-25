@@ -180,9 +180,9 @@ for page in PAGES:
     assert 'Företagarstöd</div>' in markup
     scripts = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in doc.refs if ref.startswith("/assets/generated/js/"))
     assert ("Filter only the public resource directory" in scripts) == (page.id == "resurser")
-for key in ("hem","verktyg","om"):
+for key in ("hem","verktyg"):
     markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
-    assert ('class="fl-resource-promo"' in markup) if key != "om" else ('class="fl-vision-resource-link"' in markup)
+    assert 'class="fl-resource-promo"' in markup
 # AI-agents illustration is a separate editorial section, not part of the interactive app.
 eff_page = DIST/BY_ID["effektiviseringsanalys"].output
 eff_markup = eff_page.read_text(encoding="utf-8")
@@ -205,13 +205,15 @@ assert privacy_markup.count('class="info-card"') == 7
 match_markup = (DIST/BY_ID["affarsmatch"].output).read_text(encoding="utf-8")
 assert "fornamn.efternamn@nordhamn.example" in match_markup and "Karin Ek" not in match_markup
 assert "Hej Karin!" not in match_markup and "karin.ek@nordhamn.example" not in match_markup
-for key, selector in (("om", ".fl-about-vision::after"), ("resurser", ".fl-resources-hero::after")):
+for key, selector in (("resurser", ".fl-resources-hero::after"),):
     markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     sheets = re.findall(r'<link rel="stylesheet" href="(/assets/generated/css/[^"]+)">', markup)
     css = "\n".join((DIST/path.lstrip("/")).read_text(encoding="utf-8") for path in sheets)
     assert any("logo-symbol.webp" in m for m in re.findall(re.escape(selector)+r"\s*\{([^}]*)", css))
 about_markup = (DIST/BY_ID["om"].output).read_text(encoding="utf-8")
-assert about_markup.index('class="fl-editorial-lead fl-founder"') < about_markup.index('class="fl-about-vision"') < about_markup.index('class="fl-about-contact"')
+assert 'class="fl-about-vision"' not in about_markup
+assert about_markup.count("Min övertygelse är att digital teknik ska anpassas efter företagens arbetssätt och behov, inte tvärtom.") == 1
+assert about_markup.index('class="fl-editorial-lead fl-founder"') < about_markup.index("Min övertygelse är att digital teknik ska anpassas efter företagens arbetssätt och behov, inte tvärtom.") < about_markup.index('class="fl-founder-signature"') < about_markup.index('class="fl-about-contact"')
 assert (DIST/"assets/images/logo-symbol.webp").is_file()
 catalog = documents[DIST/BY_ID["verktyg"].output]
 assert all(t.path in catalog.refs for t in TOOLS)
