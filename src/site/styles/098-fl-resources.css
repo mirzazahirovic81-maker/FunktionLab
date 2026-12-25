@@ -1,0 +1,111 @@
+/* Företagarstöd: en diskret, separat kategori i befintlig huvudmeny. */
+#sidebar nav[aria-label="Huvudmeny"] > .fl-resource-nav-label {
+  margin:12px 8px 0;padding:15px 3px 4px;
+  border-top:1px solid #dfe8ee;color:#61788a;
+  font-size:10px;font-weight:750;line-height:1.4;letter-spacing:.11em;text-transform:uppercase;
+}
+/* Gemensamma, lågmälda ingångar från de befintliga sidorna. */
+.fl-resource-promo {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:12px 24px;min-width:0;width:100%;margin:16px 0;padding:clamp(18px,2.4vw,27px);
+  border:1px solid #d4e4e6;border-radius:16px;background:#f4faf9;color:#153448;
+}
+.fl-resource-promo > div {flex:1 1 300px;min-width:0}
+.fl-resource-promo h3 {margin:0 0 5px;color:#153448;font-size:clamp(18px,2vw,24px);font-weight:750;line-height:1.25}
+.fl-resource-promo p {margin:0;color:#456174;font-size:15px;line-height:1.6}
+.fl-resource-promo > a {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#176d78;font-size:15px;font-weight:700}
+.fl-resource-promo > a:hover {text-decoration:underline;text-underline-offset:3px}
+#about-section .fl-about-vision .fl-vision-resource-link {
+  display:inline-flex;align-items:center;gap:8px;margin:17px 0 0;min-height:44px;
+  color:#9ce7e1;font-size:15px;font-weight:650;line-height:1.5;
+}
+#about-section .fl-about-vision .fl-vision-resource-link:hover {text-decoration:underline;text-underline-offset:3px}
+#about-section .fl-about-vision .fl-vision-resource-link span {flex:none}
+
+/* Resurssidan: egen hero, filtrerbar katalog och samverkansavsnitt. */
+#fl-resources-page {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0;width:100%;
+  margin:0;padding:0;border:0;background:transparent;box-shadow:none;color:#153448;
+}
+#fl-resources-page :is(h1,h2,h3,p) {overflow-wrap:anywhere}
+#fl-resources-page .fl-resources-hero {
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(25px,4.6vw,58px);border:1px solid #28546a;border-radius:20px;
+  background:radial-gradient(ellipse at 87% 2%,#226b8066 0,transparent 58%),linear-gradient(125deg,#102b43,#143e50);
+  color:#e0edf3;
+}
+#fl-resources-page .fl-resources-hero::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:-110px;right:-110px;width:340px;aspect-ratio:1;border:1px solid #97e3e52d;border-radius:50%;
+  box-shadow:0 0 0 38px #91e8e60b,0 0 0 80px #91e8e607;
+}
+#fl-resources-page #fl-resources-title {
+  color:#f7fbfd;margin:0 0 12px;font-size:clamp(30px,4.4vw,54px);
+  line-height:1.1;letter-spacing:-.043em;font-weight:800;
+}
+#fl-resources-page .fl-resources-hero p {color:#d5e5ee;max-width:76ch;font-size:clamp(15px,1.45vw,18px);line-height:1.65;margin:0 0 17px}
+#fl-resources-page .fl-resources-hero .fl-resources-hero-lead {color:#9ce7e1;font-size:clamp(19px,2.4vw,28px);font-weight:650;line-height:1.28;margin:0 0 18px;max-width:44ch}
+#fl-resources-page .fl-resources-hero-link {display:inline-flex;gap:10px;align-items:center;min-height:44px;color:#a6e9eb;font-weight:700;font-size:15px}
+#fl-resources-page .fl-resources-hero-link:hover {text-decoration:underline;text-underline-offset:3px}
+#fl-resources-page :is(.fl-resource-directory,.fl-resource-areas,.fl-resource-collaboration) {
+  min-width:0;margin:0;padding:clamp(20px,3vw,34px);border:1px solid #d5e5e8;border-radius:17px;background:#fff;
+}
+#fl-resource-directory {scroll-margin-top:100px}
+#fl-resources-page :is(.fl-resource-directory,.fl-resource-areas,.fl-resource-collaboration) h2 {margin:0 0 10px;color:#153448;font-size:clamp(24px,3vw,35px);line-height:1.2;letter-spacing:-.03em;font-weight:750}
+#fl-resources-page .fl-resource-directory-heading {display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 26px;margin:0 0 18px}
+#fl-resources-page .fl-resource-directory-heading > div:first-child {flex:1 1 260px;min-width:0}
+#fl-resources-page .fl-resource-directory-heading p,#fl-resources-page .fl-resource-areas-heading p {margin:0;max-width:75ch;color:#456174;font-size:15px;line-height:1.65}
+#fl-resources-page .fl-resource-filter {flex:0 1 300px;min-width:0}
+#fl-resources-page .fl-resource-filter label {display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:#266c77}
+#fl-resources-page .fl-resource-filter select {display:block;width:100%;min-height:44px;max-width:100%;padding:10px 12px;background:#fff;color:#153448;border:1px solid #a9c5c9;border-radius:9px;font:inherit;font-size:16px}
+#fl-resources-page .fl-resource-list-meta {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin:0 0 16px}
+#fl-resources-page .fl-resource-notice {margin:0;flex:1 1 300px;color:#566f80;font-size:12px;line-height:1.6}
+#fl-resource-count {color:#286b76;font-size:13px;font-weight:700}
+#fl-resources-page .fl-resource-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;min-width:0}
+#fl-resources-page .fl-resource-card {
+  display:flex;flex-direction:column;min-width:0;min-height:162px;padding:17px;
+  background:#f7fafb;border:1px solid #d9e7ea;border-radius:12px;
+  text-decoration:none;color:#153448;transition:background .16s,border-color .16s;
+}
+#fl-resources-page .fl-resource-card:hover {background:#eaf5f4;border-color:#a6cccf}
+#fl-resources-page .fl-resource-card-category {color:#286e79;font-size:11px;font-weight:650;line-height:1.4;margin:0 0 9px}
+#fl-resources-page .fl-resource-card h3 {font-size:clamp(16px,1.55vw,19px);font-weight:750;color:#153448;line-height:1.25;margin:0 0 7px;letter-spacing:-.015em}
+#fl-resources-page .fl-resource-card p {margin:0 0 13px;color:#456174;font-size:14px;line-height:1.55}
+#fl-resources-page .fl-resource-card-action {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;color:#176d78;font-size:13px;font-weight:700;line-height:1.4}
+#fl-resources-page .fl-resource-card-action span {flex:none;font-size:18px}
+#fl-resources-page [hidden] {display:none!important}
+#fl-resources-page .fl-resource-areas {background:#f4faf9;border-color:#cfe2e4}
+#fl-resources-page .fl-resource-area-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0}
+#fl-resources-page .fl-resource-area {display:flex;align-items:flex-start;gap:12px;min-width:0;padding:15px;background:#fff;border:1px solid #d7e5e6;border-radius:12px}
+#fl-resources-page .fl-resource-area-icon {display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:10px;background:#e6f3f3;color:#187d88}
+#fl-resources-page .fl-resource-area-icon svg {width:23px;height:23px}
+#fl-resources-page .fl-resource-area > div {min-width:0;flex:1}
+#fl-resources-page .fl-resource-area h3 {font-size:16px;color:#153448;font-weight:750;margin:0 0 5px;line-height:1.3}
+#fl-resources-page .fl-resource-area p {font-size:14px;color:#456174;margin:0;line-height:1.55}
+#fl-resources-page .fl-resource-collaboration {
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:clamp(18px,3vw,35px);
+  padding:clamp(24px,3.8vw,42px);border-color:#28546a;
+  background:linear-gradient(130deg,#102b43,#164d60);
+}
+#fl-resources-page .fl-resource-collab-intro {flex:1.35 1 300px;min-width:0}
+#fl-resources-page .fl-resource-collab-intro h2 {color:#f4fafc;text-wrap:balance}
+#fl-resources-page .fl-resource-collab-intro p {color:#d5e5ee;font-size:15px;line-height:1.7;margin:0 0 12px}
+#fl-resources-page .fl-resource-collab-intro p:last-child {margin:0}
+#fl-resources-page .fl-resource-collab-contact {display:flex;flex-direction:column;align-items:flex-start;flex:1 1 240px;min-width:0;padding:clamp(18px,2.5vw,25px);border:1px solid #ffffff25;border-radius:14px;background:#ffffff0b}
+#fl-resources-page .fl-resource-collab-contact h3 {margin:0 0 9px;color:#9ce7e1;font-size:clamp(18px,2vw,23px);font-weight:750;line-height:1.3}
+#fl-resources-page .fl-resource-collab-contact p {margin:0 0 15px;color:#d5e5ee;font-size:15px;line-height:1.65}
+#fl-resources-page .fl-resource-collab-contact a {display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:44px;max-width:100%;margin-top:auto;padding:10px 14px;border:1px solid #7ac5cd;border-radius:9px;color:#edf9fb;font-size:14px;font-weight:700;line-height:1.35}
+#fl-resources-page .fl-resource-collab-contact a:hover {background:#ffffff16}
+#fl-resources-page :is(a,select):focus-visible,.fl-resource-promo a:focus-visible,#about-section .fl-vision-resource-link:focus-visible {outline:2px solid #169ba9;outline-offset:3px}
+#fl-resources-page :is(.fl-resources-hero,.fl-resource-collaboration) a:focus-visible,#about-section .fl-vision-resource-link:focus-visible {outline-color:#a6e9eb}
+#fl-resources-page .fl-end-nav {width:100%;margin:0}
+@media(max-width:700px) {
+  #fl-resources-page {gap:16px}
+  #fl-resources-page .fl-resource-area-grid {grid-template-columns:minmax(0,1fr)}
+  #fl-resources-page .fl-resource-filter {flex:1 1 100%}
+  #fl-resources-page .fl-resource-card {min-height:0}
+  #fl-resources-page .fl-resource-collab-intro,#fl-resources-page .fl-resource-collab-contact {flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #fl-resources-page .fl-resource-card {transition:none}
+}

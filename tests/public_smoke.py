@@ -43,6 +43,7 @@ VIEWS = {
     "effektiviseringsanalys": "#effektiviseringsanalys",
     "foretag": "#fl-business-demo", "om": "#about-section",
     "forslag": "#request-section", "information": "#information-section", "verktyg": "#catalog-view",
+    "resurser": "#fl-resources-page",
 }
 # The public service page has a stable matching heading even if its container ID changes.
 TOOLS = {
@@ -102,6 +103,21 @@ with sync_playwright() as pw:
                     return getComputedStyle(el).display === 'block' &&
                         Math.abs(copy.getBoundingClientRect().width - el.clientWidth) < 2;
                 }"""), "About hero must not reserve an empty image column"
+            if route == "resurser":
+                expect(page.locator("#fl-resource-filter")).to_be_visible()
+                expect(page.locator("#fl-resource-results .fl-resource-card:visible")).to_have_count(12)
+                for category in ("starta", "finans", "marknad", "juridik"):
+                    page.locator("#fl-resource-filter").select_option(category)
+                    expect(page.locator("#fl-resource-results .fl-resource-card:visible")).to_have_count(3)
+                    expect(page.locator("#fl-resource-count")).to_have_text("3 resurser")
+                    assert page.locator("#fl-resource-results .fl-resource-card:visible").evaluate_all(
+                        "(els) => els.every(e => e.dataset.resourceCategory === " + repr(category) + ")")
+                page.locator("#fl-resource-filter").select_option("all")
+                expect(page.locator("#fl-resource-results .fl-resource-card:visible")).to_have_count(12)
+                expect(page.locator("#fl-resource-count")).to_have_text("12 resurser")
+                assert page.locator("#fl-resources-page").evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
+                expect(page.locator('#sidebar a[data-go="resurser"]')).to_have_attribute("aria-current", "page")
+                assert page.locator("#sidebar .fl-resource-nav-label").text_content() == "Företagarstöd"
             if route == "forslag":
                 photo = page.locator("[data-fl-wave]")
                 expect(photo).to_have_count(1)

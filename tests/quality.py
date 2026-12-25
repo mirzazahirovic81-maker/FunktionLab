@@ -126,8 +126,27 @@ for page in PAGES:
         if ref.startswith("#") and len(ref)>1:
             # A few public links support runtime-dependent fragments; all actual navigation must be native.
             assert ref[1:] not in BY_ID or doc.ids[ref[1:]], (page.id,ref)
-assert len(PAGES)==20 and len(titles)==len(descriptions)==len(PAGES)
+assert len(PAGES)==21 and len(titles)==len(descriptions)==len(PAGES)
 assert (DIST/"index.html").stat().st_size < 50_000
+# Resource directory: native route, external links, clear categories, local-only filter.
+resources_page = DIST/BY_ID["resurser"].output
+resources_doc = documents[resources_page]
+resources_markup = resources_page.read_text(encoding="utf-8")
+assert resources_markup.count('class="fl-resource-card"') == 12
+assert set(re.findall(r'data-resource-category="([^"]+)"', resources_markup)) == {"starta","finans","marknad","juridik"}
+resource_links = re.findall(r'class="fl-resource-card"[^>]+href="(https://[^"]+)" target="_blank" rel="noopener noreferrer"', resources_markup)
+assert len(resource_links) == len(set(resource_links)) == 12
+assert resources_doc.active == ["/resurser-for-foretagare/"]
+for page in PAGES:
+    doc = documents[DIST/page.output]
+    assert "/resurser-for-foretagare/" in doc.refs
+    markup = (DIST/page.output).read_text(encoding="utf-8")
+    assert 'Företagarstöd</div>' in markup
+    scripts = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in doc.refs if ref.startswith("/assets/generated/js/"))
+    assert ("Filter only the public resource directory" in scripts) == (page.id == "resurser")
+for key in ("hem","verktyg","om"):
+    markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
+    assert ('class="fl-resource-promo"' in markup) if key != "om" else ('class="fl-vision-resource-link"' in markup)
 catalog = documents[DIST/BY_ID["verktyg"].output]
 assert all(t.path in catalog.refs for t in TOOLS)
 assert "flPeriodReadXlsx" not in "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in documents[DIST/"index.html"].refs if ref.startswith("/assets/generated/js/"))

@@ -31,6 +31,7 @@ SERVICES = (
     Page("verktyg", "/kostnadsfria-verktyg/", "Kostnadsfria digitala arbetsverktyg | FunktionLab", "Räkna, jämför och analysera med digitala arbetsverktyg utan kostnad och utan konto. Hitta verktyg för ekonomi, energi och arbetsuppgifter.", "kostnadsfria-verktyg"),
     Page("forslag", "/kontakt/", "Kontakta FunktionLab | Skicka en förfrågan", "Berätta vad ert företag behöver hjälp med. Kontakta FunktionLab för affärsmatchning, effektivisering eller interaktiva webblösningar.", "kontakt"),
     Page("om", "/om/", "Om FunktionLab | Digitalt serviceföretag", "Läs om FunktionLab, grundaren Mirza Zahirovic och ambitionen att göra digital teknik tillgänglig för mindre och medelstora företag.", "om"),
+    Page("resurser", "/resurser-for-foretagare/", "Resurser för företagare | FunktionLab", "Hitta företagsstöd, rådgivning, finansiering och användbara externa resurser för mindre och medelstora företag. Utforska möjligheter till samverkan med FunktionLab.", "resurser-for-foretagare"),
     Page("information", "/informationshantering/", "Informationshantering | FunktionLab", "Så hanterar FunktionLab uppgifter vid användning av kostnadsfria verktyg, kontakt med företaget och besök på webbplatsen.", "informationshantering"),
 )
 TOOL_SLUGS = {
@@ -69,7 +70,7 @@ LEGACY_HASHES["find-or-request"] = "/kostnadsfria-verktyg/#lab-tools"
 LABELS = {
     "hem":"Startsida", "affarsmatch":"Affärsmatchning", "effektiviseringsanalys":"Effektivisering",
     "foretag":"Interaktiva webblösningar", "verktyg":"Kostnadsfria verktyg",
-    "forslag":"Kontakt", "om":"Om FunktionLab", "information":"Informationshantering",
+    "forslag":"Kontakt", "om":"Om FunktionLab", "resurser":"Resurser för företagare", "information":"Informationshantering",
 }
 # Page-specific scripts, ordered by layout placement. Shared styles retain the approved cascade.
 SCRIPT_PAGES = {
@@ -207,6 +208,7 @@ def render(page):
     if page.meta: shared += '\n'+read(SITE/"scripts/tool-common.js")
     if page.id in XLSX_PAGES: shared += '\n'+read(SITE/"scripts/xlsx-reader.js")
     if page.id=="verktyg": shared += '\n'+read(SITE/"scripts/catalog.js")
+    if page.id=="resurser": shared += '\n'+read(SITE/"scripts/018-fl-resources.js")
     layout=layout.replace("<!-- FL_CORE -->",shared)
     layout=layout.replace("<!-- FL_SHARED_CSS -->",read(ROOT/"style.css"))
     layout=layout.replace("<!-- FL_TOOL_PROFILE -->",read(ROOT/"assets/free-tools-profile.css") if page.meta or page.id=="verktyg" else "")

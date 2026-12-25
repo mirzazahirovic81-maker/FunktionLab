@@ -25,7 +25,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 `build.py` är en alternativ ingång till samma byggfunktion.
 Endast `dist/` publiceras; ändra aldrig genererade filer där direkt.
-De 20 riktiga sidorna byggs från gemensamma komponenter, med egen titel, beskrivning och canonical.
+De 21 riktiga sidorna byggs från gemensamma komponenter, med egen titel, beskrivning och canonical.
 Gamla hash-länkar och äldre adresser har kompatibilitetsomdirigeringar.
 Kundspecifika offertassistenter kopieras oförändrade.
 
