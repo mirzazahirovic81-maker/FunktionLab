@@ -254,6 +254,11 @@ with sync_playwright() as pw:
             count=page.evaluate("window.__flPrintCalls")
             button.click()
             assert page.evaluate("window.__flPrintCalls") == count + 1
+        def save_pdf(pdf, filename):
+            directory=os.environ.get("FL_TEST_PDF_DIR")
+            if directory:
+                dest=Path(directory);dest.mkdir(parents=True,exist_ok=True)
+                (dest/filename).write_bytes(pdf)
         def verify_pdf(label, all_negative):
             report_rows=section.locator("#inv-result-rows tr").all()
             screen=[[clean(td.inner_text()).replace(" kr","").replace(" år","") for td in r.locator("td").all()] for r in report_rows]
@@ -276,6 +281,7 @@ with sync_playwright() as pw:
             assert report.locator(".fl-invest-negative").count()==(2 if all_negative else 1)
             assert report.locator(".fl-invest-positive").count()==(0 if all_negative else 1)
             pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+            save_pdf(pdf, f"investering-{width}-{label}.pdf")
             pages=PdfReader(io.BytesIO(pdf)).pages
             texts=[clean(p.extract_text() or "") for p in pages]
             assert 1<=len(pages)<=3 and all(len(t)>60 for t in texts), (label,texts)
@@ -283,10 +289,6 @@ with sync_playwright() as pw:
             assert "Investeringsanalys" in full and "Nettonuvärde" in full
             assert ("Samtliga alternativ har negativt nettonuvärde" if all_negative else "93 043") in full
             assert "-207 722" in full and "25 000" in full, full
-            directory=os.environ.get("FL_TEST_PDF_DIR")
-            if directory:
-                dest=Path(directory);dest.mkdir(parents=True,exist_ok=True)
-                (dest/f"investering-{width}-{label}.pdf").write_bytes(pdf)
             page.evaluate("window.dispatchEvent(new Event('afterprint'))")
             page.emulate_media(media="screen")
             print(f"PASS: PDF {label}, {width}px, {len(pages)} sidor")
@@ -304,15 +306,12 @@ with sync_playwright() as pw:
             expect(section.locator("#inv-result-rows tr")).to_have_count(30)
             print_investment_report()
             pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+            save_pdf(pdf, "investering-1440-30-alternativ.pdf")
             texts=[clean(p.extract_text() or "") for p in PdfReader(io.BytesIO(pdf)).pages]
             assert len(texts)>1 and all(len(t)>60 for t in texts), texts
             joined=" ".join(texts)
             assert all(f"Testalternativ {i:02}" in joined for i in range(1,31))
             assert joined.count("Testalternativ 30")>=3
-            directory=os.environ.get("FL_TEST_PDF_DIR")
-            if directory:
-                dest=Path(directory);dest.mkdir(parents=True,exist_ok=True)
-                (dest/"investering-1440-30-alternativ.pdf").write_bytes(pdf)
             page.evaluate("window.dispatchEvent(new Event('afterprint'))")
         section.locator("#inv-years").fill("0")
         assert section.locator("#inv-error").inner_text().strip()

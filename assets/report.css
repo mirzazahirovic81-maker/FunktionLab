@@ -5,6 +5,7 @@
 
 /* Investment report only. Keep the public site's screen and other print layouts unchanged. */
 @media print {
+  @page flinvestment {size:A4 portrait;margin:12mm 15mm}
   html:has(body.fl-printing #fl-report .fl-invest-report),
   body.fl-printing:has(#fl-report .fl-invest-report) {
     display:block!important;position:static!important;height:auto!important;min-height:0!important;
@@ -14,25 +15,26 @@
   body.fl-printing #fl-report:has(.fl-invest-report) {
     display:block!important;overflow:visible!important;height:auto!important;min-height:0!important;
     max-height:none!important;box-shadow:none!important;border:0!important;contain:none!important;
+    page:flinvestment;
     font:10pt/1.4 system-ui,sans-serif;
   }
-  #fl-report:has(.fl-invest-report) .fl-head {margin-bottom:10px;padding-bottom:8px}
+  #fl-report:has(.fl-invest-report) .fl-head {margin-bottom:7px;padding-bottom:6px}
   #fl-report:has(.fl-invest-report) h1 {font-size:23pt;margin:0 0 5px}
-  #fl-report:has(.fl-invest-report) .fl-metrics {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 12px}
-  #fl-report:has(.fl-invest-report) .fl-metrics div {padding:7px;font-size:9pt}
+  #fl-report:has(.fl-invest-report) .fl-metrics {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 9px}
+  #fl-report:has(.fl-invest-report) .fl-metrics div {padding:6px;font-size:9pt}
   #fl-report:has(.fl-invest-report) .fl-metrics strong {font-size:12pt}
   #fl-report .fl-invest-report {display:block!important;min-width:0;overflow:visible!important}
-  #fl-report .fl-invest-report section {display:block!important;margin:13px 0;padding:0;break-inside:auto!important;overflow:visible!important}
-  #fl-report .fl-invest-report h2 {font-size:12pt;margin:0 0 6px;break-after:avoid}
-  #fl-report .fl-invest-report p {font-size:9pt;line-height:1.4;margin:5px 0;orphans:2;widows:2}
+  #fl-report .fl-invest-report section {display:block!important;margin:9px 0;padding:0;break-inside:auto!important;overflow:visible!important}
+  #fl-report .fl-invest-report h2 {font-size:12pt;margin:0 0 5px;break-after:avoid}
+  #fl-report .fl-invest-report p {font-size:9pt;line-height:1.4;margin:4px 0;orphans:2;widows:2}
   #fl-report .fl-invest-report .fl-invest-recommendation {break-inside:avoid!important}
-  #fl-report .fl-invest-recommendation-content {background:#edf4f5;border-left:3px solid #216b5b;padding:9px 11px}
+  #fl-report .fl-invest-recommendation-content {background:#edf4f5;border-left:3px solid #216b5b;padding:7px 10px}
   #fl-report .fl-invest-recommendation-content span,
   #fl-report .fl-invest-recommendation-content strong,
   #fl-report .fl-invest-recommendation-content b {display:block;line-height:1.35}
   #fl-report .fl-invest-recommendation-content strong {font-size:12pt;margin-top:3px}
   #fl-report .fl-invest-recommendation-content b {font-weight:700}
-  #fl-report .fl-invest-table {display:table!important;width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0;margin:5px 0 4px;overflow:visible!important;font:8.5pt/1.35 system-ui,sans-serif;break-inside:auto!important}
+  #fl-report .fl-invest-table {display:table!important;width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0;margin:4px 0 3px;overflow:visible!important;font:8.5pt/1.35 system-ui,sans-serif;break-inside:auto!important}
   #fl-report .fl-invest-table colgroup {display:table-column-group!important}
   #fl-report .fl-invest-table col {display:table-column!important}
   #fl-report .fl-invest-name-col {width:23%}
@@ -40,7 +42,7 @@
   #fl-report .fl-invest-table tbody {display:table-row-group!important}
   #fl-report .fl-invest-table tr {display:table-row!important;break-inside:avoid!important;page-break-inside:avoid}
   #fl-report .fl-invest-table th,#fl-report .fl-invest-table td {
-    display:table-cell!important;position:static!important;padding:5px 6px;border:1px solid #cddbe0;
+    display:table-cell!important;position:static!important;padding:4px 5px;border:1px solid #cddbe0;
     vertical-align:top;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;
     font-size:inherit;line-height:inherit;text-align:left;
   }
@@ -50,5 +52,6 @@
   #fl-report .fl-invest-table .fl-invest-negative {color:#852d35;font-weight:700;background:#faeeee}
   #fl-report .fl-invest-table .fl-invest-positive {color:#216b5b;font-weight:700}
   #fl-report .fl-invest-note {color:#465c68}
-  #fl-report:has(.fl-invest-report) .fl-foot {margin:10px 0 0;padding-top:6px}
+  #fl-report .fl-invest-report section:last-child {break-inside:avoid!important;break-after:avoid;page-break-after:avoid}
+  #fl-report:has(.fl-invest-report) .fl-foot {margin:6px 0 0;padding-top:4px;break-before:avoid;page-break-before:avoid}
 }

@@ -39,7 +39,17 @@ jobs:
           python -m pip install playwright pypdf
           python -m playwright install --with-deps chromium
       - name: Testa den publika versionen
+        env:
+          FL_TEST_PDF_DIR: ${{ runner.temp }}/funktionlab-pdf-kontroll
         run: python tests/public_smoke.py
+      - name: Spara PDF för visuell granskning
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-kontroll
+          path: ${{ runner.temp }}/funktionlab-pdf-kontroll
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Paketera enbart publiceringsmappen
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
