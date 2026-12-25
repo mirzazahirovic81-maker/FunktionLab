@@ -133,6 +133,10 @@ with sync_playwright() as pw:
             go(route)
             if route=="foretag":
                 page.get_by_role("heading",name="Utveckla er webbplats",exact=True).first.wait_for(state="visible")
+                expect(page.locator(".fl-web-offerings, .fl-web-offering")).to_have_count(0)
+                expect(page.locator("#fl-web-demos .fl-web-example-card")).to_have_count(2)
+                assert page.locator("#fl-web-benefits").evaluate(
+                    "e => e.nextElementSibling.id === 'fl-web-demos'")
             else:
                 page.locator(selector).wait_for(state="visible")
             if route in ("hem","affarsmatch"):

@@ -188,6 +188,13 @@ assert "<h1>Fler affärer. Enklare arbetsvardag.</h1>" in home_markup
 assert "Digitala lösningar för små och medelstora företag." in home_markup
 assert "Hitta nya kunder och affärsmöjligheter." in home_markup
 assert "Spara tid och förenkla arbetsvardagen." in home_markup
+web_markup = (DIST/BY_ID["foretag"].output).read_text(encoding="utf-8")
+assert 'class="fl-web-offerings"' not in web_markup
+assert "Interaktiva funktioner och interna verktyg" not in web_markup
+assert "Kompletta interaktiva webbplatser" not in web_markup
+assert "Kompletta interaktiva webbplatser" in home_markup
+assert web_markup.index('id="fl-web-benefits"') < web_markup.index('id="fl-web-demos"')
+assert web_markup.count('class="fl-web-example-card"') == 2
 for key, label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):
     page_markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     assert re.search(r'<h1\b[^>]*>'+label+r'</h1>', page_markup)
