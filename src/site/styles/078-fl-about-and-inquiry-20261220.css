@@ -248,3 +248,15 @@
   #about-section .fl-vision-copy p {font-size:15px;line-height:1.65;margin-bottom:14px}
   #about-section > .fl-about-vision .fl-vision-principle {font-size:16px;line-height:1.55}
 }
+
+/* Privacy information is reachable without losing a drafted inquiry. */
+#request-section #fl-inline-form .fl-contact-actions {display:grid;gap:3px;justify-items:stretch}
+#request-section #fl-inline-form .fl-form-privacy-link,
+#fl-contact-overlay .fl-form-privacy-link {
+  display:inline-flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;
+  color:#24656b;font-size:13px;line-height:1.4;font-weight:500;
+  text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;
+}
+#request-section #fl-inline-form .fl-form-privacy-link {justify-self:center}
+#request-section #fl-inline-form .fl-form-privacy-link:focus-visible,
+#fl-contact-overlay .fl-form-privacy-link:focus-visible {outline:2px solid #168491;outline-offset:3px}

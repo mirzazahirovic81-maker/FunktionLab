@@ -10,6 +10,7 @@ import io
 import zipfile
 from xml.sax.saxutils import escape
 from playwright.sync_api import expect
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -62,11 +63,37 @@ with sync_playwright() as pw:
         errors, missing = [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: missing.append(r.url) if r.url.startswith(BASE) and r.status >= 400 else None)
-        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        page.context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        page.add_init_script("window.print = () => {};")
         def go(route):
             page.goto(BASE.rstrip("/") + BY_ID[route].path, wait_until="load")
             assert page.url == BASE.rstrip("/") + BY_ID[route].path
             assert page.evaluate("document.querySelectorAll('main h1').length") == 1
+        def check_privacy_link(form):
+            link = form.get_by_role("link", name="Informationshantering", exact=True)
+            button = form.get_by_role("button", name="Skicka förfrågan", exact=True)
+            expect(link).to_have_attribute("href", "/informationshantering/")
+            expect(link).to_have_attribute("target", "_blank")
+            expect(button).to_be_enabled()
+            link.scroll_into_view_if_needed()
+            assert link.evaluate("""e => {
+                const b=e.closest('form').querySelector('button[type=submit]');
+                const r=e.getBoundingClientRect(), s=b.getBoundingClientRect();
+                const group=e.closest(".fl-inquiry-submit,.fl-contact-actions");
+                const gapY=Math.max(0,r.top-s.bottom,s.top-r.bottom);
+                return group?.contains(b) && r.width>0 && r.height>=44 && gapY<80 &&
+                    r.left>=0 && r.right<=innerWidth+1;
+            }"""), ("Privacy link not near submit or clipped", width)
+            name = form.locator('input[name=name]')
+            name.fill("Testperson")
+            with page.context.expect_page() as popup_info:
+                link.click()
+            popup = popup_info.value
+            popup.wait_for_url(BASE.rstrip("/") + BY_ID["information"].path)
+            expect(popup.locator("#information-section")).to_be_visible()
+            popup.close()
+            expect(name).to_have_value("Testperson")
+            expect(button).to_be_enabled()
         page.goto(BASE, wait_until="load")
         # A legacy bookmark, query-string preservation and native history.
         page.goto(BASE + "?source=test#affarsmatch")
@@ -173,6 +200,28 @@ with sync_playwright() as pw:
                         && Math.abs(ir.left - sr.left) < 2
                         && Math.abs(ir.top - sr.top) < 2;
                 }""", timeout=8000)
+        # Verify the direct link and all three inquiry variants, including
+        # opening the information page without discarding the typed form.
+        go("forslag")
+        check_privacy_link(page.locator("#fl-inline-form"))
+        for route, trigger, form_id in (
+            ("effektiviseringsanalys", "#fl-eff-early-inquiry [data-contact-trigger]", "fl-page-form"),
+            ("affarsmatch", '[data-contact-topic="Affärsmatchning"]', "fl-affarsmatch-request-form"),
+            ("foretag", '[data-contact-topic="Interaktiv webbplats"]', "fl-web-request-form"),
+        ):
+            go(route)
+            page.locator(trigger).first.click()
+            expect(page.get_by_role("dialog")).to_be_visible()
+            check_privacy_link(page.locator("#"+form_id))
+            page.get_by_role("button", name="Stäng rutan", exact=True).click()
+        # Text comparison must recognise entire dates instead of day numbers.
+        go("forandringar")
+        page.locator("#fd-old").fill("Leverans 15 oktober.\nBudget 100 000 kr.\nGaranti 24 månader.")
+        page.locator("#fd-new").fill("Leverans 30 november.\nBudget 120 000 kr.\nGaranti 12 månader.")
+        expect(page.locator(".fd-value")).to_have_count(3)
+        notes = page.locator(".fd-value").all_text_contents()
+        assert "Datumändring: 15 oktober → 30 november" in notes[0] and "%" not in notes[0], notes
+        assert "+20 %" in notes[1] and "−50 %" in notes[2], notes
         for route,buttons in TOOLS.items():
             go(route)
             section=page.locator("#"+route+"-view")
@@ -192,6 +241,73 @@ with sync_playwright() as pw:
             section.locator("#"+field).fill(value)
         row = section.locator("#inv-result-rows tr").first.inner_text().replace("\u00a0"," ").replace("\u202f"," ")
         assert "93 043" in row and "4 år" in row, row
+        # Real Chromium PDF export using the same print handler and CSS as the
+        # browser's print preview. Verify both signed outcomes and all-negative.
+        def clean(text):
+            return " ".join(text.replace("−","-").split())
+        for field,value in {"inv-1-cost":"200000","inv-1-saving":"10000","inv-1-annual":"11000",
+                            "inv-1-residual":"0","inv-1-life":"0","inv-1-replacement":"0"}.items():
+            section.locator("#"+field).fill(value)
+        def verify_pdf(label, all_negative):
+            report_rows=section.locator("#inv-result-rows tr").all()
+            screen=[[clean(td.inner_text()).replace(" kr","").replace(" år","") for td in r.locator("td").all()] for r in report_rows]
+            recommendation=clean(section.locator("#inv-recommendation").inner_text())
+            section.locator("#inv-print").click()
+            page.emulate_media(media="print")
+            report=page.locator("#fl-native-report")
+            expect(report).to_be_visible()
+            expect(report.locator("table.fl-invest-table")).to_have_count(3)
+            assert report.locator("table").first.evaluate("""(t) => {
+                const row=t.querySelector('tbody tr');
+                const cells=[...row.children].map(c=>c.getBoundingClientRect());
+                return getComputedStyle(t).display==='table' && cells.every(c=>c.width>1)
+                    && cells.slice(1).every((c,i)=>c.left>=cells[i].right-1);
+            }""")
+            for i, row in enumerate(report.locator("table").first.locator("tbody tr").all()):
+                values=[clean(cell.inner_text()) for cell in row.locator("th,td").all()]
+                assert values==[screen[i][0].replace(" ★",""),*screen[i][1:]], (values,screen[i])
+            assert clean(report.locator(".fl-invest-recommendation-content").inner_text())==recommendation
+            assert report.locator(".fl-invest-negative").count()==(2 if all_negative else 1)
+            assert report.locator(".fl-invest-positive").count()==(0 if all_negative else 1)
+            pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+            pages=PdfReader(io.BytesIO(pdf)).pages
+            texts=[clean(p.extract_text() or "") for p in pages]
+            assert 1<=len(pages)<=3 and all(len(t)>60 for t in texts), (label,texts)
+            full=" ".join(texts)
+            assert "Investeringsanalys" in full and "Nettonuvärde" in full
+            assert ("Samtliga alternativ har negativt nettonuvärde" if all_negative else "93 043") in full
+            assert "-207 722" in full and "25 000" in full, full
+            directory=os.environ.get("FL_TEST_PDF_DIR")
+            if directory:
+                dest=Path(directory);dest.mkdir(parents=True,exist_ok=True)
+                (dest/f"investering-{width}-{label}.pdf").write_bytes(pdf)
+            page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+            page.emulate_media(media="screen")
+            print(f"PASS: PDF {label}, {width}px, {len(pages)} sidor")
+        verify_pdf("blandade",False)
+        section.locator("#inv-0-cost").fill("1000000")
+        verify_pdf("negativa",True)
+        if width == 1440:
+            # A larger comparison exercises repeated headers and natural
+            # table pagination (all alternatives must appear, no blank pages).
+            rows=["Namn;Investering;Årlig besparing;Årlig merkostnad;Restvärde;Livslängd;Reinvestering"]
+            rows += [f"Testalternativ {i:02};100000;10000;1000;0;5;5000" for i in range(1,31)]
+            section.locator("details").filter(has=page.locator("#inv-paste")).locator("summary").click()
+            section.locator("#inv-paste").fill("\n".join(rows))
+            section.locator("#inv-import-paste").click()
+            expect(section.locator("#inv-result-rows tr")).to_have_count(30)
+            section.locator("#inv-print").click()
+            pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+            texts=[clean(p.extract_text() or "") for p in PdfReader(io.BytesIO(pdf)).pages]
+            assert len(texts)>1 and all(len(t)>60 for t in texts), texts
+            joined=" ".join(texts)
+            assert all(f"Testalternativ {i:02}" in joined for i in range(1,31))
+            assert joined.count("Testalternativ 30")>=3
+            directory=os.environ.get("FL_TEST_PDF_DIR")
+            if directory:
+                dest=Path(directory);dest.mkdir(parents=True,exist_ok=True)
+                (dest/"investering-1440-30-alternativ.pdf").write_bytes(pdf)
+            page.evaluate("window.dispatchEvent(new Event('afterprint'))")
         section.locator("#inv-years").fill("0")
         assert section.locator("#inv-error").inner_text().strip()
         if width == 1440:

@@ -33,9 +33,10 @@ jobs:
         run: |
           python tests/quality.py
           node tests/scenario.test.cjs
+          node tests/quality_regressions.test.cjs
       - name: Installera webbläsare för funktionstest
         run: |
-          python -m pip install playwright
+          python -m pip install playwright pypdf
           python -m playwright install --with-deps chromium
       - name: Testa den publika versionen
         run: python tests/public_smoke.py

@@ -21,12 +21,33 @@ function compute(a,b){
 }
 const workerCode=`const compute=${compute.toString()};self.onmessage=e=>{try{const r=compute(e.data.a,e.data.b);self.postMessage({id:e.data.id,result:r})}catch(err){self.postMessage({id:e.data.id,error:String(err)})}}`;
 try{worker=new Worker(URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'})))}catch(e){worker=null}
-const tokens=s=>s.match(/\s+|[^\s]+/gu)||[];
+const tokens=s=>s.match(new RegExp(`${dateSource}|\\s+|[^\\s]+`,'giu'))||[];
 function inlineDiff(a,b){let x=tokens(a),y=tokens(b);if(x.length*y.length>35000){return [esc(a),esc(b)]}let n=x.length,m=y.length,dp=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=x[i]===y[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);let i=0,j=0,oa='',ob='';while(i<n||j<m){if(i<n&&j<m&&x[i]===y[j]){oa+=esc(x[i]);ob+=esc(y[j]);i++;j++}else if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1]))oa+='<mark class="fd-del">'+esc(x[i++])+'</mark>';else ob+='<mark class="fd-add">'+esc(y[j++])+'</mark>'}return [oa,ob]}
-const valueRx=/(?:\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b\d[\d\s.,]*\s?(?:kr|kronor|%|procent|dagar|månader|år|kWh|MWh)\b|\b\d[\d\s.,]*\b)/giu;
-function values(s){return [...s.matchAll(valueRx)].map(m=>m[0].trim()).filter(Boolean)}
+// Dates take precedence over numeric values. Keep their entire written form.
+const monthRx='(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)';
+const dateSource=String.raw`\b(?:\d{4}[-./](?:0?[1-9]|1[0-2])[-./](?:0?[1-9]|[12]\d|3[01])|(?:0?[1-9]|[12]\d|3[01])[-./](?:0?[1-9]|1[0-2])[-./](?:\d{4}|\d{2})|(?:0?[1-9]|[12]\d|3[01])(?:[:.]?[ae])?\s+${monthRx}(?:\s+\d{4})?)\b`;
+const quantitySource=String.raw`(?<![\p{L}\d])[-−+]?\d+(?:(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|(?:[.,]\d+)*)(?:[ \u00a0\u202f]*(?:kronor|kr|procent|%|dagar|månader|år|kWh|MWh)(?![\p{L}\d]))?`;
+const valueRx=new RegExp(`(?<date>${dateSource})|(?<quantity>${quantitySource})`,'giu');
+function values(s){return [...s.matchAll(valueRx)].map(m=>({text:m[0].trim(),kind:m.groups.date?'date':'quantity'}))}
+function quantity(s){const m=s.match(/^([-−+]?\d+(?:[\d., \u00a0\u202f]*\d)?)[ \u00a0\u202f]*(.*)$/u);if(!m)return null;let v=m[1].replace(/[ \u00a0\u202f]/g,'').replace('−','-');if(v.includes(',')&&v.includes('.'))v=v.replace(/\./g,'');v=v.replace(',','.');const unit=m[2].toLowerCase().replace(/^kronor$/,'kr').replace(/^procent$/,'%');return {value:Number(v),unit}}
 function requirementNote(r){const words=s=> (s.match(/\b(?:ska|skall|bör|får|måste|kan)\b/giu)||[]).map(x=>x.toLowerCase());const a=words(r.old),b=words(r.new);return JSON.stringify(a)===JSON.stringify(b)?'':`Kravord: ${a.join(', ')||'saknas'} → ${b.join(', ')||'saknas'}`;}
-function valueNote(r){let a=values(r.old),b=values(r.new);if(!a.length&&!b.length||JSON.stringify(a)===JSON.stringify(b))return '';let msg=`Värden: ${a.join(', ')||'–'} → ${b.join(', ')||'–'}`;if(a.length===1&&b.length===1){const num=s=>{let v=s.replace(/[^\d,.-]/g,'').replace(/\s/g,'');if(v.includes(',')&&v.includes('.'))v=v.replace(/\./g,'').replace(',','.');else v=v.replace(',','.');return Number(v)};let x=num(a[0]),y=num(b[0]);if(Number.isFinite(x)&&Number.isFinite(y)&&!/[/-]/.test(a[0]+b[0])&&x!==0&&Math.abs(x)<1e12&&Math.abs(y)<1e12)msg+=` · ${new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1}).format((y-x)/Math.abs(x)*100)} % (kontrollera att enheterna är jämförbara)`}return msg}
+function valueNote(r){
+ const a=values(r.old),b=values(r.new),notes=[];
+ for(const kind of ['date','quantity']){
+  const x=a.filter(v=>v.kind===kind).map(v=>v.text),y=b.filter(v=>v.kind===kind).map(v=>v.text);
+  if(JSON.stringify(x)===JSON.stringify(y))continue;
+  let msg=`${kind==='date'?'Datumändring':'Värden'}: ${x.join(', ')||'saknas'} → ${y.join(', ')||'saknas'}`;
+  if(kind==='quantity'&&x.length===1&&y.length===1){
+   const p=quantity(x[0]),q=quantity(y[0]);
+   if(p&&q&&(p.unit===q.unit||!p.unit||!q.unit)&&Number.isFinite(p.value)&&Number.isFinite(q.value)&&p.value!==0&&Math.abs(p.value)<1e12&&Math.abs(q.value)<1e12){
+    const percent=(q.value-p.value)/Math.abs(p.value)*100;
+    msg+=` · ${new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1,signDisplay:'exceptZero'}).format(percent)} % (kontrollera att enheterna är jämförbara)`;
+   }
+  }
+  notes.push(msg);
+ }
+ return notes.join(' · ');
+}
 function paint(){let filter=$('fd-filter').value,selected=rows.map((r,i)=>({...r,i})).filter(r=>filter==='values'?!!valueNote(r):filter==='review'?states.get(r.i)==='review':true);$('fd-count').textContent=rows.length;$('fd-added').textContent=rows.filter(r=>r.kind==='added').length;$('fd-removed').textContent=rows.filter(r=>r.kind==='removed').length;$('fd-values').textContent=rows.filter(r=>valueNote(r)).length;$('fd-note').textContent=warning||'Rött = tidigare text. Grönt = ny text. Ändrade värden är automatiskt upptäckta men ska alltid verifieras.';let shown=selected.slice(0,400);$('fd-list').innerHTML=shown.map(r=>{let [a,b]=inlineDiff(r.old,r.new),note=[valueNote(r),requirementNote(r)].filter(Boolean).join(" · ");return `<article class="fd-item"><div class="fd-item-head"><strong>Ändring ${r.i+1} · ${r.kind==='added'?'Tillagt':r.kind==='removed'?'Borttaget':r.kind==='moved-new'?'Flyttat':'Ändrat'}</strong><select data-row="${r.i}" aria-label="Granskningsstatus för ändring ${r.i+1}"><option value="none" ${!states.get(r.i)?'selected':''}>Inte granskad</option><option value="accepted" ${states.get(r.i)==='accepted'?'selected':''}>Accepterad</option><option value="review" ${states.get(r.i)==='review'?'selected':''}>Kontrollera</option><option value="question" ${states.get(r.i)==='question'?'selected':''}>Ställ fråga</option></select></div><div class="fd-diff"><div class="fd-text"><small>TIDIGARE</small>${a||'<em>Ingen text</em>'}</div><div class="fd-text"><small>NY</small>${b||'<em>Ingen text</em>'}</div></div>${note?`<div class="fd-value">${esc(note)}</div>`:''}</article>`}).join('')+(selected.length>400?`<p class="fd-note">Visar 400 av ${selected.length} ändringar. Rapporten innehåller samtliga.</p>`:'')||'<div class="fd-empty">Inga ändringar matchar filtret.</div>'}
 function done(data){rows=data.rows;warning=data.notes.join(' ');states.clear();$('fd-results').hidden=false;$('fd-status').textContent=rows.length?`${rows.length} ändringar identifierade.`:'Inga skillnader identifierades.';paint()}
 function analyze(){let a=old.value,b=next.value;$('fd-old-size').textContent=`${a.length.toLocaleString('sv-SE')} tecken`;$('fd-new-size').textContent=`${b.length.toLocaleString('sv-SE')} tecken`;if(!a.trim()||!b.trim()){seq++;$('fd-results').hidden=true;$('fd-status').textContent='Klistra in båda texterna för automatisk jämförelse.';return}let id=++seq;$('fd-results').hidden=true;$('fd-status').textContent='Jämför texterna…';if(worker){worker.onmessage=e=>{if(e.data.id!==seq)return;if(e.data.error){$('fd-status').textContent='Kunde inte jämföra texterna.';return}done(e.data.result)};worker.postMessage({id,a,b})}else{setTimeout(()=>{if(id!==seq)return;try{done(compute(a,b))}catch(e){$('fd-status').textContent='Kunde inte jämföra texterna.'}},10)}}

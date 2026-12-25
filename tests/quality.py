@@ -126,6 +126,18 @@ for page in PAGES:
         if ref.startswith("#") and len(ref)>1:
             # A few public links support runtime-dependent fragments; all actual navigation must be native.
             assert ref[1:] not in BY_ID or doc.ids[ref[1:]], (page.id,ref)
+# The information link must be included in the published contact page and
+# in all cloned dialogue variants, not just in the source templates.
+privacy_link = 'class="fl-form-privacy-link" href="/informationshantering/" target="_blank" rel="noopener"'
+for key, count in (("forslag",1),("hem",3),("affarsmatch",3),("effektiviseringsanalys",3),("foretag",3)):
+    markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
+    assert markup.count(privacy_link) == count, (key, "information links")
+assert (DIST/BY_ID["information"].output).is_file()
+invest_doc = documents[DIST/BY_ID["invest"].output]
+invest_scripts = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in invest_doc.refs if ref.startswith("/assets/generated/js/"))
+invest_styles = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in invest_doc.refs if ref.startswith("/assets/generated/css/"))
+assert "investmentReport(R)" in invest_scripts and "fl-invest-negative" in invest_scripts
+assert "#fl-native-report .fl-invest-table" in invest_styles and "display:table-cell!important" in invest_styles
 assert len(PAGES)==21 and len(titles)==len(descriptions)==len(PAGES)
 assert (DIST/"index.html").stat().st_size < 50_000
 # Resource directory: native route, external links, clear categories, local-only filter.
