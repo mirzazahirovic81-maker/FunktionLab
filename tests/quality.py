@@ -147,6 +147,19 @@ for page in PAGES:
 for key in ("hem","verktyg","om"):
     markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     assert ('class="fl-resource-promo"' in markup) if key != "om" else ('class="fl-vision-resource-link"' in markup)
+# AI-agents illustration is a separate editorial section, not part of the interactive app.
+eff_page = DIST/BY_ID["effektiviseringsanalys"].output
+eff_markup = eff_page.read_text(encoding="utf-8")
+assert eff_markup.index('id="fl-eff-app"') < eff_markup.index('id="fl-eff-automation"') < eff_markup.index('id="fl-eff-early-inquiry"')
+assert eff_markup.count('id="fl-eff-automation"') == 1
+assert "AI-agenter och automatiserade arbetsflöden" in eff_markup
+assert "med mänsklig kontroll där det behövs." in eff_markup
+assert "/assets/images/effektivisering-ai-agenter.webp" in documents[eff_page].refs
+assert "/assets/images/effektivisering-arbetsflode.jpg?v=turkosbla" in documents[eff_page].refs
+assert (DIST/"assets/images/effektivisering-ai-agenter.webp").read_bytes() == (ROOT/"assets/images/effektivisering-ai-agenter.webp").read_bytes()
+for p in PAGES:
+    if p.id != "effektiviseringsanalys":
+        assert "/assets/images/effektivisering-ai-agenter.webp" not in documents[DIST/p.output].refs
 # Targeted editorial and presentation regression checks.
 privacy_markup = (DIST/BY_ID["information"].output).read_text(encoding="utf-8")
 assert "Externa tjänster och överföringar</h2>" not in privacy_markup

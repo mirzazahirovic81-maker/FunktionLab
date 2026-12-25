@@ -103,6 +103,30 @@ with sync_playwright() as pw:
                     return getComputedStyle(el).display === 'block' &&
                         Math.abs(copy.getBoundingClientRect().width - el.clientWidth) < 2;
                 }"""), "About hero must not reserve an empty image column"
+            if route == "effektiviseringsanalys":
+                # Keep the existing wizard and contact block independent of the editorial section.
+                expect(page.locator("#fl-eff-question-form")).to_be_visible()
+                panel = page.locator("#fl-eff-automation")
+                expect(panel).to_be_visible()
+                assert panel.evaluate("""(e) =>
+                    e.previousElementSibling.id === 'fl-eff-app' &&
+                    e.nextElementSibling.id === 'fl-eff-early-inquiry' &&
+                    e.scrollWidth <= e.clientWidth + 1""")
+                picture = panel.locator("img")
+                picture.scroll_into_view_if_needed()
+                page.wait_for_function("""() => {
+                    const image = document.querySelector('#fl-eff-automation img');
+                    return image.complete && image.naturalWidth === 1671 && image.naturalHeight === 941;
+                }""")
+                assert picture.evaluate("""(e) => {
+                    const r=e.getBoundingClientRect();
+                    return r.width > 0 && Math.abs(r.width/r.height - 1671/941) < .02;
+                }""")
+                assert panel.evaluate("""(e) => {
+                    const text = e.querySelector('.fl-eff-automation-copy').getBoundingClientRect();
+                    const photo = e.querySelector('.fl-eff-automation-figure').getBoundingClientRect();
+                    return innerWidth > 850 ? photo.left > text.right : photo.top >= text.bottom;
+                }""")
             if route == "information":
                 info = page.locator("#information-section")
                 expect(info.locator(".info-card")).to_have_count(7)
