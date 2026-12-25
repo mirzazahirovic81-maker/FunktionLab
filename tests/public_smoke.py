@@ -153,6 +153,22 @@ with sync_playwright() as pw:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
                     flow.screenshot(path=str(dest/f"{route}-kundmatchning-{width}px.png"), animations="disabled")
             if route == "hem":
+                assert page.locator("#fl-start").evaluate("""el => {
+                    const flow=el.querySelector('#affarsmatch-home-card .fl-match-flow');
+                    const photo=el.querySelector('.fl-eff-home-photo');
+                    const card=flow.closest('article');
+                    const lower=photo.closest('article');
+                    const a=flow.getBoundingClientRect(), b=photo.getBoundingClientRect();
+                    const c=card.getBoundingClientRect(), d=lower.getBoundingClientRect();
+                    const near=(x,y)=>Math.abs(x-y)<=2;
+                    const font=(selector)=>parseFloat(getComputedStyle(flow.querySelector(selector)).fontSize);
+                    return near(a.width,b.width) && near(a.right,c.right) && near(b.right,d.right) &&
+                        (innerWidth<=850 || near(a.left,b.left)) &&
+                        (innerWidth>850 || near(a.width,c.width)) &&
+                        flow.scrollWidth<=flow.clientWidth+1 &&
+                        font('.fl-match-flow-input strong')>=16 &&
+                        font('.fl-match-flow-input span')>=13;
+                }"""), ("Affärsmatch: fullbredd och läsbar bildtext",width)
                 expect(page.get_by_role("heading",name="Fler affärer. Enklare arbetsvardag.",exact=True)).to_be_visible()
                 expect(page.locator("#fl-start .fl-free-intro, #fl-start .fl-resource-promo")).to_have_count(0)
                 for key,label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):

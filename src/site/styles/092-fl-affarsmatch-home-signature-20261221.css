@@ -4,11 +4,17 @@
   border-color:#bcdadd;
   background:linear-gradient(112deg,#fff 28%,#f0f9f8 100%)!important;
   box-shadow:0 10px 24px #123e4d0d;
-  padding:clamp(18px,2.7vw,30px);
+  padding:0;
+  overflow:hidden;
 }
 #affarsmatch-home-card .fl-match-feature {
-  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:clamp(20px,3vw,34px);
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:0;
+  align-items:stretch;
+}
+#affarsmatch-home-card .fl-match-home-copy {
+  align-self:center;
+  padding:clamp(22px,3.8vw,42px);
 }
 #affarsmatch-home-card .fl-match-home-copy .fl-match-lead {
   color:#345d70!important;
@@ -35,6 +41,22 @@
   background:radial-gradient(ellipse at 50% 30%,#225a65,#102d40 78%);
   color:#e4f1f3;
 }
+/* Samma bildkolumn och höjdgrund som effektiviseringskortet. */
+#affarsmatch-home-card .fl-match-flow {
+  max-width:none;
+  align-self:stretch;
+  justify-self:stretch;
+  border:0;
+  border-radius:0;
+  padding:clamp(16px,2vw,28px);
+}
+@media(min-width:851px) {
+  #affarsmatch-home-card .fl-match-flow,
+  #fl-start .fl-eff-home-photo {
+    aspect-ratio:16/9;
+    min-height:clamp(310px,25vw,360px);
+  }
+}
 .fl-match-flow .fl-match-flow-inputs {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -49,22 +71,24 @@
   text-align:center;
   border:1px solid #69b4bd70;
   border-radius:10px;
-  background:#ffffff0b;
+  background:#ffffff12;
 }
 .fl-match-flow .fl-match-flow-input strong,
 .fl-match-flow .fl-match-flow-result strong {
   display:block;
-  color:#f1fbfc;
-  font-size:clamp(13px,1.3vw,16px);
-  line-height:1.35;
+  color:#fff;
+  font-size:clamp(16px,1.4vw,20px);
+  line-height:1.28;
+  font-weight:750;
   overflow-wrap:anywhere;
 }
 .fl-match-flow .fl-match-flow-input span,
 .fl-match-flow .fl-match-flow-result span:not(.fl-match-flow-document) {
   display:block;
-  color:#c6e0e5;
-  font-size:12px;
+  color:#e1f4f3;
+  font-size:clamp(13px,1.06vw,16px);
   line-height:1.4;
+  font-weight:500;
   overflow-wrap:anywhere;
 }
 .fl-match-flow .fl-match-flow-join {
@@ -98,8 +122,8 @@
   border-radius:999px;
   background:#d1f6ef;
   color:#154653;
-  font-size:15px;
-  font-weight:750;
+  font-size:clamp(16px,1.4vw,19px);
+  font-weight:800;
   line-height:1.35;
 }
 .fl-match-flow .fl-match-flow-down {
@@ -150,9 +174,10 @@
 }
 .fl-match-flow .fl-match-flow-document i:last-child {width:65%}
 @media(max-width:900px) {
-  #affarsmatch-home-card .fl-match-feature {grid-template-columns:minmax(0,1fr);gap:18px}
-  #affarsmatch-home-card .fl-match-flow,
   #affarsmatch-page-hero .fl-match-flow {max-width:none;justify-self:stretch}
+}
+@media(max-width:850px) {
+  #affarsmatch-home-card .fl-match-feature {grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:550px) {
   .fl-match-flow .fl-match-flow-input {padding:10px 6px}
