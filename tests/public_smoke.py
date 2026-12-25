@@ -132,9 +132,31 @@ with sync_playwright() as pw:
         for route,selector in VIEWS.items():
             go(route)
             if route=="foretag":
-                page.get_by_role("heading",name="Interaktiva webblösningar",exact=True).first.wait_for(state="visible")
+                page.get_by_role("heading",name="Utveckla er webbplats",exact=True).first.wait_for(state="visible")
             else:
                 page.locator(selector).wait_for(state="visible")
+            if route in ("hem","affarsmatch"):
+                flow = page.locator(".fl-match-flow")
+                expect(flow).to_be_visible()
+                expect(flow.get_by_text("Konkreta kundförslag",exact=True)).to_be_visible()
+                expect(page.locator(".am-radar")).to_have_count(0)
+                assert flow.evaluate("""el => {
+                    const inputs=[...el.querySelectorAll('.fl-match-flow-input')];
+                    const result=el.querySelector('.fl-match-flow-result');
+                    return inputs.length===2 && inputs.every(x=>x.offsetWidth>0) &&
+                        inputs[0].getBoundingClientRect().right<=inputs[1].getBoundingClientRect().left+1 &&
+                        result.getBoundingClientRect().top>=inputs[0].getBoundingClientRect().bottom &&
+                        el.scrollWidth<=el.clientWidth+1;
+                }"""), ("Affärsmatchflödet",width)
+                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                if visual_dir:
+                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                    flow.screenshot(path=str(dest/f"{route}-kundmatchning-{width}px.png"), animations="disabled")
+            if route == "hem":
+                expect(page.get_by_role("heading",name="Fler affärer. Enklare arbetsvardag.",exact=True)).to_be_visible()
+                expect(page.locator("#fl-start .fl-free-intro, #fl-start .fl-resource-promo")).to_have_count(0)
+                for key,label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):
+                    expect(page.locator('#sidebar a[data-go="'+key+'"] .fl-main-label')).to_have_text(label)
             if route == "om":
                 hero = page.locator("#about-section .fl-about-hero")
                 expect(hero.locator("img, figure, [data-fl-wave]")).to_have_count(0)
@@ -474,8 +496,33 @@ with sync_playwright() as pw:
         page.get_by_text("7 850 kr",exact=True).first.wait_for(state="visible")
         # Affärsmatch: the new delivery example, industry selector and native FAQ.
         go("affarsmatch")
-        expect(page).to_have_title("B2B-prospektering och affärsmatchning | FunktionLab")
-        expect(page.locator(".fl-am-signal")).to_have_count(4)
+        expect(page).to_have_title("Hitta nya kunder | B2B-prospektering och affärsmatchning | FunktionLab")
+        promise = page.locator("#affarsmatch-intro-hero .fl-match-action-row")
+        expect(promise.get_by_role("heading",name="Arbetet utförs åt er.",exact=True)).to_be_visible()
+        expect(promise.get_by_text("Ni behöver inte lära er ytterligare ett system.",exact=True)).to_be_visible()
+        expect(promise.get_by_role("button",name="Skicka förfrågan",exact=True)).to_be_enabled()
+        assert promise.evaluate("""el => {
+            const heading=el.querySelector('#fl-match-service-promise');
+            const copy=el.querySelector('.fl-match-service-copy');
+            const button=el.querySelector('.sd-request-cta');
+            const r=el.getBoundingClientRect(), c=copy.getBoundingClientRect(), b=button.getBoundingClientRect();
+            const style=getComputedStyle(el);
+            return style.backgroundImage.includes('linear-gradient') &&
+                parseFloat(getComputedStyle(heading).fontSize)>=26 &&
+                el.scrollWidth<=el.clientWidth+1 &&
+                c.width>0 && b.width>0 &&
+                b.left>=r.left && b.right<=r.right+1 &&
+                (innerWidth>730 ? (b.left>=c.right-1 || b.top>=c.bottom-1) : b.top>=c.bottom-1);
+        }"""), ("Affärsmatch: tjänstelöftet eller kontaktknappen ryms inte", width)
+        visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+        if visual_dir:
+            dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+            promise.screenshot(path=str(dest/f"affarsmatch-tjansteloftet-{width}px.png"), animations="disabled")
+        expect(page.locator(".fl-match-service-details, .fl-am-signals")).to_have_count(0)
+        expect(page.get_by_role("heading",name="Så fungerar Affärsmatch",exact=True)).to_be_visible()
+        assert page.locator("#affarsmatch-intro-hero").evaluate(
+            "(e) => e.nextElementSibling?.id === 'affarsmatch-page-hero'"
+        ), "Metoden ska följa direkt efter tjänstepresentationen"
         expect(page.locator("#affarsmatch-demo .sd-result")).to_have_count(3)
         expect(page.locator(".fl-am-example #affarsmatch-demo")).to_have_count(1)
         expect(page.locator(".fl-am-example #affarsmatch-leveransexempel")).to_be_visible()
@@ -491,7 +538,6 @@ with sync_playwright() as pw:
             "(els) => els.every(e => e.scrollWidth <= e.clientWidth + 1)"
         ), ("Affärsmatch report overflow", width)
         expect(page.locator(".fl-am-questions details")).to_have_count(6)
-        assert page.locator(".fl-am-signal-grid").evaluate("(e) => getComputedStyle(e).display") == "grid"
         page.locator("#fl-am-industry-image").scroll_into_view_if_needed()
         for value, name, filename in (
             ("tech", "Teknikkonsulter", "bransch-energi.webp"),

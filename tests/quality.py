@@ -180,9 +180,23 @@ for page in PAGES:
     assert 'Företagarstöd</div>' in markup
     scripts = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in doc.refs if ref.startswith("/assets/generated/js/"))
     assert ("Filter only the public resource directory" in scripts) == (page.id == "resurser")
-for key in ("hem","verktyg"):
-    markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
-    assert 'class="fl-resource-promo"' in markup
+home_markup = (DIST/BY_ID["hem"].output).read_text(encoding="utf-8")
+assert 'class="fl-resource-promo"' not in home_markup
+assert 'class="fl-free-intro fl-home-showcase"' not in home_markup
+assert 'class="fl-resource-promo"' in (DIST/BY_ID["verktyg"].output).read_text(encoding="utf-8")
+assert "<h1>Fler affärer. Enklare arbetsvardag.</h1>" in home_markup
+assert "Digitala lösningar för små och medelstora företag." in home_markup
+assert "Hitta nya kunder och affärsmöjligheter." in home_markup
+assert "Spara tid och förenkla arbetsvardagen." in home_markup
+for key, label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):
+    page_markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
+    assert re.search(r'<h1\b[^>]*>'+label+r'</h1>', page_markup)
+    assert '<span class="fl-main-label">'+label+'</span>' in home_markup
+    assert '>'+label+'</a>' in home_markup
+for key in ("hem","affarsmatch"):
+    page_markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
+    assert page_markup.count('class="fl-match-flow"') == 1
+    assert 'class="am-radar"' not in page_markup
 # AI-agents illustration is a separate editorial section, not part of the interactive app.
 eff_page = DIST/BY_ID["effektiviseringsanalys"].output
 eff_markup = eff_page.read_text(encoding="utf-8")
@@ -203,6 +217,13 @@ assert "Web3Forms kan även lagra" not in privacy_markup
 assert "Klagomål om personuppgiftshantering" in privacy_markup
 assert privacy_markup.count('class="info-card"') == 7
 match_markup = (DIST/BY_ID["affarsmatch"].output).read_text(encoding="utf-8")
+assert match_markup.count('id="fl-match-service-promise"') == 1
+assert "Arbetet utförs <span>åt er.</span>" in match_markup
+assert "Ni behöver inte lära er ytterligare ett system." in match_markup
+assert 'class="fl-match-service-details"' not in match_markup
+assert 'id="fl-am-signals-title"' not in match_markup
+assert re.search(r'</header>\s*<article id="affarsmatch-page-hero"', match_markup)
+assert match_markup.index('id="fl-match-service-promise"') < match_markup.index('id="affarsmatch-method-title"') < match_markup.index('id="affarsmatch-leveransexempel"')
 assert "fornamn.efternamn@nordhamn.example" in match_markup and "Karin Ek" not in match_markup
 assert "Hej Karin!" not in match_markup and "karin.ek@nordhamn.example" not in match_markup
 for key, selector in (("resurser", ".fl-resources-hero::after"),):

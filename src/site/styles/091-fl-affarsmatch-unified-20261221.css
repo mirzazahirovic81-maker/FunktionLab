@@ -7,48 +7,12 @@
 #affarsmatch-page-hero .fl-match-method-layout {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(185px,36%);
-  grid-template-areas:"copy radar";
+  grid-template-areas:"copy visual";
   align-items:center;
   gap:clamp(18px,3vw,32px);
   padding:clamp(18px,3vw,32px);
 }
-#affarsmatch-page-hero .fl-match-radar-hero {
-  grid-area:radar;
-  position:relative;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  isolation:isolate;
-  margin:0;
-  min-height:0;
-  padding:8px;
-  box-sizing:border-box;
-  width:100%;
-  max-width:350px;
-  justify-self:end;
-  aspect-ratio:1.15;
-  border:1px solid #cce3e4;
-  border-radius:14px;
-  background:
-    linear-gradient(90deg,transparent 49.9%,#368f991a 50%,transparent 50.1%),
-    radial-gradient(ellipse at center,#c8e8e4 0%,#e0f2f0 38%,#f3f9f9 78%);
-}
-#affarsmatch-page-hero .fl-match-radar-hero::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:100%;
-  height:100%;
-  background:repeating-radial-gradient(circle at center,transparent 0 40px,#388f9915 41px 42px,transparent 43px 57px);
-  mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);
-  pointer-events:none;
-}
-#affarsmatch-page-hero .fl-match-radar-hero .am-radar {
-  width:min(86%,270px);
-  max-width:100%;
-  margin:0;
-  filter:none;
-}
+#affarsmatch-page-hero .fl-match-flow {grid-area:visual;}
 #affarsmatch-page-hero .fl-match-intro {
   grid-area:copy;
   padding:0;
@@ -121,14 +85,8 @@
 @media(max-width:820px) {
   #affarsmatch-page-hero .fl-match-method-layout {
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"radar" "copy";
+    grid-template-areas:"copy" "visual";
     gap:16px;
   }
   #affarsmatch-page-hero .fl-match-intro h2 {margin-bottom:16px}
-  #affarsmatch-page-hero .fl-match-radar-hero {max-width:210px;justify-self:center;aspect-ratio:1.35;padding:5px}
-  #affarsmatch-page-hero .fl-match-radar-hero .am-radar {width:150px;max-width:85%}
-}
-@media(prefers-reduced-motion:reduce) {
-  #affarsmatch-page-hero .fl-match-radar-hero .fl-radar-sweep,
-  #affarsmatch-page-hero .fl-match-radar-hero .fl-radar-point {animation:none!important}
 }

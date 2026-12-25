@@ -24,10 +24,10 @@ class Page:
         return self.path.strip("/") + "/index.html" if self.path != "/" else "index.html"
 
 SERVICES = (
-    Page("hem", "/", "FunktionLab | Digitalt serviceföretag för mindre företag", "FunktionLab hjälper mindre och medelstora företag med affärsmatchning, effektivisering och interaktiva webblösningar.", "home"),
-    Page("affarsmatch", "/affarsmatchning/", "B2B-prospektering och affärsmatchning | FunktionLab", "Datadriven B2B-prospektering och leadsgenerering för mindre företag. Affärsmatch identifierar affärssignaler och tar fram kvalificerade kundförslag för er kundanskaffning.", "affarsmatchning"),
-    Page("effektiviseringsanalys", "/effektivisering/", "Effektivisering och automatisering för företag | FunktionLab", "Identifiera tidskrävande arbetsuppgifter och möjligheter till förenkling och automatisering. Börja med en kostnadsfri självanalys.", "effektivisering"),
-    Page("foretag", "/interaktiva-webblosningar/", "Interaktiva webbplatser och digitala kundverktyg | FunktionLab", "Behovsanpassade interaktiva webbplatser, offertassistenter, kalkylatorer och interna digitala verktyg för försäljning, planering, uppföljning och beslutsstöd. Utveckling av kompletta webbplatser och integration av funktioner i befintliga.", "interaktiva-webblosningar"),
+    Page("hem", "/", "FunktionLab | Fler affärer. Enklare arbetsvardag.", "FunktionLab hjälper mindre och medelstora företag med affärsmatchning, effektivisering och interaktiva webblösningar.", "home"),
+    Page("affarsmatch", "/affarsmatchning/", "Hitta nya kunder | B2B-prospektering och affärsmatchning | FunktionLab", "Datadriven B2B-prospektering och leadsgenerering för mindre företag. Affärsmatch identifierar affärssignaler och tar fram kvalificerade kundförslag för er kundanskaffning.", "affarsmatchning"),
+    Page("effektiviseringsanalys", "/effektivisering/", "Effektivisera arbetet | Automatisering för företag | FunktionLab", "Identifiera tidskrävande arbetsuppgifter och möjligheter till förenkling och automatisering. Börja med en kostnadsfri självanalys.", "effektivisering"),
+    Page("foretag", "/interaktiva-webblosningar/", "Utveckla er webbplats | Interaktiva webbplatser och kundverktyg | FunktionLab", "Behovsanpassade interaktiva webbplatser, offertassistenter, kalkylatorer och interna digitala verktyg för försäljning, planering, uppföljning och beslutsstöd. Utveckling av kompletta webbplatser och integration av funktioner i befintliga.", "interaktiva-webblosningar"),
     Page("verktyg", "/kostnadsfria-verktyg/", "Kostnadsfria digitala arbetsverktyg | FunktionLab", "Räkna, jämför och analysera med digitala arbetsverktyg utan kostnad och utan konto. Hitta verktyg för ekonomi, energi och arbetsuppgifter.", "kostnadsfria-verktyg"),
     Page("forslag", "/kontakt/", "Kontakta FunktionLab | Skicka en förfrågan", "Berätta vad ert företag behöver hjälp med. Kontakta FunktionLab för affärsmatchning, effektivisering eller interaktiva webblösningar.", "kontakt"),
     Page("om", "/om/", "Om FunktionLab | Digitalt serviceföretag", "Läs om FunktionLab, grundaren Mirza Zahirovic och ambitionen att göra digital teknik tillgänglig för mindre och medelstora företag.", "om"),
@@ -68,8 +68,8 @@ LEGACY_HASHES["lab-tools"] += "#lab-tools"
 LEGACY_HASHES["fl-business-demo"] += "#fl-business-demo"
 LEGACY_HASHES["find-or-request"] = "/kostnadsfria-verktyg/#lab-tools"
 LABELS = {
-    "hem":"Startsida", "affarsmatch":"Affärsmatchning", "effektiviseringsanalys":"Effektivisering",
-    "foretag":"Interaktiva webblösningar", "verktyg":"Kostnadsfria verktyg",
+    "hem":"Startsida", "affarsmatch":"Hitta nya kunder", "effektiviseringsanalys":"Effektivisera arbetet",
+    "foretag":"Utveckla er webbplats", "verktyg":"Kostnadsfria verktyg",
     "forslag":"Kontakt", "om":"Om FunktionLab", "resurser":"Resurser för företagare", "information":"Informationshantering",
 }
 # Page-specific scripts, ordered by layout placement. Shared styles retain the approved cascade.

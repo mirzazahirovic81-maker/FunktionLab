@@ -1,5 +1,5 @@
 
-/* Startsidan: låt den animerade radarn vara tjänstens signaturmotiv. */
+/* Startsidan: ett konkret flöde från erbjudande till kundförslag. */
 #affarsmatch-home-card.fl-match-light {
   border-color:#bcdadd;
   background:linear-gradient(112deg,#fff 28%,#f0f9f8 100%)!important;
@@ -17,68 +17,143 @@
   line-height:1.4;
   margin:0 0 8px;
 }
-#affarsmatch-home-card .fl-home-radar-signature {
-  isolation:isolate;
-  position:relative;
-  display:grid;
-  place-items:center;
-  align-content:center;
-  gap:6px;
-  min-width:0;
+/* Två underlag möts i Affärsmatch och blir ett konkret kundförslag. */
+#affarsmatch-home-card .fl-match-flow,
+#affarsmatch-page-hero .fl-match-flow {
+  box-sizing:border-box;
   width:100%;
   max-width:475px;
-  box-sizing:border-box;
-  overflow:hidden;
+  min-width:0;
+  display:grid;
   justify-self:end;
+  align-content:center;
+  justify-items:stretch;
   margin:0;
-  padding:16px 16px 18px;
-  border:1px solid #214e5b;
-  border-radius:16px;
-  background:radial-gradient(ellipse at 50% 45%,#1e666d 0%,#143e50 48%,#102d40 100%);
+  padding:clamp(16px,2.1vw,25px);
+  border:1px solid #235464;
+  border-radius:17px;
+  background:radial-gradient(ellipse at 50% 30%,#225a65,#102d40 78%);
+  color:#e4f1f3;
 }
-#affarsmatch-home-card .fl-home-radar-signature::before {
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  content:"";
-  pointer-events:none;
-  background:
-    repeating-radial-gradient(circle at 50% 45%,transparent 0 42px,#91deda13 43px 44px,transparent 45px 60px),
-    linear-gradient(90deg,transparent 49.8%,#a7f1e916 50%,transparent 50.2%);
-  opacity:.75;
-  mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 100%);
+.fl-match-flow .fl-match-flow-inputs {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
-#affarsmatch-home-card .fl-home-radar-signature .am-radar {
-  margin:0;
-  width:min(72%,200px);
-  max-width:100%;
-  filter:drop-shadow(0 0 13px #51d9d644);
-}
-#affarsmatch-home-card .fl-home-radar-signature figcaption {
-  max-width:34ch;
-  margin:0;
-  font-size:clamp(13px,1.1vw,14px);
-  font-weight:550;
-  line-height:1.45;
-  letter-spacing:0;
-  color:#d2edea;
+.fl-match-flow .fl-match-flow-input {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:11px 9px;
   text-align:center;
+  border:1px solid #69b4bd70;
+  border-radius:10px;
+  background:#ffffff0b;
 }
-@media(max-width:730px) {
-  #affarsmatch-home-card .fl-match-feature {
-    grid-template-columns:minmax(0,1fr);
-    gap:18px;
-  }
-  #affarsmatch-home-card .fl-home-radar-signature {
-    max-width:none;
-    justify-self:stretch;
-    padding:12px 12px 15px;
-  }
-  #affarsmatch-home-card .fl-home-radar-signature .am-radar {
-    width:min(66%,180px);
-  }
+.fl-match-flow .fl-match-flow-input strong,
+.fl-match-flow .fl-match-flow-result strong {
+  display:block;
+  color:#f1fbfc;
+  font-size:clamp(13px,1.3vw,16px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
 }
-@media(prefers-reduced-motion:reduce) {
-  #affarsmatch-home-card .fl-home-radar-signature .fl-radar-sweep,
-  #affarsmatch-home-card .fl-home-radar-signature .fl-radar-point {animation:none!important}
+.fl-match-flow .fl-match-flow-input span,
+.fl-match-flow .fl-match-flow-result span:not(.fl-match-flow-document) {
+  display:block;
+  color:#c6e0e5;
+  font-size:12px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.fl-match-flow .fl-match-flow-join {
+  position:relative;
+  justify-self:center;
+  width:50%;
+  height:24px;
+}
+.fl-match-flow .fl-match-flow-join::before {
+  content:"";
+  position:absolute;
+  top:0;
+  height:12px;
+  inset-inline:0;
+  border-left:1.5px solid #69c5c6;
+  border-right:1.5px solid #69c5c6;
+  border-bottom:1.5px solid #69c5c6;
+}
+.fl-match-flow .fl-match-flow-join::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  height:12px;
+  border-left:1.5px solid #69c5c6;
+}
+.fl-match-flow .fl-match-flow-engine {
+  justify-self:center;
+  padding:8px 18px;
+  border:1px solid #9de5df;
+  border-radius:999px;
+  background:#d1f6ef;
+  color:#154653;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.35;
+}
+.fl-match-flow .fl-match-flow-down {
+  position:relative;
+  justify-self:center;
+  height:24px;
+  border-left:1.5px solid #69c5c6;
+}
+.fl-match-flow .fl-match-flow-down::after {
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  left:-4px;
+  bottom:3px;
+  border-bottom:1.5px solid #69c5c6;
+  border-right:1.5px solid #69c5c6;
+  transform:rotate(45deg);
+}
+.fl-match-flow .fl-match-flow-result {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:13px;
+  border:1px solid #78cbd0;
+  border-radius:11px;
+  background:#133b4d;
+}
+.fl-match-flow .fl-match-flow-result > div {min-width:0}
+.fl-match-flow .fl-match-flow-document {
+  display:grid;
+  align-content:center;
+  gap:4px;
+  flex:0 0 34px;
+  width:34px;
+  height:41px;
+  padding:7px;
+  border:1px solid #a6e3e1;
+  border-radius:5px;
+  background:#a6e3e117;
+}
+.fl-match-flow .fl-match-flow-document i {
+  display:block;
+  height:2px;
+  border-radius:2px;
+  background:#a6e3e1;
+}
+.fl-match-flow .fl-match-flow-document i:last-child {width:65%}
+@media(max-width:900px) {
+  #affarsmatch-home-card .fl-match-feature {grid-template-columns:minmax(0,1fr);gap:18px}
+  #affarsmatch-home-card .fl-match-flow,
+  #affarsmatch-page-hero .fl-match-flow {max-width:none;justify-self:stretch}
+}
+@media(max-width:550px) {
+  .fl-match-flow .fl-match-flow-input {padding:10px 6px}
 }

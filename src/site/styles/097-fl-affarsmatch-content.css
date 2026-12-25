@@ -40,25 +40,6 @@
   max-width:750px;
   margin:0 0 clamp(20px,2.6vw,30px);
 }
-#affarsmatch-section .fl-am-signal-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-#affarsmatch-section .fl-am-signal {
-  box-sizing:border-box;
-  display:grid;
-  grid-template-columns:46px minmax(0,1fr);
-  grid-template-areas:"icon title" "icon copy";
-  align-content:start;
-  align-items:start;
-  gap:5px 15px;
-  padding:clamp(15px,2vw,24px);
-  background:#f3f8f8;
-  border:1px solid #e1eeee;
-  border-radius:13px;
-  min-width:0;
-}
 #affarsmatch-section .fl-am-icon {
   display:grid;
   place-items:center;
@@ -70,22 +51,6 @@
   border-radius:12px;
 }
 #affarsmatch-section .fl-am-icon svg {display:block;width:25px;height:25px;}
-#affarsmatch-section .fl-am-signal .fl-am-icon {grid-area:icon;}
-#affarsmatch-section .fl-am-signal h3 {
-  grid-area:title;
-  margin:0;
-  color:var(--am-new-ink);
-  font-size:clamp(17px,1.45vw,20px);
-  line-height:1.27;
-  letter-spacing:-.015em;
-  overflow-wrap:anywhere;
-}
-#affarsmatch-section .fl-am-signal p {grid-area:copy;}
-#affarsmatch-section .fl-am-note {
-  margin-top:17px;
-  font-size:14px;
-  color:#547080;
-}
 /* Leveransprovet: en sammanhängande affärsbedömning och ett användbart kontaktunderlag. */
 #affarsmatch-section .fl-am-example {
   display:grid;
@@ -482,11 +447,8 @@
 }
 @media (max-width:600px) {
   #affarsmatch-section .fl-am-section {padding:21px 17px;border-radius:17px;}
-  #affarsmatch-section .fl-am-signal-grid {grid-template-columns:minmax(0,1fr);gap:10px;}
-  #affarsmatch-section .fl-am-signal {padding:15px 13px;gap:4px 12px;}
   #affarsmatch-section .fl-am-icon {width:40px;height:40px;flex-basis:40px;border-radius:10px;}
   #affarsmatch-section .fl-am-icon svg {width:23px;height:23px;}
-  #affarsmatch-section .fl-am-signal {grid-template-columns:40px minmax(0,1fr);}
   #affarsmatch-section .fl-am-report-header {padding:16px;}
   #affarsmatch-section .fl-am-report-analysis,
   #affarsmatch-section .fl-am-report-outreach {padding:17px 14px;}
@@ -499,11 +461,4 @@
   #affarsmatch-section .fl-am-industry-result {padding:2px 3px 5px;}
   #affarsmatch-section .fl-am-questions summary {padding-top:15px;padding-bottom:15px;}
   #affarsmatch-section .fl-am-questions details p {padding-right:10px;}
-}
-
-#affarsmatch-section #affarsmatch-intro-hero .fl-match-description {
-  background:#f4f9f9;
-}
-#affarsmatch-section #affarsmatch-intro-hero .fl-match-benefit-card h3 {
-  color:var(--am-new-teal);
 }
