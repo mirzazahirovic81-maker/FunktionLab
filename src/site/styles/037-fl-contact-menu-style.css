@@ -3,18 +3,15 @@
 .fl-footer .fl-footer-grid .fl-footer-contact{gap:0;min-width:0}
 .fl-footer .fl-footer-grid .fl-footer-contact a{box-sizing:border-box;max-width:100%;margin:0;text-decoration:none}
 .fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-contact-action{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  width:100%;max-width:260px;min-height:44px;padding:10px 14px;
-  border:1px solid #78c4cf;border-radius:8px;background:#a6e9eb;color:#102b43;
-  font-weight:700;line-height:1.4;margin-bottom:12px;
+  display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;
+  width:fit-content;max-width:100%;min-height:44px;padding:0;
+  border:0;border-radius:0;background:transparent;color:#9be9ef;
+  font-weight:600;line-height:1.4;margin-bottom:4px;
 }
-.fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-contact-action:hover{background:#d2f6f7;color:#102b43;text-decoration:none}
-.fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-contact-action span:last-child{flex:none;font-size:18px;line-height:1}
-.fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-mail{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;justify-content:center;padding:3px 0;color:#9be9ef}
-.fl-footer .fl-footer-contact-label{font-size:12px;font-weight:600;color:#c5d8e3}
+.fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-contact-action:hover{background:transparent;color:#d2f6f7;text-decoration:underline;text-underline-offset:3px}
+.fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-contact-action span:last-child{flex:none;font-size:16px;line-height:1}
+.fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-mail{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;justify-content:center;padding:3px 0;color:#c5d8e3}
+.fl-footer .fl-footer-contact-label{font-size:12px;font-weight:500;color:#c5d8e3}
 .fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-linkedin{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#c5d8e3;padding:4px 0}
 .fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-linkedin svg{width:20px;height:20px;flex:none}
 .fl-footer .fl-footer-grid .fl-footer-contact :is(.fl-footer-mail,.fl-footer-linkedin):hover span:last-child{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){
-  .fl-footer .fl-footer-grid .fl-footer-contact .fl-footer-contact-action{max-width:280px}
-}
