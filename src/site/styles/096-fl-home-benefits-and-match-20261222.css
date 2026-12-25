@@ -110,6 +110,7 @@
 #affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row .fl-match-service-delivery strong {
   color:#153448;
   font-weight:750;
+  white-space:nowrap;
 }
 #affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row .sd-request-cta {
   min-height:50px;
