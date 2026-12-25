@@ -147,6 +147,7 @@ def build():
             ''.join(f'  <url><loc>{ORIGIN}{page.path}</loc></url>\n' for page in PAGES)+'</urlset>\n',encoding="utf-8")
         (out/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n",encoding="utf-8")
         shutil.copy2(ROOT/"assets/favicon.ico",out/"favicon.ico")
+        shutil.copy2(ROOT/"assets/apple-touch-icon.png",out/"apple-touch-icon.png")
         (out/"404.html").write_text(
             '<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex,follow"><title>Sidan hittades inte | FunktionLab</title>'

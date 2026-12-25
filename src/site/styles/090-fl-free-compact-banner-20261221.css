@@ -36,33 +36,12 @@
 }
 #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 45%}
 
-/* Om och Kontakt har sidoställda bilder på breda skärmar. Behåll
-   den layouten och en något högre andel av motivet i respektive bild. */
-#about-section .fl-about-art {
-  aspect-ratio:1.75 / 1;
-  max-height:var(--fl-section-hero-max-height);
-  align-self:center;
-}
-#about-section .fl-about-art img {object-position:50% 50%}
+/* Kontakt har sidoställd bild på breda skärmar. */
 #request-section .fl-contact-media img {
   max-height:var(--fl-section-hero-max-height);
   aspect-ratio:2.1 / 1;
   object-fit:cover;
   object-position:50% 50%;
-}
-@media(max-width:1050px) {
-  #about-section .fl-about-art {
-    max-height:var(--fl-section-hero-max-height);
-    aspect-ratio:auto;
-  }
-  #about-section .fl-about-art img {
-    width:100%;
-    height:auto;
-    max-height:var(--fl-section-hero-max-height);
-    aspect-ratio:2.6 / 1;
-    object-fit:cover;
-    object-position:50% 46%;
-  }
 }
 @media(max-width:1040px) {
   #request-section .fl-contact-media img {
@@ -76,8 +55,7 @@
     --fl-section-hero-max-height:none;
   }
   #affarsmatch-section #affarsmatch-intro-hero .sd-signature-media img,
-  #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img,
-  #about-section .fl-about-art img {
+  #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {
     aspect-ratio:var(--fl-section-hero-ratio);
     max-height:var(--fl-section-hero-max-height);
     object-position:50% 50%;

@@ -93,6 +93,36 @@ with sync_playwright() as pw:
                 page.get_by_role("heading",name="Interaktiva webblösningar",exact=True).first.wait_for(state="visible")
             else:
                 page.locator(selector).wait_for(state="visible")
+            if route == "om":
+                hero = page.locator("#about-section .fl-about-hero")
+                expect(hero.locator("img, figure, [data-fl-wave]")).to_have_count(0)
+                expect(hero.locator(".fl-about-hero-copy")).to_be_visible()
+                assert hero.evaluate("""el => {
+                    const copy = el.querySelector('.fl-about-hero-copy');
+                    return getComputedStyle(el).display === 'block' &&
+                        Math.abs(copy.getBoundingClientRect().width - el.clientWidth) < 2;
+                }"""), "About hero must not reserve an empty image column"
+            if route == "forslag":
+                photo = page.locator("[data-fl-wave]")
+                expect(photo).to_have_count(1)
+                photo.scroll_into_view_if_needed()
+                page.wait_for_function("""() => {
+                    const el = document.querySelector('[data-fl-wave]');
+                    const svg = el.querySelector('.fl-home-wave-light');
+                    const img = el.querySelector('img');
+                    const pulse = svg.querySelector('.fl-home-wave-pulse');
+                    const ir = img.getBoundingClientRect();
+                    const sr = svg.getBoundingClientRect();
+                    return img.complete && img.naturalWidth > 0
+                        && el.classList.contains('fl-home-wave-visible')
+                        && getComputedStyle(svg).opacity === '1'
+                        && getComputedStyle(pulse).animationPlayState === 'running'
+                        && ir.width > 0 && ir.height > 0
+                        && Math.abs(ir.width - sr.width) < 2
+                        && Math.abs(ir.height - sr.height) < 2
+                        && Math.abs(ir.left - sr.left) < 2
+                        && Math.abs(ir.top - sr.top) < 2;
+                }""", timeout=8000)
         for route,buttons in TOOLS.items():
             go(route)
             section=page.locator("#"+route+"-view")

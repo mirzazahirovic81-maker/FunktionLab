@@ -292,7 +292,7 @@
       const titles={missing:'Komplettera underlaget inom ',variant:'Avgränsa ',prepare:'Förbered underlagen för ',zero:'Kontrollera tidsuppskattningen för '};
       title=(titles[a.kind]||'Kartlägg ')+a.short;
       const duration=a.base===null?'Det saknas en uppskattad arbetsinsats.':'Den angivna arbetsinsatsen är '+exact(a.base)+' timmar per vecka.';
-      const why={missing:'Vi behöver mer information innan vi kan föreslå en lösning.',variant:'Arbetet varierar. Börja med att välja vilka steg ni kan förenkla.',prepare:'Samla först de uppgifter ni behöver i ett digitalt format.',zero:'Kontrollera hur mycket tid arbetet faktiskt tar.'};
+      const why={missing:'Mer information behövs för att kunna föreslå en lösning.',variant:'Arbetet varierar. Börja med att välja vilka steg ni kan förenkla.',prepare:'Samla först de uppgifter ni behöver i ett digitalt format.',zero:'Kontrollera hur mycket tid arbetet faktiskt tar.'};
       text=duration+' '+why[a.kind]+' '+scope;
     }
     if(missing.length&&missing.length<r.rows.length)text+=' Tidsunderlag saknas för '+missing.map(x=>x.short).join(', ')+'.';
@@ -326,7 +326,7 @@
   }
   function contents(){
     switch(state.step){
-      case 0:return question('Hur många arbetar med uppgifterna?','Ange hur många som arbetar med uppgifterna ni vill undersöka. Vi använder antalet för att kontrollera tidsuppskattningen.',list('people',peopleOptions,state.people)+(state.people==='custom'?'<label class="fl-eff-custom">Antal personer <input type="number" min="1" max="100000" step="1" name="customPeople" value="'+esc(state.customPeople)+'" inputmode="numeric" required></label>':'')+'<p class="fl-eff-disclaimer">40 timmar per person och vecka används enbart som en heltidsreferens. Deltid, övertid och olika arbetstider kan påverka jämförelsen.</p>');
+      case 0:return question('Hur många arbetar med uppgifterna?','Ange hur många som arbetar med uppgifterna ni vill undersöka. Antalet används för att kontrollera tidsuppskattningen.',list('people',peopleOptions,state.people)+(state.people==='custom'?'<label class="fl-eff-custom">Antal personer <input type="number" min="1" max="100000" step="1" name="customPeople" value="'+esc(state.customPeople)+'" inputmode="numeric" required></label>':'')+'<p class="fl-eff-disclaimer">40 timmar per person och vecka används enbart som en heltidsreferens. Deltid, övertid och olika arbetstider kan påverka jämförelsen.</p>');
       case 1:return question('Vilka arbetsuppgifter tar tid?','Välj en eller flera typer av arbetsuppgifter.', '<div class="fl-eff-options">'+areas.map(a=>option('area',a.id,a.label,state.areas.includes(a.id),'checkbox')).join('')+'</div>');
       case 2:return question('Hur mycket tid tar arbetet varje vecka?','Räkna ihop tiden för alla som arbetar med uppgifterna. Räkna varje uppgift bara en gång.',chosen().map(a=>'<fieldset class="fl-eff-fieldset"><legend>'+esc(a.label)+'</legend>'+list('time-'+a.id,timeOptions,state.times[a.id],true)+(state.times[a.id]==='custom'?'<label class="fl-eff-custom">Timmar per vecka <input type="number" min="0" max="100000" step="any" name="custom-'+a.id+'" value="'+esc(state.custom[a.id]??'')+'" inputmode="decimal" required></label>':'')+'</fieldset>').join('')+'<div id="fl-eff-time-scope" aria-live="polite">'+scopeInfo(timeScope())+'</div>');
       case 3:return question('Gör ni uppgifterna på ungefär samma sätt varje gång?','Fundera på om ni brukar följa samma steg, använda liknande uppgifter och få samma typ av resultat.',list('pattern',patterns,state.pattern)+areaOverrides('pattern',patterns));
@@ -425,7 +425,7 @@
       '<p class="fl-eff-scope-caption">'+esc(scopeCaption)+'</p>'+scopeAlert+
       '<section class="fl-eff-result-areas"><div class="fl-eff-area-section-head"><h4>Förslag för era arbetsuppgifter</h4><p>Se vad ni kan undersöka och hur ni kan följa upp nyttan.'+(r.total>0?' Staplarna visar andelar av den angivna arbetstiden, inte möjliga besparingar.':'')+'</p></div><div class="fl-eff-result-list">'+r.rows.map((a,i)=>itemHtml(a,r,i)).join('')+'</div></section>'+
       example+method+
-      '<div class="fl-eff-contact"><h3>Vill ni ha hjälp att förenkla arbetet?</h3><p>Skicka era svar om ni vill ha hjälp att bedöma vad som kan förenklas. Vi tar fram ett prisförslag utifrån arbetets omfattning.</p><button class="fl-eff-button primary" type="button" data-eff-action="contact">Skicka förfrågan</button><div id="fl-eff-contact-form-wrap" hidden></div></div>'+
+      '<div class="fl-eff-contact"><h3>Vill ni ha hjälp att förenkla arbetet?</h3><p>Skicka era svar om ni vill ha hjälp att bedöma vad som kan förenklas. Prisförslaget anpassas efter arbetets omfattning.</p><button class="fl-eff-button primary" type="button" data-eff-action="contact">Skicka förfrågan</button><div id="fl-eff-contact-form-wrap" hidden></div></div>'+
       '<div class="fl-eff-actions fl-eff-result-actions"><button type="button" class="fl-eff-button" data-eff-action="back">← Ändra svar</button><button type="button" class="fl-eff-button fl-eff-reset" data-eff-action="reset">Starta om analysen</button></div></div>';
   }
   function journey(){

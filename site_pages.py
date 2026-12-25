@@ -27,11 +27,11 @@ SERVICES = (
     Page("hem", "/", "FunktionLab | Digitalt serviceföretag för mindre företag", "FunktionLab hjälper mindre och medelstora företag med affärsmatchning, effektivisering och interaktiva webblösningar.", "home"),
     Page("affarsmatch", "/affarsmatchning/", "B2B-prospektering och affärsmatchning | FunktionLab", "Datadriven B2B-prospektering och leadsgenerering för mindre företag. Affärsmatch identifierar affärssignaler och tar fram kvalificerade kundförslag för er kundanskaffning.", "affarsmatchning"),
     Page("effektiviseringsanalys", "/effektivisering/", "Effektivisering och automatisering för företag | FunktionLab", "Identifiera tidskrävande arbetsuppgifter och möjligheter till förenkling och automatisering. Börja med en kostnadsfri självanalys.", "effektivisering"),
-    Page("foretag", "/interaktiva-webblosningar/", "Interaktiva webbplatser och digitala kundverktyg | FunktionLab", "Behovsanpassade interaktiva webbplatser, offertassistenter och kalkylatorer. Vi utvecklar kompletta webbplatser och integrerar funktioner i befintliga.", "interaktiva-webblosningar"),
-    Page("verktyg", "/kostnadsfria-verktyg/", "Kostnadsfria digitala arbetsverktyg | FunktionLab", "Räkna, jämför och analysera med våra digitala arbetsverktyg utan kostnad och utan konto. Hitta verktyg för ekonomi, energi och arbetsuppgifter.", "kostnadsfria-verktyg"),
+    Page("foretag", "/interaktiva-webblosningar/", "Interaktiva webbplatser och digitala kundverktyg | FunktionLab", "Behovsanpassade interaktiva webbplatser, offertassistenter, kalkylatorer och interna digitala verktyg för försäljning, planering, uppföljning och beslutsstöd. Utveckling av kompletta webbplatser och integration av funktioner i befintliga.", "interaktiva-webblosningar"),
+    Page("verktyg", "/kostnadsfria-verktyg/", "Kostnadsfria digitala arbetsverktyg | FunktionLab", "Räkna, jämför och analysera med digitala arbetsverktyg utan kostnad och utan konto. Hitta verktyg för ekonomi, energi och arbetsuppgifter.", "kostnadsfria-verktyg"),
     Page("forslag", "/kontakt/", "Kontakta FunktionLab | Skicka en förfrågan", "Berätta vad ert företag behöver hjälp med. Kontakta FunktionLab för affärsmatchning, effektivisering eller interaktiva webblösningar.", "kontakt"),
     Page("om", "/om/", "Om FunktionLab | Digitalt serviceföretag", "Läs om FunktionLab, grundaren Mirza Zahirovic och ambitionen att göra digital teknik tillgänglig för mindre och medelstora företag.", "om"),
-    Page("information", "/informationshantering/", "Informationshantering | FunktionLab", "Så hanterar FunktionLab uppgifter när ni använder våra kostnadsfria verktyg, kontaktar oss och besöker webbplatsen.", "informationshantering"),
+    Page("information", "/informationshantering/", "Informationshantering | FunktionLab", "Så hanterar FunktionLab uppgifter vid användning av kostnadsfria verktyg, kontakt med företaget och besök på webbplatsen.", "informationshantering"),
 )
 TOOL_SLUGS = {
     "savings":"hitta-energibesparingar", "period":"jamfor-energianvandning",
@@ -80,7 +80,7 @@ SCRIPT_PAGES = {
     "015-fl-web-demo-scroll-js.js":{"foretag"}, "016-fl-industry-selector-js.js":{"hem"},
 }
 CONTACT_PAGES = SCRIPT_PAGES["006-fl-inquiry-dialog-js.js"]
-MOTION_PAGES = {"hem", "affarsmatch", "effektiviseringsanalys", "verktyg", "foretag"}
+MOTION_PAGES = {"hem", "affarsmatch", "effektiviseringsanalys", "verktyg", "foretag", "forslag"}
 XLSX_PAGES = {"savings", "period", "anomaly", "chart"}
 
 def esc(value):
@@ -175,7 +175,7 @@ def render(page):
     content = mark_heading(root_links(content,page))
     layout = layout.replace("<!-- FL_PAGE -->",content)
     layout = layout.replace("<!-- FL_ROUTE_ID -->",page.id)
-    metadata = f'<title>{esc(page.title)}</title>\n<meta name="description" content="{esc(page.description)}">\n<link rel="canonical" href="{ORIGIN}{page.path}">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="FunktionLab">\n<meta property="og:title" content="{esc(page.title)}">\n<meta property="og:description" content="{esc(page.description)}">\n<meta property="og:url" content="{ORIGIN}{page.path}">'
+    metadata = f'<title>{esc(page.title)}</title>\n<meta name="description" content="{esc(page.description)}">\n<link rel="canonical" href="{ORIGIN}{page.path}">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="FunktionLab">\n<meta property="og:title" content="{esc(page.title)}">\n<meta property="og:description" content="{esc(page.description)}">\n<meta property="og:url" content="{ORIGIN}{page.path}">'
     if page.id == "hem":
         metadata += '\n<script src="/assets/generated/legacy-navigation.js"></script>'
     layout = layout.replace("<!-- FL_META -->",metadata)

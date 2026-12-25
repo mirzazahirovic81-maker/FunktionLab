@@ -27,6 +27,7 @@ class Document(HTMLParser):
         self.headings = 0
         self.meta = {}
         self.canonicals = []
+        self.touch_icons = []
         self.active = []
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -40,6 +41,8 @@ class Document(HTMLParser):
                 self.refs.append(a[key])
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a["href"])
+        if tag == "link" and a.get("rel") == "apple-touch-icon":
+            self.touch_icons.append((a.get("href"), a.get("sizes")))
         if tag == "meta" and a.get("name"):
             self.meta[a["name"]] = a.get("content")
         if tag == "a" and "nav-btn" in a.get("class","").split() and a.get("aria-current"):
@@ -58,6 +61,12 @@ def target_for(path, ref):
 documents = {f: Document(f) for f in DIST.rglob("*.html")}
 assert (DIST / ".nojekyll").is_file()
 assert (DIST / "favicon.ico").read_bytes()[:4] == b"\x00\x00\x01\x00"
+# The PNG must be published at the root for iOS fallback and linked by every native page.
+touch_icon = (DIST / "apple-touch-icon.png").read_bytes()
+assert touch_icon == (ROOT / "assets/apple-touch-icon.png").read_bytes()
+assert touch_icon[:8] == b"\x89PNG\r\n\x1a\n"
+assert touch_icon[12:16] == b"IHDR"
+assert int.from_bytes(touch_icon[16:20], "big") == int.from_bytes(touch_icon[20:24], "big") == 180
 for forbidden in ("Backend", "src", "tests", "test-gemensam", "verktygslada-template.html"):
     assert not (DIST / forbidden).exists()
 for pattern in ("fl-soffa-*","*.py",".DS_Store"):
@@ -82,6 +91,7 @@ for page in PAGES:
     public = path.read_text(encoding="utf-8")
     source = render(page)
     assert doc.canonicals == [ORIGIN+page.path], page.id
+    assert doc.touch_icons == [("/apple-touch-icon.png", "180x180")], page.id
     assert doc.headings == 1, (page.id,doc.headings)
     assert doc.meta["description"] == page.description
     assert "<title>" in public and "FL_INCLUDE" not in public
@@ -96,6 +106,14 @@ for page in PAGES:
         elif m[2].strip() and not re.search(r"\bsrc\s*=", m[1], re.I):
             actual.append(m[2])
     assert expected == actual, ("JS order/content changed",page.id)
+    # Visual motion must be included on every page with a wave overlay.
+    has_wave = bool(re.search(r'\bdata-fl-wave="[^"]+"', public))
+    has_wave_runtime = any("One visible photograph at a time" in script for script in actual)
+    assert has_wave == has_wave_runtime, ("Wave overlay/runtime mismatch", page.id)
+    if page.id == "om":
+        assert "fl-about-art" not in public and not has_wave, page.id
+        assert not any("om-funktionlab-digital-verktygslada-signatur" in ref for ref in doc.refs)
+
     for tool in TOOLS:
         assert doc.ids[tool.id+"-view"] == int(page.id==tool.id), (page.id,tool.id)
     if page.meta:
