@@ -153,22 +153,37 @@ with sync_playwright() as pw:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
                     flow.screenshot(path=str(dest/f"{route}-kundmatchning-{width}px.png"), animations="disabled")
             if route == "hem":
-                assert page.locator("#fl-start").evaluate("""el => {
+                layout = page.locator("#fl-start").evaluate("""el => {
                     const flow=el.querySelector('#affarsmatch-home-card .fl-match-flow');
                     const photo=el.querySelector('.fl-eff-home-photo');
                     const card=flow.closest('article');
                     const lower=photo.closest('article');
-                    const a=flow.getBoundingClientRect(), b=photo.getBoundingClientRect();
-                    const c=card.getBoundingClientRect(), d=lower.getBoundingClientRect();
+                    const rect=element=>{
+                        const {left,right,top,bottom,width,height}=element.getBoundingClientRect();
+                        return {left,right,top,bottom,width,height};
+                    };
+                    const a=rect(flow), b=rect(photo), c=rect(card), d=rect(lower);
                     const near=(x,y)=>Math.abs(x-y)<=2;
                     const font=(selector)=>parseFloat(getComputedStyle(flow.querySelector(selector)).fontSize);
-                    return near(a.width,b.width) && near(a.right,c.right) && near(b.right,d.right) &&
-                        (innerWidth<=850 || near(a.left,b.left)) &&
-                        (innerWidth>850 || near(a.width,c.width)) &&
-                        flow.scrollWidth<=flow.clientWidth+1 &&
-                        font('.fl-match-flow-input strong')>=16 &&
-                        font('.fl-match-flow-input span')>=13;
-                }"""), ("Affärsmatch: fullbredd och läsbar bildtext",width)
+                    const headingSize=font('.fl-match-flow-input strong');
+                    const descriptionSize=font('.fl-match-flow-input span');
+                    const desktop=innerWidth>850;
+                    const checks={
+                        equalWidth:near(a.width,b.width),
+                        rightEdge:near(a.right,c.right)&&near(b.right,d.right),
+                        columnAlignment:!desktop||near(a.left,b.left),
+                        mobileFullWidth:desktop||(near(a.width,card.clientWidth)&&near(b.width,lower.clientWidth)),
+                        fillsHeight:!desktop||(near(a.top,c.top)&&near(a.bottom,c.bottom)&&near(b.top,d.top)&&near(b.bottom,d.bottom)),
+                        noOverflow:flow.scrollWidth<=flow.clientWidth+1,
+                        readableHeading:headingSize>=16,
+                        readableDescription:descriptionSize>=13
+                    };
+                    return {checks,flow:a,photo:b,card:c,lower:d,headingSize,descriptionSize,
+                        flowScrollWidth:flow.scrollWidth,flowClientWidth:flow.clientWidth,
+                        matchColumns:getComputedStyle(flow.parentElement).gridTemplateColumns,
+                        photoColumns:getComputedStyle(lower).gridTemplateColumns};
+                }""")
+                assert all(layout["checks"].values()), ("Affärsmatch: fullbredd och läsbar bildtext",width,layout)
                 expect(page.get_by_role("heading",name="Fler affärer. Enklare arbetsvardag.",exact=True)).to_be_visible()
                 expect(page.locator("#fl-start .fl-free-intro, #fl-start .fl-resource-promo")).to_have_count(0)
                 for key,label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):

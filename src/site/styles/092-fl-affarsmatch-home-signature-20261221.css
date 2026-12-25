@@ -7,7 +7,18 @@
   padding:0;
   overflow:hidden;
 }
+/* Båda tjänsterutorna använder samma kolumnmått. */
+#affarsmatch-home-card.fl-match-light,
+#fl-start .fl-eff-home {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+}
 #affarsmatch-home-card .fl-match-feature {
+  display:grid;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
   grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
   gap:0;
   align-items:stretch;
@@ -50,10 +61,21 @@
   border-radius:0;
   padding:clamp(16px,2vw,28px);
 }
+/* Ett bildformats proportion får inte påverka bredden på gridkolumnen.
+   Båda ytorna fyller sin kolumn. Fotot beskärs med object-fit. */
+#affarsmatch-home-card .fl-match-flow,
+#fl-start .fl-eff-home-photo {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  align-self:stretch;
+  justify-self:stretch;
+  aspect-ratio:auto;
+}
 @media(min-width:851px) {
   #affarsmatch-home-card .fl-match-flow,
   #fl-start .fl-eff-home-photo {
-    aspect-ratio:16/9;
     min-height:clamp(310px,25vw,360px);
   }
 }
