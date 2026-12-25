@@ -147,6 +147,21 @@ for page in PAGES:
 for key in ("hem","verktyg","om"):
     markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     assert ('class="fl-resource-promo"' in markup) if key != "om" else ('class="fl-vision-resource-link"' in markup)
+# Targeted editorial and presentation regression checks.
+privacy_markup = (DIST/BY_ID["information"].output).read_text(encoding="utf-8")
+assert "Externa tjänster och överföringar</h2>" not in privacy_markup
+assert "Web3Forms kan även lagra" not in privacy_markup
+assert "Klagomål om personuppgiftshantering" in privacy_markup
+assert privacy_markup.count('class="info-card"') == 7
+match_markup = (DIST/BY_ID["affarsmatch"].output).read_text(encoding="utf-8")
+assert "fornamn.efternamn@nordhamn.example" in match_markup and "Karin Ek" not in match_markup
+assert "Hej Karin!" not in match_markup and "karin.ek@nordhamn.example" not in match_markup
+for key, selector in (("om", ".fl-about-vision::after"), ("resurser", ".fl-resources-hero::after")):
+    markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
+    sheets = re.findall(r'<link rel="stylesheet" href="(/assets/generated/css/[^"]+)">', markup)
+    css = "\n".join((DIST/path.lstrip("/")).read_text(encoding="utf-8") for path in sheets)
+    assert any("logo-symbol.webp" in m for m in re.findall(re.escape(selector)+r"\s*\{([^}]*)", css))
+assert (DIST/"assets/images/logo-symbol.webp").is_file()
 catalog = documents[DIST/BY_ID["verktyg"].output]
 assert all(t.path in catalog.refs for t in TOOLS)
 assert "flPeriodReadXlsx" not in "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in documents[DIST/"index.html"].refs if ref.startswith("/assets/generated/js/"))

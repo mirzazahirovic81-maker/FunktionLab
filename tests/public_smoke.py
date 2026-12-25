@@ -103,6 +103,16 @@ with sync_playwright() as pw:
                     return getComputedStyle(el).display === 'block' &&
                         Math.abs(copy.getBoundingClientRect().width - el.clientWidth) < 2;
                 }"""), "About hero must not reserve an empty image column"
+            if route == "information":
+                info = page.locator("#information-section")
+                expect(info.locator(".info-card")).to_have_count(7)
+                expect(info.locator(".fl-editorial-hero")).to_be_visible()
+                assert info.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
+                assert info.locator(".info-card p").first.evaluate("(e) => parseFloat(getComputedStyle(e).fontSize)") <= 15
+            if route in ("om", "resurser"):
+                panel = page.locator(".fl-about-vision" if route == "om" else ".fl-resources-hero")
+                assert panel.evaluate("(e) => getComputedStyle(e, '::after').backgroundImage.includes('logo-symbol.webp')")
+                assert panel.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
             if route == "resurser":
                 expect(page.locator("#fl-resource-filter")).to_be_visible()
                 expect(page.locator("#fl-resource-results .fl-resource-card:visible")).to_have_count(12)
@@ -215,7 +225,9 @@ with sync_playwright() as pw:
         expect(page.locator(".fl-am-report-fields > div")).to_have_count(3)
         expect(page.locator(".fl-am-report-email")).to_contain_text("energikartläggning och driftoptimering")
         expect(page.locator(".fl-am-report-company")).to_contain_text("Nordhamn Fastigheter AB")
-        expect(page.locator(".fl-am-report-contact-info")).to_contain_text("karin.ek@nordhamn.example")
+        expect(page.locator(".fl-am-report-contact-info strong")).to_have_text("Kontaktperson")
+        expect(page.locator(".fl-am-report-contact-info")).to_contain_text("fornamn.efternamn@nordhamn.example")
+        expect(page.locator(".fl-am-report-email-message p").first).to_have_text("Hej!")
         expect(page.locator(".fl-am-report-email-subject")).to_contain_text("Stöd med ert energiarbete")
         assert page.locator(".fl-am-report-body, .fl-am-report-analysis, .fl-am-report-outreach, .fl-am-report-email").evaluate_all(
             "(els) => els.every(e => e.scrollWidth <= e.clientWidth + 1)"

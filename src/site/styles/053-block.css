@@ -1,2 +1,32 @@
 
 #about-section,#information-section{max-width:1000px;width:100%;margin-inline:auto;padding:0;background:transparent;border:0;box-shadow:none;text-align:left}.fl-editorial-hero{background:linear-gradient(125deg,#102d40,#185467);color:#fff;border-radius:22px;padding:clamp(24px,5vw,52px);margin-bottom:20px}.fl-editorial-hero .eyebrow{color:#a5e8ed;letter-spacing:.13em}.fl-editorial-hero h2{color:#fff;font-size:clamp(28px,5vw,46px);line-height:1.13;letter-spacing:-.035em;margin:12px 0 16px}.fl-editorial-hero p{color:#e1edf3;max-width:65ch;margin:0;line-height:1.65}.fl-editorial-lead,.fl-editorial-note,.fl-editorial-grid article,#information-section .info-card{background:#fff;border:1px solid #dce7ed;border-radius:16px;padding:clamp(20px,3vw,32px);margin:0}.fl-editorial-lead,.fl-editorial-note{margin:20px 0}.fl-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fl-editorial-grid article span{font-size:11px;font-weight:750;letter-spacing:.1em;color:#24768a}.fl-editorial-grid h3,.fl-editorial-lead h3,.fl-editorial-note h3,#information-section .info-card h2{font-size:22px;line-height:1.25;color:#102d40;margin:8px 0 12px}.fl-editorial-grid p,.fl-editorial-lead p,.fl-editorial-note p{line-height:1.7;color:#40586b}.fl-editorial-note{background:#eaf5f7}.fl-editorial-nav{display:flex;flex-wrap:wrap;gap:18px;padding:18px 4px}.fl-editorial-nav a,.fl-editorial-grid a{color:#12677b;font-weight:700;overflow-wrap:anywhere}.fl-about-popup-copy h3{font-size:16px;color:#102d40;margin:18px 0 6px}.fl-about-popup-copy .fl-popup-intro{background:#eaf5f7;border-radius:12px;padding:15px;color:#102d40}.fl-about-popup-copy .fl-about-popup-tagline{border-top:1px solid #dce7ed;padding-top:14px}.fl-contact-dialog{max-height:85dvh;overflow-y:auto}.fl-contact-dialog:has(.fl-about-popup-copy){width:min(100%,560px)}@media(max-width:650px){.fl-editorial-grid{grid-template-columns:1fr}.fl-editorial-hero{border-radius:16px}.fl-editorial-nav{flex-direction:column;gap:12px}}
+
+/* Informationshantering: lugnare introduktion och kompakt, läsbar saktext. */
+#information-section > .fl-editorial-hero {
+  background:#edf5f7;color:#173b50;border:1px solid #d5e4e9;
+  border-radius:17px;padding:clamp(20px,3vw,34px);margin-bottom:18px;
+}
+#information-section > .fl-editorial-hero h2 {
+  color:#153448;font-size:clamp(25px,3vw,34px);line-height:1.16;
+  font-weight:740;letter-spacing:-.03em;margin:0 0 10px;
+  overflow-wrap:break-word;
+}
+#information-section > .fl-editorial-hero p {
+  color:#40586b;font-size:14px;line-height:1.65;max-width:76ch;margin:0;
+}
+#information-section .info-card {
+  padding:clamp(17px,2.4vw,25px);
+}
+#information-section .info-card h2 {
+  font-size:clamp(17px,1.8vw,20px);line-height:1.3;margin:0 0 9px;
+}
+#information-section .info-card p {
+  color:#40586b;font-size:14px;line-height:1.65;
+  margin:0 0 11px;overflow-wrap:anywhere;
+}
+#information-section .info-card p:last-child {margin-bottom:0}
+#information-section .info-card:last-child:nth-child(odd) {grid-column:1 / -1}
+@media(max-width:650px) {
+  #information-section > .fl-editorial-hero {padding:20px;border-radius:15px}
+  #information-section .info-card p,#information-section > .fl-editorial-hero p {font-size:15px}
+}

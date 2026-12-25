@@ -203,9 +203,15 @@
 }
 #about-section > .fl-about-vision::after {
   content:"";position:absolute;z-index:-1;pointer-events:none;
-  width:clamp(240px,44%,560px);aspect-ratio:1;border-radius:50%;
-  right:-18%;top:-54%;border:1px solid #a4e7f321;
-  box-shadow:0 0 0 34px #a4e7f30a,0 0 0 70px #a4e7f307,0 0 0 106px #a4e7f305;
+  right:clamp(12px,3.6vw,42px);bottom:clamp(15px,3vw,38px);
+  width:clamp(190px,29%,330px);aspect-ratio:470 / 660;
+  background:url("/assets/images/logo-symbol.webp") center / contain no-repeat;
+  opacity:.13;
+}
+@media(max-width:700px) {
+  #about-section > .fl-about-vision::after {
+    right:10px;bottom:12px;width:172px;opacity:.09;
+  }
 }
 #about-section .fl-vision-layout {
   display:flex;flex-wrap:wrap;align-items:flex-start;
