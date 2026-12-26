@@ -204,7 +204,12 @@ def render(page):
         return match[1]+read(path)+match[4]
     layout=re.sub(r'(<(style|script)\b[^>]*>)\s*<!-- FL_INCLUDE (src/site/[\w./-]+) -->\s*(</\2>)',include,layout)
     shared=read(ROOT/"core.js")
-    if page.id in MOTION_PAGES: shared += '\n'+read(SITE/"scripts/visual-motion.js")
+    if page.id in MOTION_PAGES:
+        motion = read(SITE/"scripts/visual-motion.js")
+        # Behåll radar och övrig rörelse, men läs inte in ljusflödet på digitala heros.
+        if page.id in {"affarsmatch", "effektiviseringsanalys", "foretag"}:
+            motion = motion.partition("// One visible photograph at a time")[0]
+        shared += '\n'+motion
     if page.meta: shared += '\n'+read(SITE/"scripts/tool-common.js")
     if page.id in XLSX_PAGES: shared += '\n'+read(SITE/"scripts/xlsx-reader.js")
     if page.id=="verktyg": shared += '\n'+read(SITE/"scripts/catalog.js")

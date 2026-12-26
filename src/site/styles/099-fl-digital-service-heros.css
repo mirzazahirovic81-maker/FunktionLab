@@ -1,0 +1,161 @@
+/* Digitala tjänsteheros: ett gemensamt bildspråk, enbart på de tre tjänstesidorna. */
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero {
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(20px,3vw,42px);
+  padding:clamp(22px,3vw,40px);
+  margin:0 0 24px;
+  min-height:350px;
+  box-sizing:border-box;
+  background:linear-gradient(115deg,#f9fcfb 0%,#eff8f6 52%,#deefeb 100%);
+  border:1px solid #cfe2e4;
+  border-radius:22px;
+  box-shadow:none;
+  color:#153448;
+}
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero > .fl-digital-service-deck {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:clamp(14px,1.6vw,22px);
+  margin:0;
+  padding:0;
+  min-width:0;
+  width:100%;
+  background:transparent;
+}
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero .fl-digital-service-deck :is(.sd-signature-copy,.fl-service-copy) {
+  flex:0 1 auto;
+  width:100%;
+  min-width:0;
+}
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero .fl-digital-service-deck :is(.sd-signature-copy,.fl-service-copy) :is(h1,h2) {
+  color:#153448;
+  font-size:clamp(28px,3.2vw,45px);
+  line-height:1.13;
+  letter-spacing:-.04em;
+  margin:0 0 12px;
+  text-wrap:balance;
+}
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero > .fl-digital-service-media {
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  width:100%;
+  min-width:0;
+  height:auto;
+  aspect-ratio:1672/941;
+  overflow:hidden;
+  border-radius:16px;
+  background:#e4f2ef;
+}
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero > .fl-digital-service-media img {
+  display:block;
+  position:static;
+  margin:0;
+  width:100%;
+  max-width:none;
+  height:auto;
+  max-height:none;
+  aspect-ratio:1672/941;
+  object-fit:contain;
+  object-position:center;
+}
+:is(#affarsmatch-section #affarsmatch-intro-hero,
+    #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+    #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero > .fl-digital-service-media::after {
+  content:none;
+}
+:is(#effektiviseringsanalys,#fl-business-demo).fl-service-page > .fl-digital-service-hero .fl-service-actions-stack {
+  flex:0 1 auto;
+  align-items:flex-start;
+  width:fit-content;
+  max-width:100%;
+}
+:is(#effektiviseringsanalys,#fl-business-demo).fl-service-page > .fl-digital-service-hero .fl-service-actions-stack button {
+  width:100%;
+}
+/* Lyft fram utförd tjänst i samma ljusa hero utan ett stort mörkt kort. */
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .fl-match-action-row {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:16px;
+  width:100%;
+  box-sizing:border-box;
+  padding:18px;
+  border:1px solid #c2dedc;
+  border-left:3px solid #188c8d;
+  border-radius:12px;
+  background:linear-gradient(115deg,#fff,#eaf6f3);
+  color:#153448;
+  box-shadow:none;
+}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .fl-match-service-copy {
+  flex:0 1 auto;
+  width:100%;
+}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero #fl-match-service-promise {
+  color:#153448;
+  font-size:clamp(26px,2.1vw,30px);
+  margin:0 0 9px;
+  text-wrap:initial;
+}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero #fl-match-service-promise span {color:#17757a}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .fl-match-service-delivery {
+  color:#456174;
+  font-size:15px;
+  line-height:1.55;
+}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .fl-match-service-no-system {
+  color:#153448;
+  font-size:15px;
+  margin:10px 0 0;
+  border:0;
+  padding:0;
+}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .sd-signature-actions {
+  flex:0 1 auto;
+  width:fit-content;
+  max-width:100%;
+}
+#affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .sd-request-cta:focus-visible {outline-color:#17757a}
+@media (max-width:1050px) {
+  :is(#affarsmatch-section #affarsmatch-intro-hero,
+      #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+      #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero {
+    grid-template-columns:minmax(0,1fr);
+    min-height:0;
+    gap:22px;
+  }
+}
+@media (max-width:650px) {
+  :is(#affarsmatch-section #affarsmatch-intro-hero,
+      #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+      #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero {
+    padding:18px;
+    gap:18px;
+    border-radius:17px;
+  }
+  :is(#effektiviseringsanalys,#fl-business-demo).fl-service-page > .fl-digital-service-hero .fl-service-actions-stack,
+  #affarsmatch-section #affarsmatch-intro-hero.fl-digital-service-hero .sd-signature-actions {width:100%;align-items:stretch}
+  :is(#affarsmatch-section #affarsmatch-intro-hero,
+      #effektiviseringsanalys.fl-service-page > .fl-service-hero,
+      #fl-business-demo.fl-service-page > .fl-service-hero).fl-digital-service-hero > .fl-digital-service-media {border-radius:11px}
+}

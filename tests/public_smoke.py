@@ -151,6 +151,35 @@ with sync_playwright() as pw:
                 }"""), ("Återställda webberbjudanden",width)
             else:
                 page.locator(selector).wait_for(state="visible")
+            if route in ("affarsmatch", "effektiviseringsanalys", "foretag"):
+                hero = page.locator(".fl-digital-service-hero")
+                expect(hero).to_have_count(1)
+                expect(hero.locator("svg.fl-home-wave-light, [data-fl-wave]")).to_have_count(0)
+                image = hero.locator(".fl-digital-service-media img")
+                expect(image).to_have_attribute("src", "/assets/images/" + {
+                    "affarsmatch": "affarsmatch-digital-hero.webp",
+                    "effektiviseringsanalys": "effektivisering-digital-hero.webp",
+                    "foretag": "webbplatser-digital-hero.webp",
+                }[route])
+                image.evaluate("img => img.decode()")
+                assert hero.evaluate("""el => {
+                    const deck=el.querySelector('.fl-digital-service-deck');
+                    const media=el.querySelector('.fl-digital-service-media');
+                    const img=media.querySelector('img');
+                    const a=deck.getBoundingClientRect(), b=media.getBoundingClientRect();
+                    const c=img.getBoundingClientRect();
+                    const near=(x,y)=>Math.abs(x-y)<=2;
+                    return el.firstElementChild===deck && img.naturalWidth===1672 &&
+                        img.naturalHeight===941 && Math.abs(c.width/c.height-1672/941)<0.01 &&
+                        near(b.width,c.width) && near(b.height,c.height) &&
+                        getComputedStyle(img).objectFit==='contain' &&
+                        el.scrollWidth<=el.clientWidth+1 &&
+                        (innerWidth>1050 ? b.left>=a.right-1 : b.top>=a.bottom-1);
+                }"""), ("Digital tjänstehero: ordning, bildformat och layout", route, width)
+                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                if visual_dir:
+                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                    hero.screenshot(path=str(dest/f"digital-hero-{route}-{width}px.png"), animations="disabled")
             if route == "hem":
                 expect(page.locator(".fl-match-flow, .am-radar")).to_have_count(0)
                 for image_class, filename in (("fl-match-home-photo", "affarsmatch-startsida.webp"),
@@ -311,7 +340,7 @@ with sync_playwright() as pw:
                     "e => e.nextElementSibling.id === 'fl-eff-early-inquiry'")
                 picture = page.locator(".fl-eff-intro-figure img")
                 expect(picture).to_have_attribute("src", re.compile(
-                    r"/assets/images/effektivisering-arbetsflode\.jpg\?v=turkosbla$"))
+                    r"/assets/images/effektivisering-digital-hero\.webp$"))
                 picture.scroll_into_view_if_needed()
                 page.wait_for_function("""() => {
                     const image = document.querySelector('.fl-eff-intro-figure img');

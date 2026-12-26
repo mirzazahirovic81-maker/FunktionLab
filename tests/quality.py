@@ -226,7 +226,7 @@ eff_markup = eff_page.read_text(encoding="utf-8")
 assert eff_markup.index('id="fl-eff-app"') < eff_markup.index('id="fl-eff-early-inquiry"')
 assert 'id="fl-eff-automation"' not in eff_markup
 assert "AI-agenter och automatiserade arbetsflöden" not in eff_markup
-eff_image = "/assets/images/effektivisering-arbetsflode.jpg?v=turkosbla"
+eff_image = "/assets/images/effektivisering-digital-hero.webp"
 assert eff_image in documents[eff_page].refs
 home_image = "/assets/images/effektivisering-ai-agenter.webp"
 assert eff_image not in documents[DIST/BY_ID["hem"].output].refs
@@ -235,6 +235,23 @@ assert re.search(r'<div class="fl-eff-home-photo"><img src="/assets/images/effek
 assert (DIST/home_image.lstrip("/")).read_bytes() == (ROOT/home_image.lstrip("/")).read_bytes()
 for p in PAGES:
     assert (home_image in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
+# Digitala tjänsteheros: varje bild är unik för sin undersida.
+digital_heroes = (
+    ("affarsmatch", "affarsmatch-digital-hero.webp"),
+    ("effektiviseringsanalys", "effektivisering-digital-hero.webp"),
+    ("foretag", "webbplatser-digital-hero.webp"),
+)
+for key, filename in digital_heroes:
+    image_ref = "/assets/images/" + filename
+    markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
+    assert markup.count("fl-digital-service-hero") == 1
+    assert markup.count("fl-digital-service-media") == 1
+    assert markup.index("fl-digital-service-deck") < markup.index("fl-digital-service-media")
+    assert image_ref in documents[DIST/BY_ID[key].output].refs
+    assert (DIST/image_ref.lstrip("/")).read_bytes() == (ROOT/image_ref.lstrip("/")).read_bytes()
+    for p in PAGES:
+        assert (image_ref in documents[DIST/p.output].refs) == (p.output == BY_ID[key].output)
+    assert 'data-fl-wave="inner-' not in markup
 # Targeted editorial and presentation regression checks.
 privacy_markup = (DIST/BY_ID["information"].output).read_text(encoding="utf-8")
 assert "Externa tjänster och överföringar</h2>" not in privacy_markup
