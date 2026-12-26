@@ -181,6 +181,14 @@ for page in PAGES:
     scripts = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in doc.refs if ref.startswith("/assets/generated/js/"))
     assert ("Filter only the public resource directory" in scripts) == (page.id == "resurser")
 home_markup = (DIST/BY_ID["hem"].output).read_text(encoding="utf-8")
+# Huvudbilden är en unik startsidesresurs utan det tidigare ljusöverlägget.
+main_hero_image = "/assets/images/funktionlab-huvudhero-digital.webp"
+assert main_hero_image in documents[DIST/BY_ID["hem"].output].refs
+assert (DIST/main_hero_image.lstrip("/")).read_bytes() == (ROOT/main_hero_image.lstrip("/")).read_bytes()
+assert re.search(r'<figure class="fl-main-hero-photo">\s*<img src="' + re.escape(main_hero_image) + r'"[^>]*>\s*</figure>', home_markup)
+assert 'data-fl-wave="hero"' not in home_markup
+for p in PAGES:
+    assert (main_hero_image in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
 assert 'class="fl-resource-promo"' not in home_markup
 assert 'class="fl-free-intro fl-home-showcase"' not in home_markup
 assert 'class="fl-resource-promo"' in (DIST/BY_ID["verktyg"].output).read_text(encoding="utf-8")

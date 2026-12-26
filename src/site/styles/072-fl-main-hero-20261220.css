@@ -165,3 +165,9 @@
 @media(prefers-reduced-motion:reduce) {
   #fl-start .fl-main-hero-scroll,#fl-start .fl-main-hero-scroll span {animation:none;transition:none}
 }
+
+/* Huvudherons digitala illustration: behåll befintlig bildyta, visa hela motivet. */
+#fl-start .fl-main-hero-photo {
+  background:linear-gradient(90deg,#e6f7f5,#d5f1ee);
+}
+#fl-start .fl-main-hero-photo img {object-fit:contain;}

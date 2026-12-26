@@ -207,7 +207,7 @@ def render(page):
     if page.id in MOTION_PAGES:
         motion = read(SITE/"scripts/visual-motion.js")
         # Behåll radar och övrig rörelse, men läs inte in ljusflödet på digitala heros.
-        if page.id in {"affarsmatch", "effektiviseringsanalys", "foretag"}:
+        if page.id in {"hem", "affarsmatch", "effektiviseringsanalys", "foretag"}:
             motion = motion.partition("// One visible photograph at a time")[0]
         shared += '\n'+motion
     if page.meta: shared += '\n'+read(SITE/"scripts/tool-common.js")

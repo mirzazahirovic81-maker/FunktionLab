@@ -181,6 +181,27 @@ with sync_playwright() as pw:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
                     hero.screenshot(path=str(dest/f"digital-hero-{route}-{width}px.png"), animations="disabled")
             if route == "hem":
+                main_hero = page.locator("#fl-start .fl-main-hero")
+                photo = main_hero.locator(".fl-main-hero-photo")
+                expect(photo.locator("svg, [data-fl-wave]")).to_have_count(0)
+                image = photo.locator("img")
+                expect(image).to_have_attribute("src", "/assets/images/funktionlab-huvudhero-digital.webp")
+                image.evaluate("img => img.decode()")
+                assert main_hero.evaluate("""el => {
+                    const copy=el.querySelector('.fl-main-hero-copy');
+                    const media=el.querySelector('.fl-main-hero-photo');
+                    const img=media.querySelector('img');
+                    const a=copy.getBoundingClientRect(), b=media.getBoundingClientRect();
+                    const r=img.getBoundingClientRect();
+                    return img.naturalWidth===1254 && img.naturalHeight===1254 &&
+                        getComputedStyle(img).objectFit==='contain' &&
+                        r.width>0 && r.height>0 && el.scrollWidth<=el.clientWidth+1 &&
+                        (innerWidth>1100 ? b.left>=a.right-1 : a.top>=b.bottom-1);
+                }"""), ("Huvudhero: originalets layout och komplett bildmotiv",width)
+                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                if visual_dir:
+                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                    main_hero.screenshot(path=str(dest/f"huvudhero-digital-{width}px.png"), animations="disabled")
                 expect(page.locator(".fl-match-flow, .am-radar")).to_have_count(0)
                 for image_class, filename in (("fl-match-home-photo", "affarsmatch-startsida.webp"),
                                              ("fl-web-home-photo", "webbplatser-startsida.webp")):
