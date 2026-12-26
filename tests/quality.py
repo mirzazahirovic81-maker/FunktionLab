@@ -206,7 +206,15 @@ for key, label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys",
     assert '<span class="fl-main-label">'+label+'</span>' in home_markup
     assert '>'+label+'</a>' in home_markup
 match_markup = (DIST/BY_ID["affarsmatch"].output).read_text(encoding="utf-8")
-assert home_markup.count('class="fl-match-flow"') == 1
+# The two new photographs are homepage-only; the existing subpage media is retained.
+assert 'class="fl-match-flow"' not in home_markup
+for image_class, filename in (("fl-match-home-photo", "affarsmatch-startsida.webp"),
+                              ("fl-web-home-photo", "webbplatser-startsida.webp")):
+    image_ref = "/assets/images/" + filename
+    assert re.search(r'<div class="' + image_class + r'"><img src="' + re.escape(image_ref) + r'"[^>]*></div>', home_markup)
+    assert (DIST/image_ref.lstrip("/")).read_bytes() == (ROOT/image_ref.lstrip("/")).read_bytes()
+    for p in PAGES:
+        assert (image_ref in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
 assert 'class="am-radar"' not in home_markup
 assert 'class="fl-match-flow"' not in match_markup
 assert match_markup.count('class="fl-match-radar-hero"') == 1

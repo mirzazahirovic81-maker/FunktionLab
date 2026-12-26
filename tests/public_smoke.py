@@ -152,22 +152,29 @@ with sync_playwright() as pw:
             else:
                 page.locator(selector).wait_for(state="visible")
             if route == "hem":
-                flow = page.locator(".fl-match-flow")
-                expect(flow).to_be_visible()
-                expect(flow.get_by_text("Konkreta kundförslag",exact=True)).to_be_visible()
-                expect(page.locator(".am-radar")).to_have_count(0)
-                assert flow.evaluate("""el => {
-                    const inputs=[...el.querySelectorAll('.fl-match-flow-input')];
-                    const result=el.querySelector('.fl-match-flow-result');
-                    return inputs.length===2 && inputs.every(x=>x.offsetWidth>0) &&
-                        inputs[0].getBoundingClientRect().right<=inputs[1].getBoundingClientRect().left+1 &&
-                        result.getBoundingClientRect().top>=inputs[0].getBoundingClientRect().bottom &&
-                        el.scrollWidth<=el.clientWidth+1;
-                }"""), ("Affärsmatchflödet",width)
-                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
-                if visual_dir:
-                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
-                    flow.screenshot(path=str(dest/f"{route}-kundmatchning-{width}px.png"), animations="disabled")
+                expect(page.locator(".fl-match-flow, .am-radar")).to_have_count(0)
+                for image_class, filename in (("fl-match-home-photo", "affarsmatch-startsida.webp"),
+                                             ("fl-web-home-photo", "webbplatser-startsida.webp")):
+                    photo = page.locator("." + image_class)
+                    expect(photo).to_be_visible()
+                    expect(photo.locator("svg, [data-fl-wave]")).to_have_count(0)
+                    image = photo.locator("img")
+                    expect(image).to_have_attribute("src", "/assets/images/" + filename)
+                    image.scroll_into_view_if_needed()
+                    image.evaluate("img => img.decode()")
+                    assert photo.evaluate("""el => {
+                        const img=el.querySelector('img');
+                        const a=el.getBoundingClientRect(), b=img.getBoundingClientRect();
+                        const near=(x,y)=>Math.abs(x-y)<=2;
+                        return img.naturalWidth===1672 && img.naturalHeight===941 &&
+                            near(a.left,b.left) && near(a.right,b.right) &&
+                            near(a.top,b.top) && near(a.bottom,b.bottom) &&
+                            el.scrollWidth<=el.clientWidth+1;
+                    }"""), (image_class,width)
+                    visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                    if visual_dir:
+                        dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                        photo.screenshot(path=str(dest/f"{image_class}-{width}px.png"), animations="disabled")
             if route == "affarsmatch":
                 radar = page.locator("#affarsmatch-page-hero .fl-match-radar-hero")
                 expect(radar).to_be_visible()
@@ -203,7 +210,7 @@ with sync_playwright() as pw:
                     radar.screenshot(path=str(dest/f"affarsmatch-radar-{width}px.png"), animations="disabled")
             if route == "hem":
                 layout = page.locator("#fl-start").evaluate("""el => {
-                    const flow=el.querySelector('#affarsmatch-home-card .fl-match-flow');
+                    const flow=el.querySelector('#affarsmatch-home-card .fl-match-home-photo');
                     const photo=el.querySelector('.fl-eff-home-photo');
                     const card=flow.closest('article');
                     const lower=photo.closest('article');
@@ -213,9 +220,6 @@ with sync_playwright() as pw:
                     };
                     const a=rect(flow), b=rect(photo), c=rect(card), d=rect(lower);
                     const near=(x,y)=>Math.abs(x-y)<=2;
-                    const font=(selector)=>parseFloat(getComputedStyle(flow.querySelector(selector)).fontSize);
-                    const headingSize=font('.fl-match-flow-input strong');
-                    const descriptionSize=font('.fl-match-flow-input span');
                     const desktop=innerWidth>850;
                     const checks={
                         equalWidth:near(d.width,c.width),
@@ -225,16 +229,14 @@ with sync_playwright() as pw:
                         columnRatio:!desktop||Math.abs(a.width/c.width-b.width/d.width)<.015,
                         mobileFullWidth:desktop||(near(a.width,card.clientWidth)&&near(b.width,lower.clientWidth)),
                         fillsHeight:!desktop||(near(a.top,c.top)&&near(a.bottom,c.bottom)&&near(b.top,d.top)&&near(b.bottom,d.bottom)),
-                        noOverflow:flow.scrollWidth<=flow.clientWidth+1,
-                        readableHeading:headingSize>=16,
-                        readableDescription:descriptionSize>=13
+                        noOverflow:flow.scrollWidth<=flow.clientWidth+1
                     };
-                    return {checks,flow:a,photo:b,card:c,lower:d,headingSize,descriptionSize,
+                    return {checks,flow:a,photo:b,card:c,lower:d,
                         flowScrollWidth:flow.scrollWidth,flowClientWidth:flow.clientWidth,
                         matchColumns:getComputedStyle(flow.parentElement).gridTemplateColumns,
                         photoColumns:getComputedStyle(lower).gridTemplateColumns};
                 }""")
-                assert all(layout["checks"].values()), ("Affärsmatch och effektivisering: kolumnproportioner, gemensamma ytterkanter, lägre effektiviseringskort och läsbarhet",width,layout)
+                assert all(layout["checks"].values()), ("Affärsmatch och effektivisering: kolumnproportioner, gemensamma ytterkanter, lägre effektiviseringskort och full bildkolumn",width,layout)
                 # Website and industry cards: matching palette, common edges and accessible controls.
                 assert page.locator("#fl-start").evaluate("""e => {
                     const match=e.querySelector('#affarsmatch-home-card');

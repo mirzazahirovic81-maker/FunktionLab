@@ -57,6 +57,7 @@
 }
 #fl-start > .fl-web-home .fl-web-home-photo {min-height:215px}
 #fl-start > .fl-web-home .fl-web-home-photo img {object-position:center}
+#fl-start > .fl-web-home .fl-web-home-photo::after {content:none}
 @media(max-width:850px) {
   #fl-start > .fl-web-home {grid-template-columns:minmax(0,1fr)!important}
   #fl-start > .fl-web-home .fl-web-home-photo {
