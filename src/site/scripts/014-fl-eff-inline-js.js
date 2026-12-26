@@ -563,24 +563,25 @@
     report:'<path d="M5 20V4m0 16h15M9 16v-4m4 4V8m4 8V5"/>'
   };
   const flow = [
-    {key:'quote',title:'Försäljning',offset:200,jobs:[
-      {input:'Offertförfrågan',source:'Kontorsstädning via webbformulär',steps:['Samlar kundens behov','Beräknar pris och skapar offert'],output:'Offertförslag',check:'Pris och villkor granskas',detail:'Omfattning, pris och villkor',durations:[1550,2200,1650]}]},
-    {key:'report',title:'Rapportering',offset:600,jobs:[
-      {input:'Veckans verksamhetsdata',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Sammanställer rapport'],output:'Veckorapport',check:'Nyckeltal och avvikelser granskas',detail:'Nyckeltal och avvikelser',durations:[1900,2100,1800]}]}
+    {key:'quote',title:'Försäljning',jobs:[
+      {input:'Offertförfrågan',source:'Kontorsstädning via webbformulär',steps:['Samlar kundens behov','Beräknar pris och skapar offert'],output:'Offertförslag',check:'Pris och villkor granskas',detail:'Omfattning, pris och villkor',durations:[2500,3200,2300]}]},
+    {key:'report',title:'Rapportering',jobs:[
+      {input:'Veckans verksamhetsdata',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Sammanställer rapport'],output:'Veckorapport',check:'Nyckeltal och avvikelser granskas',detail:'Nyckeltal och avvikelser',durations:[2600,2900,2300]}]}
   ];
   const clamp = n => Math.max(0,Math.min(1,n));
-  const acceptMs = 700, deliverMs = 650;
+  const acceptMs = 1200, deliverMs = 1000, handoffMs = 2000;
   const total = flow.reduce((sum,lane)=>sum+lane.jobs.length,0);
-  let length = 0;
+  // Schedule each job after the previous result has been shown long enough to read.
+  let length = 0, nextStart = 200;
   flow.forEach(lane=>{
-    const start = lane.offset;
     lane.jobs.forEach(job=>{
-      job.start = start;
-      job.processAt = start+acceptMs;
+      job.start = nextStart;
+      job.processAt = nextStart+acceptMs;
       job.reviewAt = job.processAt+job.durations[0]+job.durations[1];
       job.deliverAt = job.reviewAt+job.durations[2];
       job.end = job.deliverAt+deliverMs;
-      length = Math.max(length,job.end);
+      length = job.end;
+      nextStart = job.end+handoffMs;
     });
   });
   const htmlIcon = key=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';
@@ -618,11 +619,12 @@
   }
   function stopTimer(){if(timer!==null)clearInterval(timer);timer=null;}
   function render(){
-    let completed=0;
+    let completed=0, activeTitle='';
     lanes.forEach(lane=>{
       const phases=lane.jobs.map(job=>stateAt(job,elapsed));
       const current=phases.findIndex(state=>state!=='waiting'&&state!=='done');
       const allDone=phases.every(state=>state==='done');
+      if(current>=0)activeTitle=lane.title;
       lane.jobs.forEach((job,i)=>{
         const phase=phases[i];
         if(phase==='done')completed++;
@@ -658,7 +660,7 @@
     progress.style.width=(completed/total*100)+'%';
     progress.parentElement.setAttribute('aria-valuenow',String(completed));
     demo.dataset.playing=String(playing);
-    setText(get('state'),elapsed>=length?'Båda underlagen klara':playing?'Demonstration pågår':elapsed>0?'Demonstration pausad':'Redo att starta');
+    setText(get('state'),elapsed>=length?'Båda underlagen klara':playing?(activeTitle?activeTitle+' pågår':completed===1?'Försäljning klar · rapportering väntar':'Demonstrationen startar'):elapsed>0?'Demonstration pausad':'Redo att starta');
     setText(play,elapsed>=length?'Spela igen ↻':playing?'Pausa ‖':elapsed>0?'Fortsätt ▶':'Starta demonstrationen ▶');
   }
   function updateTime(){const now=performance.now();elapsed=Math.min(length,elapsed+Math.max(0,now-last));last=now;}

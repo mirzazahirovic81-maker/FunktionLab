@@ -61,28 +61,53 @@ function harness(initial={}){
   const sel=(lane,child)=>element('[data-lane="'+lane+'"] '+child);
   n('play').events.click();
   assert.equal(root.dataset.playing,'true');
-  tick(1000);
+  tick(1500);
   assert.equal(sel('quote','[data-task="0"]').dataset.state,'active');
   assert.equal(sel('quote','[data-task="1"]').dataset.state,'waiting');
-  tick(2600);
+  assert.equal(sel('report','.fl-workflow-worker').dataset.state,'waiting');
+  assert.equal(n('state').textContent,'Försäljning pågår');
+  tick(4000);
   assert.equal(sel('quote','[data-task="0"]').dataset.state,'done');
   assert.equal(sel('quote','[data-task="1"]').dataset.state,'active');
-  assert.equal(sel('report','[data-task="0"]').dataset.state,'active');
-  tick(5500);
+  assert.equal(sel('report','[data-task="0"]').dataset.state,'waiting');
+  tick(7800);
   assert.equal(sel('quote','[data-result="0"]').dataset.state,'review');
-  assert.equal(sel('report','[data-result="0"]').dataset.state,'review');
+  assert.equal(sel('report','[data-result="0"]').dataset.state,'waiting');
+  tick(10400);
+  assert.equal(sel('quote','[data-result="0"]').dataset.state,'done');
+  assert.equal(sel('report','.fl-workflow-worker').dataset.state,'waiting');
+  assert.equal(n('count').textContent,'1 av 2 klara');
+  assert.match(n('state').textContent,/Försäljning klar/);
+  tick(12399);
+  assert.equal(sel('report','.fl-workflow-worker').dataset.state,'waiting');
   observerCallback([{isIntersecting:false}]);
   assert.equal(timer,null);
   observerCallback([{isIntersecting:true}]);
   assert.equal(timer,null); // no automatic resume
   n('play').events.click();
-  tick(8000);
+  tick(12400);
+  assert.equal(sel('report','.fl-workflow-worker').dataset.state,'receiving');
+  assert.equal(sel('quote','.fl-workflow-worker').dataset.state,'done');
+  assert.equal(n('state').textContent,'Rapportering pågår');
+  tick(14000);
+  assert.equal(sel('report','[data-task="0"]').dataset.state,'active');
+  assert.equal(sel('report','[data-task="1"]').dataset.state,'waiting');
+  tick(16500);
+  assert.equal(sel('report','[data-task="0"]').dataset.state,'done');
+  assert.equal(sel('report','[data-task="1"]').dataset.state,'active');
+  tick(19500);
+  assert.equal(sel('report','[data-result="0"]').dataset.state,'review');
+  tick(22400);
   assert.equal(n('count').textContent,'2 av 2 klara');
   assert.equal(n('progress').parentElement['aria-valuenow'],'2');
   assert.match(sel('quote','[data-result="0"] [data-result-status]').textContent,/Omfattning, pris och villkor/);
   assert.match(sel('report','[data-result="0"] [data-result-status]').textContent,/Nyckeltal och avvikelser/);
   assert.equal(timer,null);
+  n('play').events.click();
+  assert.equal(n('count').textContent,'0 av 2 klara');
+  assert.equal(sel('report','.fl-workflow-worker').dataset.state,'waiting');
   n('reset').events.click();
+  assert.equal(timer,null);
   assert.equal(n('count').textContent,'0 av 2 klara');
   assert.equal(sel('quote','[data-task="0"]').dataset.state,'waiting');
   reduced=true;mediaChange();
@@ -90,7 +115,7 @@ function harness(initial={}){
   n('play').events.click();
   assert.equal(n('count').textContent,'2 av 2 klara');
   assert.equal(timer,null);
-  console.log('PASS: Automatisering med två exempel, manuell start, bearbetning i ordning, granskning, paus, omstart och reducerad rörelse.');
+  console.log('PASS: Automatisering i följd, två sekunders läspaus mellan exemplen, manuell start, granskning, paus, omstart och reducerad rörelse.');
 }
 
 // Live web demo: same services in two website presentations, with local choices and pricing only.
