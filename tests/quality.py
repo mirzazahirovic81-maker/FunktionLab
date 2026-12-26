@@ -312,6 +312,15 @@ assert re.search(r'</header>\s*<article id="affarsmatch-page-hero"', match_marku
 assert match_markup.index('id="fl-match-service-promise"') < match_markup.index('id="affarsmatch-method-title"') < match_markup.index('id="affarsmatch-leveransexempel"')
 assert "fornamn.efternamn@nordhamn.example" in match_markup and "Karin Ek" not in match_markup
 assert "Hej Karin!" not in match_markup and "karin.ek@nordhamn.example" not in match_markup
+assert match_markup.index('class="fl-am-demo-flow"') < match_markup.index('id="affarsmatch-demo"') < match_markup.index('id="sd-output"') < match_markup.index('id="affarsmatch-leveransexempel"')
+assert 'id="sd-skip"' in match_markup and 'Visa hur vi hittar kunder' in match_markup
+assert "Så hittar vi nya kunder åt er" in match_markup
+assert "Följ ett fiktivt exempel" in match_markup
+assert 'class="fl-am-demo-stage fl-am-demo-stage-input"' in match_markup
+assert 'class="fl-am-demo-stage fl-am-demo-stage-delivery"' in match_markup
+assert "Ert erbjudande i exemplet" in match_markup and "Det ni får av Affärsmatch" in match_markup
+assert 'Se en simulerad sökning som leder fram till kundförslaget nedan.' not in match_markup
+assert 'Fiktivt kundförslag' in match_markup
 for key, selector in (("resurser", ".fl-resources-hero::after"),):
     markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     sheets = re.findall(r'<link rel="stylesheet" href="(/assets/generated/css/[^"]+)">', markup)

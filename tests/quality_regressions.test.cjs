@@ -179,3 +179,67 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.match(inv.node('inv-result-rows').innerHTML,/Excel A; test/);
   console.log('PASS: Excel-import med båda datumsystemen, minutprecision och investeringsmallens validering.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+// Affärsmatch: preview, simulated search, finished report, skip and replay.
+(async()=>{
+  const demo=harness();
+  const node=demo.node;
+  const root=node('affarsmatch-demo'),report=node('affarsmatch-leveransexempel');
+  const start=node('sd-play-inline'),skip=node('sd-skip'),caption=node('report-caption'),link=node('report-link');
+  const fields=['Demo Energi AB','Energikonsult','Energikartläggning','Fastighetsföretag'].map((example,i)=>{
+    const f=node('demo-field-'+i);f.dataset={example};f.firstElementChild={textContent:''};return f;
+  });
+  const cards=[0,1,2].map(i=>node('company-'+i));
+  const selectAll={'[data-sd-start]':[start],'.sd-field':fields,'.sd-result':cards};
+  root.querySelectorAll=s=>selectAll[s]||[];
+  root.querySelector=s=>s==='.sd-transfer'?node('wire'):s==='.fl-am-demo-report-link'?link:node(s.slice(1));
+  report.querySelector=s=>s==='.fl-am-report-caption'?caption:null;
+  const originals=node('sd-workspace'),progress=node('sd-progress'),status=node('sd-output-status'),bar=node('sd-progress-bar');
+  originals.hidden=progress.hidden=true;
+  const originalGet=demo.context.document.getElementById;
+  demo.context.document.getElementById=id=>{
+    const n=originalGet(id);
+    return n;
+  };
+  for(const n of [...fields,...cards,start,skip,caption,link,root,report,originals,progress,status,bar,node('sd-scan'),node('wire'),node('sd-result-panel'),node('sd-output')]){
+    n.classList={add(){},remove(){}};
+    n.dataset??={};n.focus=()=>{};n.scrollIntoView=()=>{};
+    n.getBoundingClientRect=()=>({top:100,bottom:400});
+  }
+  demo.context.window.innerHeight=844;
+  demo.context.matchMedia=q=>({matches:q==='(prefers-reduced-motion: reduce)'});
+  vm.runInContext(source('src/site/scripts/012-block.js'),demo.context);
+  assert.equal(report.hidden,true);
+  assert.match(status.textContent,/färdigt, fiktivt kundförslag/);
+  skip.events.click();
+  assert.equal(report.hidden,false);
+  assert.match(status.textContent,/Förhandsvisning/);
+  assert.equal(originals.hidden,true);
+  const search=start.events.click();
+  assert.equal(report.hidden,true);
+  assert.equal(start.disabled,true);
+  await search;
+  assert.equal(report.hidden,false);
+  assert.equal(link.hidden,false);
+  assert.equal(start.disabled,false);
+  assert.equal(progress.dataset.state,'complete');
+  assert.equal(bar.value,8);
+  assert.equal(bar.max,8);
+  assert.equal(caption.textContent,'Kundförslag 1 av 3 · Fiktivt exempel');
+  assert.match(status.textContent,/Nordhamn Fastigheter AB/);
+  assert.ok(cards.every(c=>!c.hidden));
+  // Skip cancels the running animation; replay must also work afterwards.
+  const interrupted=start.events.click();
+  assert.equal(report.hidden,true);
+  skip.events.click();
+  await interrupted;
+  assert.equal(report.hidden,false);
+  assert.equal(start.disabled,false);
+  assert.equal(progress.dataset.state,'complete');
+  assert.ok(fields.every(f=>f.firstElementChild.textContent===f.dataset.example));
+  await start.events.click();
+  assert.equal(report.hidden,false);
+  assert.equal(progress.dataset.state,'complete');
+  assert.ok(cards.every(c=>!c.hidden));
+  console.log('PASS: Affärsmatch förhandsvisning, exempelsökning, kundförslag, hoppa över och omstart.');
+})().catch(err=>{console.error(err);process.exitCode=1;});

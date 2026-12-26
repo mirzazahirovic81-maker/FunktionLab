@@ -797,7 +797,23 @@ with sync_playwright() as pw:
         ), "Metoden ska följa direkt efter tjänstepresentationen"
         expect(page.locator("#affarsmatch-demo .sd-result")).to_have_count(3)
         expect(page.locator(".fl-am-example #affarsmatch-demo")).to_have_count(1)
-        expect(page.locator(".fl-am-example #affarsmatch-leveransexempel")).to_be_visible()
+        expect(page.locator(".fl-am-demo-flow #sd-output #affarsmatch-leveransexempel")).not_to_be_visible()
+        expect(page.locator("#sd-workspace")).not_to_be_visible()
+        expect(page.get_by_role("button",name="Visa hur vi hittar kunder →",exact=True)).to_be_visible()
+        expect(page.get_by_role("heading",name="Så hittar vi nya kunder åt er",exact=True)).to_be_visible()
+        expect(page.locator(".fl-am-example-intro")).to_contain_text("fiktivt exempel")
+        expect(page.locator(".fl-am-demo-stage-input")).to_contain_text("Energikonsult")
+        expect(page.locator(".fl-am-demo-stage-delivery")).to_contain_text("Relevanta kundförslag")
+        assert page.locator(".fl-am-demo-description").evaluate("""e => {
+            const a=e.querySelector('.fl-am-demo-stage-input').getBoundingClientRect();
+            const b=e.querySelector('.fl-am-demo-stage-delivery').getBoundingClientRect();
+            return e.scrollWidth<=e.clientWidth+1 && Math.abs(a.width-b.width)<2 &&
+                (innerWidth>760 ? b.left>a.right && Math.abs(a.height-b.height)<2 : b.top>a.bottom);
+        }"""), ("Affärsmatch: tydligt erbjudande och kundförslag",width)
+        expect(page.locator("#sd-output-status")).to_contain_text("När sökningen är klar")
+        page.get_by_role("button",name="Visa kundförslaget direkt ↓",exact=True).click()
+        expect(page.locator("#affarsmatch-leveransexempel")).to_be_visible()
+        expect(page.locator("#sd-output-status")).to_contain_text("Förhandsvisning")
         expect(page.locator("#sd-workspace")).not_to_be_visible()
         expect(page.locator(".fl-am-report-fields > div")).to_have_count(3)
         expect(page.locator(".fl-am-report-email")).to_contain_text("energikartläggning och driftoptimering")
@@ -854,13 +870,22 @@ with sync_playwright() as pw:
             "(sections) => sections.every(e => e.scrollWidth <= e.clientWidth + 1)"
         ), ("Affärsmatch section overflow", width)
         if width == 1440:
-            page.get_by_role("button",name="▶ Visa sökprocessen",exact=True).first.click()
-            page.get_by_text("Demonstrationen är klar",exact=True).first.wait_for(state="visible",timeout=30000)
+            page.get_by_role("button",name="Visa hur vi hittar kunder →",exact=True).click()
+            expect(page.locator("#affarsmatch-leveransexempel")).not_to_be_visible()
+            page.get_by_text("Exempelsökningen är klar",exact=True).wait_for(state="visible",timeout=30000)
             expect(page.locator("#affarsmatch-demo .sd-result:visible")).to_have_count(3)
             expect(page.locator("#sd-status")).to_have_text("3 fiktiva kundförslag")
+            expect(page.locator("#affarsmatch-leveransexempel")).to_be_visible()
+            expect(page.locator(".fl-am-report-caption")).to_have_text("Kundförslag 1 av 3 · Fiktivt exempel")
+            expect(page.locator("#sd-output-status")).to_contain_text("Nordhamn Fastigheter AB")
             assert page.locator("#sd-progress-bar").evaluate("(e) => e.value === e.max && e.max === 8")
             page.get_by_role("link", name="Visa hela kundförslaget").click()
             expect(page.locator("#affarsmatch-leveransexempel .fl-am-report-header")).to_be_in_viewport(timeout=5000)
+            page.get_by_role("button",name="Sök på nytt ↻",exact=True).click()
+            page.get_by_role("button",name="Visa kundförslaget direkt ↓",exact=True).click()
+            expect(page.locator("#sd-progress")).to_have_attribute("data-state","complete")
+            expect(page.locator("#affarsmatch-leveransexempel")).to_be_visible()
+            expect(page.locator("#affarsmatch-demo .sd-result:visible")).to_have_count(3)
             go("foretag")
             page.get_by_role("button",name="Skicka förfrågan",exact=True).first.click()
             page.get_by_role("dialog").wait_for(state="visible")
