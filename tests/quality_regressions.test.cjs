@@ -19,42 +19,84 @@ function harness(initial={}){
   return {node,window,context:vm.createContext({document,window,location:{protocol:'http:'},setTimeout:fn=>fn(),clearTimeout(){}})};
 }
 
-// Live web demo: industry selection, example prices, simulated inquiry and comparison.
+// Live web demo: industry selection, realistic staged simulation and quote calculation.
 {
-  const w=harness({'fl-live-industry':'maleri','fl-live-service':'0','fl-live-time':'Inom en månad'});
+  const w=harness({'fl-live-industry':'maleri','fl-live-service':'0','fl-live-time':'Inom en månad','fl-live-extra':'0'});
   const n=id=>w.node('fl-live-'+id);
-  for(const id of ['industry','service','quantity','time','receipt','interactive','static','result-title','image']){
+  for(const id of ['industry','service','quantity','time','extra','receipt','interactive','static','result-title','image','step-1','step-2','step-3','step-4','link-1','link-2','link-3']){
     const x=n(id);x.dataset={};x.attrs={};x.setAttribute=(k,v)=>x.attrs[k]=v;
     x.replaceChildren=(...children)=>x.children=children;
     x.focus=()=>{};x.scrollIntoView=()=>{};
   }
-  w.node('fl-web-live').hidden=true;
+  w.node('fl-web-live').hidden=true;w.node('fl-web-live').dataset={};
   w.node('fl-business-demo').querySelectorAll=()=>[];
   w.context.document.createElement=()=>({});
   w.window.innerWidth=1440;
+  let reduced=false, timerIndex=0;
+  const timers=new Map();
+  w.window.matchMedia=()=>({matches:reduced});
+  w.context.setTimeout=fn=>{timers.set(++timerIndex,fn);return timerIndex;};
+  w.context.clearTimeout=id=>timers.delete(id);
+  const tick=()=>{assert.equal(timers.size,1);const [id,fn]=timers.entries().next().value;timers.delete(id);fn();};
   vm.runInContext(source('src/site/scripts/015-fl-web-demo-scroll-js.js'),w.context);
   assert.equal(w.node('fl-web-live').hidden,false);
   assert.equal(norm(n('price').textContent),'8 400 kr');
   n('quantity').value='50';n('quantity').events.input();
   assert.equal(norm(n('result-price').textContent),'12 000 kr');
   assert.equal(n('result-quantity').textContent,'50 m²');
-  n('send').events.click();assert.equal(n('receipt').dataset.sent,'true');
+  n('extra').value='1';n('extra').events.change();
+  assert.equal(norm(n('price').textContent),'13 800 kr');
+  assert.equal(n('result-extra').textContent,'Högre tak');
+  n('send').events.click();assert.equal(n('send').disabled,true);
+  assert.equal(n('receipt').dataset.sent,'false');assert.equal(n('step-1').dataset.state,'active');
+  tick();assert.equal(n('receipt').dataset.sent,'true');
   assert.equal(n('result-label').textContent,'Testförfrågan mottagen');
-  n('static').events.click();assert.equal(n('form').hidden,true);
+  tick();assert.equal(n('quote').hidden,false);
+  assert.equal(n('quote-state').textContent,'Förslag för granskning');
+  assert.equal(norm(n('quote-base').textContent),'12 000 kr');
+  assert.equal(norm(n('quote-extra').textContent),'1 800 kr');
+  assert.equal(norm(n('quote-total').textContent),'13 800 kr');
+  tick();assert.equal(n('result-label').textContent,'Exempeloffert skickad');
+  assert.equal(n('customer-confirmation').hidden,false);
+  assert.equal(n('quote-state').textContent,'Skickad till exempelkund');
+  assert.match(n('status').textContent,/Ingen verklig/);
+  assert.equal(n('send').disabled,false);assert.equal(timers.size,0);
+  n('send').events.click();assert.equal(n('send').disabled,true);
+  n('static').events.click();assert.equal(timers.size,0);
+  assert.equal(n('form').hidden,true);
   assert.equal(n('result-quantity').textContent,'Ej specificerad');
-  assert.equal(n('complete-value').textContent,'0/4');
+  assert.equal(n('complete-value').textContent,'0/5');
   assert.equal(n('receipt').dataset.sent,'false');
+  n('send').events.click();tick();tick();
+  assert.equal(n('quote').hidden,true);
+  assert.equal(n('step-4').dataset.state,'blocked');
+  assert.equal(n('result-label').textContent,'Komplettering behövs');
   n('interactive').events.click();assert.equal(n('form').hidden,false);
-  for(const [industry,price,qty] of [['vvs','3 600 kr','2 st'],['stad','2 400 kr','80 m²'],['konsult','9 500 kr','10 tim']]){
+  for(const [industry,price,qty,withExtra,parameter] of [
+    ['vvs','3 600 kr','2 st','4 500 kr','Premiummaterial'],
+    ['stad','2 400 kr','80 m²','2 880 kr','Extra grundlig'],
+    ['konsult','9 500 kr','10 tim','10 925 kr','På plats']
+  ]){
     n('industry').value=industry;n('industry').events.change();
     assert.equal(norm(n('result-price').textContent),price);
     assert.equal(n('result-quantity').textContent,qty);
+    n('extra').value='1';n('extra').events.change();
+    assert.equal(norm(n('result-price').textContent),withExtra);
+    assert.equal(n('result-extra').textContent,parameter);
+    reduced=true;n('send').events.click();
+    assert.equal(n('quote').hidden,false);assert.equal(timers.size,0);
+    assert.equal(norm(n('quote-total').textContent),withExtra);
+    reduced=false;
   }
+  n('extra').value='0';n('extra').events.change();
   n('service').value='1';n('service').events.change();
   assert.equal(norm(n('result-price').textContent),'12 000 kr');
-  n('reset').events.click();assert.equal(n('industry').value,'maleri');
+  n('send').events.click();n('reset').events.click();
+  assert.equal(timers.size,0);assert.equal(n('industry').value,'maleri');
   assert.equal(norm(n('result-price').textContent),'8 400 kr');
-  console.log('PASS: Webbplatsdemo, fyra branscher, prisberäkning, simulerad förfrågan, jämförelse och omstart.');
+  assert.equal(n('complete-value').textContent,'5/5');
+  assert.equal(n('quote').hidden,true);
+  console.log('PASS: Webbplatsdemo, fyra branschparametrar, offert med prisrader, simulerad leverans, jämförelse, avbrott, reducerad rörelse och omstart.');
 }
 
 const fd=harness({'fd-filter':'all'});

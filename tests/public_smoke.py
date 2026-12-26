@@ -183,12 +183,16 @@ with sync_playwright() as pw:
                 assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "12 000 kr"
                 expect(live.locator("#fl-live-result-quantity")).to_have_text("50 m²")
                 live.locator("#fl-live-send").click()
-                expect(live.locator("#fl-live-result-label")).to_have_text("Testförfrågan mottagen")
+                expect(live.locator("#fl-live-result-label")).to_have_text("Exempeloffert skickad", timeout=7000)
+                expect(live.locator("#fl-live-quote")).to_be_visible()
+                expect(live.locator("#fl-live-customer-confirmation")).to_be_visible()
+                assert live.locator("#fl-live-quote-total").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "12 000 kr"
                 expect(live.locator("#fl-live-status")).to_contain_text("Ingen verklig")
                 live.locator("#fl-live-static").click()
                 expect(live.locator("#fl-live-form")).to_be_hidden()
                 expect(live.locator("#fl-live-result-quantity")).to_have_text("Ej specificerad")
-                expect(live.locator("#fl-live-complete-value")).to_have_text("0/4")
+                expect(live.locator("#fl-live-complete-value")).to_have_text("0/5")
+                expect(live.locator("#fl-live-quote")).to_be_hidden()
                 expect(live.locator("#fl-live-result-message")).to_be_visible()
                 live.locator("#fl-live-interactive").click()
                 live.locator("#fl-live-industry").select_option("vvs")
@@ -197,9 +201,11 @@ with sync_playwright() as pw:
                 assert live.locator("#fl-live-image").evaluate("async e=>{await e.decode();return e.naturalWidth>0}")
                 live.locator("#fl-live-service").select_option("1")
                 assert live.locator("#fl-live-result-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "6 400 kr"
+                live.locator("#fl-live-extra").select_option("1")
+                assert live.locator("#fl-live-result-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "8 000 kr"
                 live.locator("#fl-live-reset").click()
                 expect(live.locator("#fl-live-industry")).to_have_value("maleri")
-                expect(live.locator("#fl-live-complete-value")).to_have_text("4/4")
+                expect(live.locator("#fl-live-complete-value")).to_have_text("5/5")
                 assert live.evaluate("e => e.scrollWidth <= e.clientWidth+1 && [...e.querySelectorAll('.fl-web-live-screen,.fl-web-live-receipt')].every(c => c.scrollWidth<=c.clientWidth+1)"), ("Webbdemo: ingen overflow",width)
                 assert offers.evaluate("""e => {
                     const [first,second]=e.querySelectorAll('.fl-web-offering');
