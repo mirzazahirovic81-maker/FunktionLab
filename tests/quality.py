@@ -386,6 +386,7 @@ for key, selector in (("resurser", ".fl-resources-hero::after"),):
     assert any("logo-symbol.webp" in m for m in re.findall(re.escape(selector)+r"\s*\{([^}]*)", css))
 about_markup = (DIST/BY_ID["om"].output).read_text(encoding="utf-8")
 assert 'class="fl-about-vision"' not in about_markup
+assert "Jag har tio års erfarenhet från mediebranschen inom marknadsföring, grafisk teknik och entreprenörskap samt tio års erfarenhet från fastighetsbranschen" in about_markup
 assert about_markup.count("Min övertygelse är att digital teknik ska anpassas efter företagens arbetssätt och behov, inte tvärtom.") == 1
 assert about_markup.index('class="fl-editorial-lead fl-founder"') < about_markup.index("Min övertygelse är att digital teknik ska anpassas efter företagens arbetssätt och behov, inte tvärtom.") < about_markup.index('class="fl-founder-signature"') < about_markup.index('class="fl-about-contact"')
 assert (DIST/"assets/images/logo-symbol.webp").is_file()
