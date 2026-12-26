@@ -204,7 +204,19 @@ for p in PAGES:
     assert (main_hero_image in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
 assert 'class="fl-resource-promo"' not in home_markup
 assert 'class="fl-free-intro fl-home-showcase"' not in home_markup
-assert 'class="fl-resource-promo"' in (DIST/BY_ID["verktyg"].output).read_text(encoding="utf-8")
+tools_markup = (DIST/BY_ID["verktyg"].output).read_text(encoding="utf-8")
+assert 'class="fl-resource-promo"' not in tools_markup
+assert "Utforska resurserna" not in tools_markup
+assert (DIST/BY_ID["resurser"].output).is_file()
+for page_id, next_id, label in (
+    ("affarsmatch", "effektiviseringsanalys", "Effektivisera arbetet"),
+    ("effektiviseringsanalys", "foretag", "Interaktiva webbplatser"),
+):
+    page_markup = (DIST/BY_ID[page_id].output).read_text(encoding="utf-8")
+    end_nav = re.search(r'<nav class="fl-end-nav"[^>]*>(.*?)</nav>', page_markup, re.S)
+    assert end_nav, page_id
+    assert 'href="'+BY_ID["hem"].path+'"' in end_nav[1]
+    assert 'href="'+BY_ID[next_id].path+'">'+label+' →</a>' in end_nav[1], page_id
 assert "<h1>Fler affärer. Enklare arbetsvardag.</h1>" in home_markup
 assert "Digitala lösningar för små och medelstora företag." in home_markup
 assert "Hitta nya kunder och affärsmöjligheter." in home_markup
@@ -215,6 +227,14 @@ assert web_markup.count('class="fl-web-offering"') == 2
 assert '<h3 id="fl-web-complete-title">Komplett interaktiv webbplats</h3>' in web_markup
 assert '<h3 id="fl-web-function-title">Interaktiva funktioner</h3>' in web_markup
 assert web_markup.count('class="fl-web-offering-features"') == 2
+web_features = re.findall(r'<ul class="fl-web-offering-features">(.*?)</ul>', web_markup, re.S)
+assert [part.count("<li>") for part in web_features] == [3, 2]
+for point in (
+    "Presentera era tjänster modernt och interaktivt istället för traditionellt informativt.",
+    "Behovsanpassad responsiv webbplats för dator och mobil.",
+    "Funktioner för prisberäkning, kundförfrågningar m.m.",
+):
+    assert point in web_features[0]
 assert web_markup.count('class="fl-web-primary fl-web-offering-cta"') == 2
 assert 'data-web-offering="komplett"' in web_markup and 'data-web-offering="funktion"' in web_markup
 assert "kompletta interaktiva webbplatser" in home_markup.casefold()

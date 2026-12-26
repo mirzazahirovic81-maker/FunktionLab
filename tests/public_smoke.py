@@ -215,7 +215,7 @@ with sync_playwright() as pw:
                     return e.nextElementSibling.id==='fl-web-demos' &&
                         e.scrollWidth<=e.clientWidth+1 &&
                         [first,second].every(c=>c.scrollWidth<=c.clientWidth+1 &&
-                            c.querySelectorAll('.fl-web-offering-features li').length===2 &&
+                            c.querySelectorAll('.fl-web-offering-features li').length===(c===first?3:2) &&
                             c.querySelectorAll('.fl-web-offering-cta').length===1) &&
                         same(a.width,b.width) && buttons.every(c=>c.height>=48) &&
                         (innerWidth>850 ? b.left>=a.right-1 && same(a.top,b.top) && same(a.height,b.height) &&
