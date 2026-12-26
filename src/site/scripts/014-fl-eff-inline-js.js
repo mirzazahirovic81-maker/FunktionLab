@@ -439,7 +439,7 @@
     const isResult=state.step>=titles.length;
     const earlyInquiry=document.getElementById('fl-eff-early-inquiry');
     if(earlyInquiry)earlyInquiry.hidden=isResult;
-    const analysisHeading='<header class="fl-eff-analysis-heading"><h3 id="fl-eff-analysis-title">Kostnadsfri självanalys</h3>'+(!isResult?'<p>Kartlägg era arbetsuppgifter och få ett räkneexempel på möjlig tidsbesparing.</p>':'')+'</header>';
+    const analysisHeading='<header class="fl-eff-analysis-heading"><h3 id="fl-eff-analysis-title">Kostnadsfri självanalys</h3>'+(!isResult?'<p>Kartlägg era arbetsuppgifter, få nya insikter och upptäck vad som kan förenklas med digitala lösningar.</p>':'')+'</header>';
     root.innerHTML=analysisHeading+(!isResult?'<div class="fl-eff-wizard">'+journey()+'<div class="fl-eff-panel fl-eff-question-panel">'+progress()+'<form id="fl-eff-question-form">'+contents()+'<p class="fl-eff-error" role="alert" hidden></p><div class="fl-eff-actions">'+(state.step?'<button type="button" class="fl-eff-button" data-eff-action="back">← Tillbaka</button>':'<span></span>')+'<button type="submit" class="fl-eff-button primary">'+(state.step===titles.length-1?'Visa resultatet':'Nästa fråga')+' →</button></div></form></div></div>':'<div class="fl-eff-panel fl-eff-report-panel">'+resultHtml(lastResult=calculate())+'</div>');
     if(focus){
       const heading=root.querySelector('#fl-eff-question');
