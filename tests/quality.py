@@ -157,6 +157,17 @@ for key, count in (("forslag",1),("hem",3),("affarsmatch",3),("effektiviseringsa
     markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     assert markup.count(privacy_link) == count, (key, "information links")
 assert (DIST/BY_ID["information"].output).is_file()
+# Contact: digital illustration, text first and unchanged native form.
+contact_markup = (DIST/BY_ID["forslag"].output).read_text(encoding="utf-8")
+contact_image = "/assets/images/kontakt-digital-hero.webp"
+assert contact_markup.index('class="fl-contact-intro-deck"') < contact_markup.index('class="fl-contact-media"') < contact_markup.index('id="fl-inline-form"')
+assert 'data-fl-wave=' not in contact_markup and 'kontakt-signaturbild-ljus.jpg' not in contact_markup
+assert (DIST/contact_image.lstrip("/")).read_bytes() == (ROOT/contact_image.lstrip("/")).read_bytes()
+for p in PAGES:
+    assert (contact_image in documents[DIST/p.output].refs) == (p.id == "forslag")
+assert 'action="https://api.web3forms.com/submit"' in contact_markup
+assert 'name="name"' in contact_markup and 'name="email"' in contact_markup and 'name="message"' in contact_markup
+assert 'id="fl-inline-status"' in contact_markup
 invest_doc = documents[DIST/BY_ID["invest"].output]
 invest_scripts = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in invest_doc.refs if ref.startswith("/assets/generated/js/"))
 invest_styles = "".join((DIST/ref.lstrip("/")).read_text(encoding="utf-8") for ref in invest_doc.refs if ref.startswith("/assets/generated/css/"))

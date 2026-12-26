@@ -503,26 +503,29 @@ with sync_playwright() as pw:
                 expect(page.locator('#sidebar a[data-go="resurser"]')).to_have_attribute("aria-current", "page")
                 assert page.locator("#sidebar .fl-resource-nav-label").text_content() == "Företagarstöd"
             if route == "forslag":
-                photo = page.locator("[data-fl-wave]")
-                expect(photo).to_have_count(1)
-                photo.scroll_into_view_if_needed()
-                page.wait_for_function("""() => {
-                    const el = document.querySelector('[data-fl-wave]');
-                    const svg = el.querySelector('.fl-home-wave-light');
-                    const img = el.querySelector('img');
-                    const pulse = svg.querySelector('.fl-home-wave-pulse');
-                    const ir = img.getBoundingClientRect();
-                    const sr = svg.getBoundingClientRect();
-                    return img.complete && img.naturalWidth > 0
-                        && el.classList.contains('fl-home-wave-visible')
-                        && getComputedStyle(svg).opacity === '1'
-                        && getComputedStyle(pulse).animationPlayState === 'running'
-                        && ir.width > 0 && ir.height > 0
-                        && Math.abs(ir.width - sr.width) < 2
-                        && Math.abs(ir.height - sr.height) < 2
-                        && Math.abs(ir.left - sr.left) < 2
-                        && Math.abs(ir.top - sr.top) < 2;
-                }""", timeout=8000)
+                contact = page.locator("#request-section .fl-contact-grid")
+                photo = contact.locator(".fl-contact-media img")
+                expect(contact.locator("[data-fl-wave], svg.fl-home-wave-light")).to_have_count(0)
+                expect(photo).to_have_attribute("src", "/assets/images/kontakt-digital-hero.webp")
+                photo.evaluate("img => img.decode()")
+                expect(contact.locator("#fl-contact-title")).to_have_text("Kontakt")
+                expect(contact.locator(".fl-contact-email")).to_contain_text("kontakt@funktionlab.se")
+                expect(contact.locator("#fl-inline-form button[type=submit]")).to_be_enabled()
+                assert contact.evaluate("""e => {
+                    const intro=e.querySelector('.contact-intro');
+                    const copy=intro.querySelector('.fl-contact-intro-deck');
+                    const img=intro.querySelector('.fl-contact-media img');
+                    const form=e.querySelector('.fl-form-panel');
+                    const a=intro.getBoundingClientRect(), b=form.getBoundingClientRect();
+                    const c=copy.getBoundingClientRect(), p=img.getBoundingClientRect();
+                    const button=form.querySelector('button[type=submit]').getBoundingClientRect();
+                    return intro.firstElementChild===copy && p.top >= c.bottom-1 &&
+                        img.naturalWidth===1672 && img.naturalHeight===941 &&
+                        Math.abs(p.width/p.height-1672/941)<.015 &&
+                        getComputedStyle(img).objectFit==='contain' &&
+                        e.scrollWidth<=e.clientWidth+1 && button.height>=44 &&
+                        (innerWidth>1040 ? b.left>=a.right-1 : b.top>=a.bottom-1);
+                }"""), ("Kontakt: text, bild och formulär i samma ljusa layout",width)
         # Verify the direct link and all three inquiry variants, including
         # opening the information page without discarding the typed form.
         go("forslag")

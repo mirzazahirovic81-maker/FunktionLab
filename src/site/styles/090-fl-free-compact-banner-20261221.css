@@ -36,19 +36,6 @@
 }
 #fl-business-demo.fl-service-page > .fl-service-hero > .fl-service-media img {object-position:50% 45%}
 
-/* Kontakt har sidoställd bild på breda skärmar. */
-#request-section .fl-contact-media img {
-  max-height:var(--fl-section-hero-max-height);
-  aspect-ratio:2.1 / 1;
-  object-fit:cover;
-  object-position:50% 50%;
-}
-@media(max-width:1040px) {
-  #request-section .fl-contact-media img {
-    aspect-ratio:var(--fl-section-hero-ratio);
-    object-position:50% 50%;
-  }
-}
 @media(max-width:850px) {
   :root {
     --fl-section-hero-ratio:2.1 / 1;

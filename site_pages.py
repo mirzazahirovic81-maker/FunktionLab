@@ -81,7 +81,7 @@ SCRIPT_PAGES = {
     "015-fl-web-demo-scroll-js.js":{"foretag"}, "016-fl-industry-selector-js.js":{"hem"},
 }
 CONTACT_PAGES = SCRIPT_PAGES["006-fl-inquiry-dialog-js.js"]
-MOTION_PAGES = {"hem", "affarsmatch", "effektiviseringsanalys", "verktyg", "foretag", "forslag"}
+MOTION_PAGES = {"hem", "affarsmatch", "effektiviseringsanalys", "verktyg", "foretag"}
 XLSX_PAGES = {"savings", "period", "anomaly", "chart", "peak", "invest", "offert"}
 
 def esc(value):
