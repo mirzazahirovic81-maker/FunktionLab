@@ -1,0 +1,161 @@
+/* Startsidan – en gemensam komponent för samtliga tjänstepresentationer. */
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card {
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:0!important;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  padding:0!important;
+  margin:0;
+  min-height:clamp(280px,22vw,318px);
+  border:1px solid #d5e5e6!important;
+  border-radius:22px;
+  background:#fff!important;
+  box-shadow:none;
+  color:#153448;
+  overflow:hidden;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-copy {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-self:stretch;
+  min-width:0;
+  padding:clamp(22px,3vw,34px);
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-copy h2 {
+  color:#153448!important;
+  font-size:clamp(24px,2.4vw,34px);
+  font-weight:800;
+  line-height:1.16;
+  letter-spacing:-.035em;
+  margin:0 0 12px!important;
+  text-wrap:normal;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-copy > p {
+  color:#456174!important;
+  font-size:clamp(15px,1.25vw,17px);
+  font-weight:400;
+  line-height:1.55;
+  margin:0!important;
+  min-height:4.65em;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  margin-top:18px;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions > :is(a,button) {
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:48px;
+  padding:9px 12px;
+  margin:0!important;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.3;
+  text-align:center;
+  text-decoration:none;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  border:1px solid transparent;
+  border-radius:10px;
+  box-shadow:none!important;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions > a {
+  background:var(--fl-brand-accent,#d12c82)!important;
+  border-color:var(--fl-brand-accent,#d12c82)!important;
+  color:#fff!important;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions > a:hover {
+  background:var(--fl-brand-accent-hover,#ad1f67)!important;
+  border-color:var(--fl-brand-accent-hover,#ad1f67)!important;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions > button {
+  background:#fff!important;
+  border-color:#a9ced1!important;
+  color:#185a68!important;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions > button:hover {
+  background:#e9f6f5!important;
+  color:#124d56!important;
+  border-color:#4b9ca1!important;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card :is(a,button):focus-visible {
+  outline:3px solid #258c94;
+  outline-offset:3px;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-photo {
+  box-sizing:border-box;
+  display:block;
+  position:relative;
+  grid-row:auto;
+  grid-column:auto;
+  align-self:stretch;
+  justify-self:stretch;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  margin:0;
+  aspect-ratio:16/9;
+  overflow:hidden;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-photo img {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  max-width:none;
+  height:100%;
+  max-height:none;
+  object-fit:cover;
+  object-position:center;
+}
+#fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-photo::after {content:none}
+@media(min-width:1051px) {
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions > :is(a,button) {
+    min-height:54px;
+  }
+}
+@media(max-width:1050px) {
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card {
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0;
+  }
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-photo {
+    grid-row:1;
+    grid-column:1;
+  }
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-copy {
+    grid-row:2;
+    grid-column:1;
+  }
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-copy > p {min-height:0}
+}
+@media(max-width:650px) {
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card {
+    border-radius:17px;
+  }
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card > .fl-home-service-copy {
+    padding:20px;
+  }
+  #fl-start > :is(#affarsmatch-home-card,.fl-eff-home,.fl-web-home).fl-home-service-card .fl-home-service-actions {
+    grid-template-columns:minmax(0,1fr);
+  }
+}

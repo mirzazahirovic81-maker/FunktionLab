@@ -289,33 +289,43 @@ with sync_playwright() as pw:
                     radar.screenshot(path=str(dest/f"affarsmatch-radar-{width}px.png"), animations="disabled")
             if route == "hem":
                 layout = page.locator("#fl-start").evaluate("""el => {
-                    const flow=el.querySelector('#affarsmatch-home-card .fl-match-home-photo');
-                    const photo=el.querySelector('.fl-eff-home-photo');
-                    const card=flow.closest('article');
-                    const lower=photo.closest('article');
-                    const rect=element=>{
-                        const {left,right,top,bottom,width,height}=element.getBoundingClientRect();
-                        return {left,right,top,bottom,width,height};
-                    };
-                    const a=rect(flow), b=rect(photo), c=rect(card), d=rect(lower);
+                    const cards=[...el.querySelectorAll(':scope > .fl-home-service-card')];
                     const near=(x,y)=>Math.abs(x-y)<=2;
-                    const desktop=innerWidth>850;
-                    const checks={
-                        equalWidth:near(d.width,c.width),
-                        sameEdges:near(c.left,d.left)&&near(c.right,d.right),
-                        compactHeight:!desktop||d.height<c.height,
-                        rightEdge:near(a.right,c.right)&&near(b.right,d.right),
-                        columnRatio:!desktop||Math.abs(a.width/c.width-b.width/d.width)<.015,
-                        mobileFullWidth:desktop||(near(a.width,card.clientWidth)&&near(b.width,lower.clientWidth)),
-                        fillsHeight:!desktop||(near(a.top,c.top)&&near(a.bottom,c.bottom)&&near(b.top,d.top)&&near(b.bottom,d.bottom)),
-                        noOverflow:flow.scrollWidth<=flow.clientWidth+1
-                    };
-                    return {checks,flow:a,photo:b,card:c,lower:d,
-                        flowScrollWidth:flow.scrollWidth,flowClientWidth:flow.clientWidth,
-                        matchColumns:getComputedStyle(flow.parentElement).gridTemplateColumns,
-                        photoColumns:getComputedStyle(lower).gridTemplateColumns};
+                    const desktop=innerWidth>1050;
+                    const metrics=cards.map(card=>{
+                        const copy=card.querySelector('.fl-home-service-copy');
+                        const photo=card.querySelector('.fl-home-service-photo');
+                        const actions=card.querySelector('.fl-home-service-actions');
+                        const title=copy.querySelector('h2'), body=copy.querySelector('p');
+                        const [primary,secondary]=actions.children;
+                        const rect=element=>{
+                            const {left,right,top,bottom,width,height}=element.getBoundingClientRect();
+                            return {left,right,top,bottom,width,height};
+                        };
+                        const c=rect(card), p=rect(photo), a=rect(copy), first=rect(primary), second=rect(secondary);
+                        return {c,p,a,first,second,titleFont:getComputedStyle(title).fontSize,
+                            bodyFont:getComputedStyle(body).fontSize,background:getComputedStyle(card).backgroundColor,
+                            primaryColor:getComputedStyle(primary).backgroundColor,secondaryColor:getComputedStyle(secondary).backgroundColor,
+                            radius:getComputedStyle(card).borderRadius,
+                            clean:copy.querySelectorAll('h2').length===1 && copy.querySelectorAll('p').length===1 &&
+                                actions.children.length===2 && !copy.querySelector('ul, ol') &&
+                                card.scrollWidth<=card.clientWidth+1 && copy.scrollWidth<=copy.clientWidth+1 &&
+                                first.height>=44 && second.height>=44 &&
+                                (desktop ? near(p.right,c.right)&&near(p.top,c.top)&&near(p.bottom,c.bottom)&&p.left>=a.right-1
+                                         : near(p.width,card.clientWidth)&&a.top>=p.bottom-1)
+                        };
+                    });
+                    const ref=metrics[0];
+                    return {metrics,good:metrics.length===3&&metrics.every(m=>m.clean&&
+                        near(m.c.left,ref.c.left)&&near(m.c.right,ref.c.right)&&near(m.p.width,ref.p.width)&&
+                        (!desktop||(near(m.c.height,ref.c.height)&&near(m.p.height,ref.p.height)&&
+                            near(m.first.width,ref.first.width)&&near(m.second.width,ref.second.width)))&&
+                        m.titleFont===ref.titleFont&&m.bodyFont===ref.bodyFont&&m.background===ref.background&&
+                        m.primaryColor===ref.primaryColor&&m.secondaryColor===ref.secondaryColor&&m.radius===ref.radius)};
                 }""")
-                assert all(layout["checks"].values()), ("Affärsmatch och effektivisering: kolumnproportioner, gemensamma ytterkanter, lägre effektiviseringskort och full bildkolumn",width,layout)
+                assert layout["good"], ("Enhetliga tjänstekort på startsidan",width,layout)
+                for topic in ("Affärsmatchning","Effektivisering","Interaktiv webbplats"):
+                    expect(page.locator('#fl-start > .fl-home-service-card button[data-contact-topic="'+topic+'"]')).to_be_enabled()
                 # Website and industry cards: matching palette, common edges and accessible controls.
                 assert page.locator("#fl-start").evaluate("""e => {
                     const match=e.querySelector('#affarsmatch-home-card');

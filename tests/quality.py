@@ -203,7 +203,8 @@ assert web_markup.count('class="fl-web-offerings"') == 1
 assert web_markup.count('class="fl-web-offering"') == 2
 assert "<h3>Interaktiva funktioner och interna verktyg</h3>" in web_markup
 assert "<h3>Kompletta interaktiva webbplatser</h3>" in web_markup
-assert "Kompletta interaktiva webbplatser" in home_markup
+assert "kompletta interaktiva webbplatser" in home_markup.casefold()
+assert "digitala funktioner till er befintliga webbplats" in home_markup.casefold()
 assert 'id="fl-web-benefits"' not in web_markup
 assert "Från information till interaktion" not in web_markup
 assert "Webbplatserna utvecklas med grundläggande sökmotoroptimering" not in web_markup
@@ -221,7 +222,7 @@ assert 'class="fl-match-flow"' not in home_markup
 for image_class, filename in (("fl-match-home-photo", "affarsmatch-startsida.webp"),
                               ("fl-web-home-photo", "webbplatser-startsida.webp")):
     image_ref = "/assets/images/" + filename
-    assert re.search(r'<div class="' + image_class + r'"><img src="' + re.escape(image_ref) + r'"[^>]*></div>', home_markup)
+    assert re.search(r'<div class="' + image_class + r' fl-home-service-photo"><img src="' + re.escape(image_ref) + r'"[^>]*></div>', home_markup)
     assert (DIST/image_ref.lstrip("/")).read_bytes() == (ROOT/image_ref.lstrip("/")).read_bytes()
     for p in PAGES:
         assert (image_ref in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
@@ -241,8 +242,12 @@ assert eff_image in documents[eff_page].refs
 home_image = "/assets/images/effektivisering-ai-agenter.webp"
 assert eff_image not in documents[DIST/BY_ID["hem"].output].refs
 assert home_image in documents[DIST/BY_ID["hem"].output].refs
-assert re.search(r'<div class="fl-eff-home-photo"><img src="/assets/images/effektivisering-ai-agenter.webp"[^>]*></div>', home_markup)
+assert re.search(r'<div class="fl-eff-home-photo fl-home-service-photo"><img src="/assets/images/effektivisering-ai-agenter.webp"[^>]*></div>', home_markup)
 assert (DIST/home_image.lstrip("/")).read_bytes() == (ROOT/home_image.lstrip("/")).read_bytes()
+# Startsidan använder en gemensam komponent och samma två handlingar per tjänst.
+assert len(re.findall(r'<article[^>]*class="[^"]*\bfl-home-service-card\b[^"]*"[^>]*>', home_markup)) == 3
+assert home_markup.count('class="fl-home-service-actions"') == 3
+assert re.search(r'data-contact-topic="Effektivisering">Skicka förfrågan</button>', home_markup)
 for p in PAGES:
     assert (home_image in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
 # Digitala tjänsteheros: varje bild är unik för sin undersida.
