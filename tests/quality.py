@@ -201,8 +201,11 @@ assert "Spara tid och förenkla arbetsvardagen." in home_markup
 web_markup = (DIST/BY_ID["foretag"].output).read_text(encoding="utf-8")
 assert web_markup.count('class="fl-web-offerings"') == 1
 assert web_markup.count('class="fl-web-offering"') == 2
-assert "<h3>Interaktiva funktioner och interna verktyg</h3>" in web_markup
-assert "<h3>Kompletta interaktiva webbplatser</h3>" in web_markup
+assert '<h3 id="fl-web-complete-title">Komplett interaktiv webbplats</h3>' in web_markup
+assert '<h3 id="fl-web-function-title">Interaktiva funktioner</h3>' in web_markup
+assert web_markup.count('class="fl-web-offering-features"') == 2
+assert web_markup.count('class="fl-web-primary fl-web-offering-cta"') == 2
+assert 'data-web-offering="komplett"' in web_markup and 'data-web-offering="funktion"' in web_markup
 assert "kompletta interaktiva webbplatser" in home_markup.casefold()
 assert "digitala funktioner till er befintliga webbplats" in home_markup.casefold()
 assert 'id="fl-web-benefits"' not in web_markup

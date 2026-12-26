@@ -138,18 +138,34 @@ with sync_playwright() as pw:
                 offers = page.locator(".fl-web-offerings")
                 expect(offers).to_be_visible()
                 expect(offers.locator(".fl-web-offering")).to_have_count(2)
-                for title in ("Kompletta interaktiva webbplatser", "Interaktiva funktioner och interna verktyg"):
+                for title in ("Komplett interaktiv webbplats", "Interaktiva funktioner"):
                     expect(offers.get_by_role("heading", name=title, exact=True)).to_be_visible()
                 expect(page.locator("#fl-web-benefits")).to_have_count(0)
                 expect(page.locator("#fl-web-demos .fl-web-example-card")).to_have_count(2)
                 assert offers.evaluate("""e => {
                     const [first,second]=e.querySelectorAll('.fl-web-offering');
                     const a=first.getBoundingClientRect(), b=second.getBoundingClientRect();
+                    const buttons=[first,second].map(c=>c.querySelector('.fl-web-offering-cta').getBoundingClientRect());
+                    const same=(x,y)=>Math.abs(x-y)<=2;
                     return e.nextElementSibling.id==='fl-web-demos' &&
                         e.scrollWidth<=e.clientWidth+1 &&
-                        (innerWidth>850 ? b.left>=a.right-1 && Math.abs(a.top-b.top)<=1 :
-                            b.top>=a.bottom-1 && Math.abs(a.left-b.left)<=1);
-                }"""), ("Återställda webberbjudanden",width)
+                        [first,second].every(c=>c.scrollWidth<=c.clientWidth+1 &&
+                            c.querySelectorAll('.fl-web-offering-features li').length===2 &&
+                            c.querySelectorAll('.fl-web-offering-cta').length===1) &&
+                        same(a.width,b.width) && buttons.every(c=>c.height>=48) &&
+                        (innerWidth>850 ? b.left>=a.right-1 && same(a.top,b.top) && same(a.height,b.height) &&
+                            same(buttons[0].bottom,buttons[1].bottom) :
+                            b.top>=a.bottom-1 && same(a.left,b.left));
+                }"""), ("Enhetliga webberbjudanden med säljknappar",width)
+                for option,subject,heading in (
+                    ("komplett","Förfrågan: Komplett interaktiv webbplats","Förfrågan om ny webbplats"),
+                    ("funktion","Förfrågan: Interaktiv funktion till befintlig webbplats","Förfrågan om en interaktiv funktion"),
+                ):
+                    offers.locator('button[data-web-offering="'+option+'"]').click()
+                    expect(page.get_by_role("dialog")).to_be_visible()
+                    expect(page.locator("#fl-contact-heading")).to_have_text(heading)
+                    expect(page.locator('#fl-web-request-form input[name="subject"]')).to_have_value(subject)
+                    page.get_by_role("button",name="Stäng rutan",exact=True).click()
             else:
                 page.locator(selector).wait_for(state="visible")
             if route in ("affarsmatch", "effektiviseringsanalys", "foretag"):

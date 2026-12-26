@@ -35,7 +35,7 @@
     }
     return payload;
   }
-  function show(topic){
+  function show(topic,webOffering){
     previousFocus=document.activeElement;
     previousOverflow=document.body.style.overflow;
     overlay.classList.remove('is-contact-page','is-affarsmatch-inquiry','is-web-inquiry','is-general-inquiry');
@@ -45,7 +45,15 @@
       ready=renderInquiry('fl-affarsmatch-inquiry-template','fl-affarsmatch-request-form','Förfrågan: Affärsmatchning');
     }else if(topic==='Interaktiv webbplats'){
       overlay.classList.add('is-web-inquiry');
-      ready=renderInquiry('fl-web-inquiry-template','fl-web-request-form','Förfrågan: Interaktiv webblösning');
+      const cardTitle=webOffering==='komplett'?'Förfrågan om ny webbplats':
+        webOffering==='funktion'?'Förfrågan om en interaktiv funktion':null;
+      const subject=webOffering==='komplett'?'Förfrågan: Komplett interaktiv webbplats':
+        webOffering==='funktion'?'Förfrågan: Interaktiv funktion till befintlig webbplats':'Förfrågan: Interaktiv webblösning';
+      ready=renderInquiry('fl-web-inquiry-template','fl-web-request-form',subject);
+      if(ready&&cardTitle){
+        const heading=content.querySelector('#fl-contact-heading');
+        if(heading)heading.textContent=cardTitle;
+      }
     }else{
       overlay.classList.add('is-general-inquiry');
       ready=renderInquiry('fl-general-inquiry-template','fl-page-form',topic?'Förfrågan: '+topic:null);
@@ -68,7 +76,7 @@
     if(previousFocus?.isConnected)previousFocus.focus();
   }
   document.querySelectorAll('[data-contact-trigger],#fl-contact-open').forEach(el=>el.addEventListener('click',e=>{
-    e.preventDefault();closeMenu();show(el.dataset.contactTopic||null);
+    e.preventDefault();closeMenu();show(el.dataset.contactTopic||null,el.dataset.webOffering||null);
   }));
   content.addEventListener('submit',async e=>{
     if(!['fl-page-form','fl-affarsmatch-request-form','fl-web-request-form'].includes(e.target.id))return;
