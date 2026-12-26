@@ -176,6 +176,22 @@ with sync_playwright() as pw:
                         el.scrollWidth<=el.clientWidth+1 &&
                         (innerWidth>1050 ? b.left>=a.right-1 : b.top>=a.bottom-1);
                 }"""), ("Digital tjänstehero: ordning, bildformat och layout", route, width)
+                if route in ("affarsmatch", "foretag"):
+                    assert hero.evaluate("""el => {
+                        const deck=el.querySelector('.fl-digital-service-deck');
+                        const copy=deck.querySelector('.sd-signature-copy,.fl-service-copy');
+                        const heading=copy.querySelector('h1,h2');
+                        const lead=copy.querySelector('.fl-match-service-lead,.fl-web-hero-lead');
+                        const body=copy.querySelector('p:not(.fl-match-service-lead):not(.fl-web-hero-lead)');
+                        const size=e=>parseFloat(getComputedStyle(e).fontSize);
+                        const buttons=[...deck.querySelectorAll('button')];
+                        return size(heading)>=25 && size(heading)<=32 &&
+                            size(lead)>=16 && size(lead)<=18 &&
+                            size(body)===15 &&
+                            parseFloat(getComputedStyle(el).paddingTop)<=28 &&
+                            buttons.length>0 && buttons.every(b=>b.getBoundingClientRect().height>=44) &&
+                            deck.scrollWidth<=deck.clientWidth+1;
+                    }"""), ("Kompakt tjänstehero: typografi, luft och knappar",route,width)
                 visual_dir=os.environ.get("FL_TEST_PDF_DIR")
                 if visual_dir:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
@@ -670,7 +686,8 @@ with sync_playwright() as pw:
             const r=el.getBoundingClientRect(), c=copy.getBoundingClientRect(), b=button.getBoundingClientRect();
             const style=getComputedStyle(el);
             return style.backgroundImage.includes('linear-gradient') &&
-                parseFloat(getComputedStyle(heading).fontSize)>=26 &&
+                parseFloat(getComputedStyle(heading).fontSize)>=21 &&
+                parseFloat(getComputedStyle(heading).fontSize)<=24 &&
                 el.scrollWidth<=el.clientWidth+1 &&
                 c.width>0 && b.width>0 &&
                 b.left>=r.left && b.right<=r.right+1 &&
