@@ -48,7 +48,7 @@
     <div class="fl-web-live-head">
       <div>
         <h3 id="fl-web-live-title">Så kan ni presentera era tjänster interaktivt</h3>
-        <p>Välj bransch och jämför hur samma tjänster kan presenteras på en informativ respektive en interaktiv webbplats.</p>
+        <p>Välj bransch och jämför hur samma tjänster kan presenteras på en traditionell informativ respektive en interaktiv webbplats.</p>
       </div>
       <label class="fl-web-live-industry" for="fl-live-industry">Välj bransch
         <select id="fl-live-industry">
@@ -108,15 +108,26 @@
               <select id="fl-live-extra"><option value="0">Normal takhöjd</option><option value="1">Högre tak</option></select>
             </label>
           </div>
+          <div class="fl-web-live-deduction" id="fl-live-deduction" hidden>
+            <button type="button" id="fl-live-deduction-toggle" aria-pressed="false" aria-controls="fl-live-deduction-details">Visa pris med ROT-avdrag</button>
+            <div class="fl-web-live-deduction-details" id="fl-live-deduction-details" hidden>
+              <dl>
+                <div><dt>Exempelpris före avdrag</dt><dd id="fl-live-price-before"></dd></div>
+                <div><dt>Arbetskostnad (exempel)</dt><dd id="fl-live-labour"></dd></div>
+                <div><dt id="fl-live-deduction-label">ROT-avdrag (30 %)</dt><dd id="fl-live-deduction-amount"></dd></div>
+              </dl>
+              <small>Avdraget är ett räkneexempel och förutsätter att villkoren är uppfyllda.</small>
+            </div>
+          </div>
           <div class="fl-web-live-estimate" role="status" aria-live="polite">
-            <span>Uppskattat exempelpris</span><strong id="fl-live-price">8 400 kr</strong>
+            <span id="fl-live-price-label">Uppskattat exempelpris</span><strong id="fl-live-price">8 400 kr</strong>
           </div>
           <div class="fl-web-live-bottom">
             <button type="button" class="fl-web-live-primary" id="fl-live-preview" aria-expanded="false" aria-controls="fl-live-selection">Visa mitt tjänsteval <span aria-hidden="true">→</span></button>
             <div class="fl-web-live-selection" id="fl-live-selection" hidden>
               <strong>Mitt tjänsteval</strong>
               <p id="fl-live-summary">Invändig målning · 35 m² · Normal takhöjd</p>
-              <p>Exempelpris: <b id="fl-live-summary-price">8 400 kr</b></p>
+              <p><span id="fl-live-summary-price-label">Exempelpris</span>: <b id="fl-live-summary-price">8 400 kr</b></p>
               <small>En förhandsvisning av kundens val. Inga uppgifter skickas.</small>
             </div>
           </div>
@@ -129,7 +140,7 @@
     </div>
   </div>
   <div class="fl-web-examples-intro">
-    <h3 id="fl-web-demos-title">Prova fler interaktiva funktioner</h3>
+    <h3 id="fl-web-demos-title">Prova interaktiva funktioner i sin helhet</h3>
     <p>Här kan ni prova mer utförliga exempel där kunderna själva väljer tjänster, omfattning och material och får en ungefärlig prisbild.</p>
     <p class="fl-web-demo-note">Prova funktionerna nedan. Priserna är exempel.</p>
   </div>

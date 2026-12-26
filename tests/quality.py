@@ -247,10 +247,12 @@ assert web_markup.index('class="fl-web-offerings"') < web_markup.index('id="fl-w
 assert web_markup.count('class="fl-web-example-card"') == 2
 assert web_markup.count('id="fl-web-live"') == 1
 assert web_markup.index('id="fl-web-live"') < web_markup.index('class="fl-web-examples-intro"')
-for demo_id in ("industry","static-image","image","quantity","service-0","service-1","extra","preview","selection","contact","contact-details","reset"):
+for demo_id in ("industry","static-image","image","quantity","service-0","service-1","extra","preview","selection","contact","contact-details","reset","deduction","deduction-toggle","deduction-details","price-label","price-before","labour","deduction-label","deduction-amount","summary-price-label"):
     assert web_markup.count('id="fl-live-'+demo_id+'"') == 1
 assert "Så kan ni presentera era tjänster interaktivt" in web_markup
 assert "Traditionell informationswebbplats" in web_markup
+assert "Välj bransch och jämför hur samma tjänster kan presenteras på en traditionell informativ respektive en interaktiv webbplats." in web_markup
+assert "Prova interaktiva funktioner i sin helhet" in web_markup
 assert "Fiktiva webbplatser och exempelpriser. Inga uppgifter skickas." in web_markup
 for removed in ("fl-live-quote", "fl-live-receipt", "fl-live-send", "fl-live-step-1"):
     assert 'id="'+removed+'"' not in web_markup

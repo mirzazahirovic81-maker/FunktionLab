@@ -185,6 +185,11 @@ with sync_playwright() as pw:
                 live.locator("#fl-live-quantity").fill("50")
                 assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "12 000 kr"
                 expect(live.locator("#fl-live-quantity-value")).to_have_text("50 m²")
+                expect(live.locator("#fl-live-deduction-details")).to_be_hidden()
+                live.locator("#fl-live-deduction-toggle").click()
+                expect(live.locator("#fl-live-deduction-details")).to_be_visible()
+                assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "9 480 kr"
+                live.locator("#fl-live-deduction-toggle").click()
                 live.locator("#fl-live-preview").click()
                 expect(live.locator("#fl-live-selection")).to_be_visible()
                 expect(live.locator("#fl-live-summary")).to_contain_text("50 m²")
@@ -203,8 +208,15 @@ with sync_playwright() as pw:
                 assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "6 400 kr"
                 live.locator("#fl-live-extra").select_option("1")
                 assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "8 000 kr"
+                live.locator("#fl-live-industry").select_option("stad")
+                expect(live.locator("#fl-live-deduction-toggle")).to_have_text("Visa pris med RUT-avdrag")
+                live.locator("#fl-live-deduction-toggle").click()
+                assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "1 200 kr"
+                live.locator("#fl-live-industry").select_option("konsult")
+                expect(live.locator("#fl-live-deduction")).to_be_hidden()
                 live.locator("#fl-live-reset").click()
                 expect(live.locator("#fl-live-industry")).to_have_value("maleri")
+                expect(live.locator("#fl-live-deduction-details")).to_be_hidden()
                 expect(live.locator("#fl-live-selection")).to_be_hidden()
                 assert live.evaluate("e => e.scrollWidth <= e.clientWidth+1 && [...e.querySelectorAll('.fl-web-live-screen')].every(c => c.scrollWidth<=c.clientWidth+1)"), ("Webbdemo: ingen overflow",width)
                 assert offers.evaluate("""e => {
