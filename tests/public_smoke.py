@@ -245,8 +245,16 @@ with sync_playwright() as pw:
                 assert hero_metrics[route]["CTA"]>=54
                 if route=="verktyg":
                     ref=hero_metrics["effektiviseringsanalys"]
-                    for key in ("title","body","padding"):
-                        assert abs(hero_metrics[route][key]-ref[key])<=2, ("Enhetlig verktygshero",key,width)
+                    metric=hero_metrics[route]
+                    for key in ("width","mediaWidth"):
+                        assert abs(metric[key]-ref[key])<=2, ("Bibehållen bredd i verktygshero",key,width)
+                    assert 28<=metric["title"]<=36 and 15<=metric["body"]<=16, ("Kompakt verktygshero: typografi",metric,width)
+                    assert metric["padding"]<=26
+                    if width>1050:
+                        assert metric["title"]<ref["title"] and metric["body"]<ref["body"]
+                        assert metric["height"]<=ref["height"]+24, ("Kompakt verktygshero: höjd",metric,ref)
+                    assert hero.locator(".fl-service-copy em").evaluate(
+                        "e => {const size=parseFloat(getComputedStyle(e).fontSize);return size>=16 && size<=19;}")
                     expect(hero.locator(".fl-service-copy em")).to_have_text("Använd direkt. Inspireras till egna lösningar.")
                     expect(hero.locator(".fl-tool-website-inspiration")).to_contain_text("Behovsanpassade versioner")
                     expect(hero.locator(".fl-modern-cta")).to_have_attribute("href","#lab-tools")

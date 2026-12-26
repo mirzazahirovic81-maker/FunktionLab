@@ -7,9 +7,9 @@
   grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
   align-items:center;
   gap:clamp(20px,3vw,42px);
-  padding:clamp(22px,3vw,40px);
+  padding:var(--fl-digital-hero-padding-block,clamp(22px,3vw,40px)) clamp(22px,3vw,40px);
   margin:0 0 24px;
-  min-height:clamp(350px,28vw,440px);
+  min-height:var(--fl-digital-hero-min-height,clamp(350px,28vw,440px));
   box-sizing:border-box;
   background:linear-gradient(115deg,#f9fcfb 0%,#eff8f6 52%,#deefeb 100%);
   border:1px solid #cfe2e4;
@@ -25,7 +25,7 @@
   flex-direction:column;
   align-items:flex-start;
   justify-content:center;
-  gap:clamp(14px,1.6vw,22px);
+  gap:var(--fl-digital-hero-deck-gap,clamp(14px,1.6vw,22px));
   margin:0;
   padding:0;
   min-width:0;
@@ -45,10 +45,10 @@
     #fl-business-demo.fl-service-page > .fl-service-hero,
     #catalog-view.fl-service-page > .fl-service-hero).fl-digital-service-hero .fl-digital-service-deck :is(.sd-signature-copy,.fl-service-copy) :is(h1,h2) {
   color:#153448;
-  font-size:clamp(28px,3.2vw,45px);
+  font-size:var(--fl-digital-hero-title,clamp(28px,3.2vw,45px));
   line-height:1.13;
   letter-spacing:-.04em;
-  margin:0 0 12px;
+  margin:0 0 var(--fl-digital-hero-title-gap,12px);
   text-wrap:normal;
 }
 :is(#affarsmatch-section #affarsmatch-intro-hero,
@@ -104,8 +104,8 @@
     #catalog-view.fl-service-page > .fl-service-hero).fl-digital-service-hero .fl-digital-service-deck :is(.sd-signature-copy,.fl-service-copy) > p {
   margin:0;
   max-width:76ch;
-  font-size:clamp(15px,1.35vw,18px);
-  line-height:1.6;
+  font-size:var(--fl-digital-hero-body,clamp(15px,1.35vw,18px));
+  line-height:var(--fl-digital-hero-body-leading,1.6);
   color:#456174;
 }
 /* Affärsmatch: samma rena textkolumn, utan ett separat kort. */
@@ -171,19 +171,33 @@
   max-width:100%;
   min-height:54px;
 }
-/* Verktygskatalogen behåller hela sin text men använder samma kompakta typografi. */
+/* Verktygskatalogen: kompakt textkolumn, samma horisontella mått och bildformat.
+   Variablerna är lokala för katalogens hero; övriga tjänstesidor behåller sina värden. */
+#catalog-view.fl-service-page > .fl-digital-service-hero {
+  --fl-digital-hero-padding-block:clamp(16px,2vw,26px);
+  --fl-digital-hero-min-height:clamp(320px,25vw,390px);
+  --fl-digital-hero-deck-gap:14px;
+  --fl-digital-hero-title:clamp(28px,2.6vw,36px);
+  --fl-digital-hero-title-gap:9px;
+  --fl-digital-hero-body:clamp(15px,1.15vw,16px);
+  --fl-digital-hero-body-leading:1.48;
+}
 #catalog-view.fl-service-page > .fl-digital-service-hero .fl-service-copy h1 em {
   color:#176b72;
-  font-size:clamp(17px,1.6vw,22px);
-  line-height:1.35;
-  margin-top:10px;
+  font-size:clamp(16px,1.4vw,19px);
+  line-height:1.3;
+  margin-top:7px;
 }
 :is(#affarsmatch-section #affarsmatch-intro-hero,
     #effektiviseringsanalys.fl-service-page > .fl-service-hero,
     #fl-business-demo.fl-service-page > .fl-service-hero,
     #catalog-view.fl-service-page > .fl-service-hero).fl-digital-service-hero .fl-digital-service-deck .fl-service-copy > .fl-tool-website-inspiration {
-  margin-top:16px;
-  padding-top:14px;
+  margin-top:11px;
+  padding-top:10px;
+}
+#catalog-view.fl-service-page > .fl-digital-service-hero .fl-tool-website-inspiration strong {
+  margin-bottom:4px;
+  line-height:1.35;
 }
 #catalog-view.fl-service-page > .fl-digital-service-hero .fl-service-actions-stack a.fl-modern-cta {
   min-height:54px;
@@ -205,7 +219,7 @@
       #effektiviseringsanalys.fl-service-page > .fl-service-hero,
       #fl-business-demo.fl-service-page > .fl-service-hero,
       #catalog-view.fl-service-page > .fl-service-hero).fl-digital-service-hero {
-    padding:18px;
+    padding:var(--fl-digital-hero-padding-block,18px) 18px;
     gap:18px;
     border-radius:17px;
   }
