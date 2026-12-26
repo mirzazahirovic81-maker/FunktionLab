@@ -5,6 +5,7 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import os
+import re
 import sys
 import io
 import zipfile
@@ -129,8 +130,20 @@ with sync_playwright() as pw:
         page.go_forward(wait_until="load")
         expect(page.locator("#chart-view")).to_be_visible()
 
+        bridge_type = None
         for route,selector in VIEWS.items():
             go(route)
+            if route in ("hem","foretag"):
+                bridge = page.locator(".fl-home-benefits" if route == "hem" else "#fl-web-benefits")
+                typography = bridge.evaluate("""e => {
+                    const h=e.querySelector('h2,h3'), p=e.querySelector('p');
+                    return [getComputedStyle(h).fontSize,getComputedStyle(p).fontSize,
+                        getComputedStyle(h).lineHeight,getComputedStyle(p).lineHeight];
+                }""")
+                if route == "hem":
+                    bridge_type = typography
+                else:
+                    assert typography == bridge_type, ("Samma textstorlek i båda luftiga avsnitten",width,bridge_type,typography)
             if route=="foretag":
                 page.get_by_role("heading",name="Utveckla er webbplats",exact=True).first.wait_for(state="visible")
                 expect(page.locator(".fl-web-offerings, .fl-web-offering")).to_have_count(0)
@@ -139,7 +152,7 @@ with sync_playwright() as pw:
                     "e => e.nextElementSibling.id === 'fl-web-demos'")
             else:
                 page.locator(selector).wait_for(state="visible")
-            if route in ("hem","affarsmatch"):
+            if route == "hem":
                 flow = page.locator(".fl-match-flow")
                 expect(flow).to_be_visible()
                 expect(flow.get_by_text("Konkreta kundförslag",exact=True)).to_be_visible()
@@ -156,6 +169,39 @@ with sync_playwright() as pw:
                 if visual_dir:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
                     flow.screenshot(path=str(dest/f"{route}-kundmatchning-{width}px.png"), animations="disabled")
+            if route == "affarsmatch":
+                radar = page.locator("#affarsmatch-page-hero .fl-match-radar-hero")
+                expect(radar).to_be_visible()
+                expect(page.locator(".fl-match-flow")).to_have_count(0)
+                expect(radar.locator(".am-radar svg")).to_be_visible()
+                assert radar.evaluate("""e => {
+                    const intro=e.parentElement.querySelector('.fl-match-intro');
+                    const title=intro.querySelector('#affarsmatch-method-title');
+                    const a=intro.getBoundingClientRect(), b=e.getBoundingClientRect();
+                    return title && (innerWidth>820 ? b.left>=a.right-1 : b.top>=a.bottom-1);
+                }"""), ("Radarn vid Så fungerar Affärsmatch",width)
+                radar.scroll_into_view_if_needed()
+                expect(radar).to_have_class(re.compile(r"\bfl-radar-visible\b"), timeout=8000)
+                sweep = radar.locator(".fl-radar-sweep")
+                initial = sweep.get_attribute("transform")
+                page.wait_for_function(
+                    """initial => document.querySelector('#affarsmatch-page-hero .fl-radar-sweep')
+                        .getAttribute('transform') !== initial""", arg=initial)
+                assert sweep.get_attribute("transform").endswith(" 120 120)")
+                assert radar.evaluate("""e => {
+                    const svg=e.querySelector('svg').getBoundingClientRect();
+                    const r=e.getBoundingClientRect();
+                    return svg.width>0 && Math.abs(svg.width-svg.height)<2 &&
+                        svg.left>=r.left-1 && svg.right<=r.right+1 &&
+                        svg.top>=r.top-1 && svg.bottom<=r.bottom+1;
+                }"""), ("Radarn måste rymmas i sin bildyta",width)
+                page.emulate_media(reduced_motion="reduce")
+                expect(radar).not_to_have_class(re.compile(r"\bfl-radar-visible\b"), timeout=8000)
+                page.emulate_media(reduced_motion="no-preference")
+                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                if visual_dir:
+                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                    radar.screenshot(path=str(dest/f"affarsmatch-radar-{width}px.png"), animations="disabled")
             if route == "hem":
                 layout = page.locator("#fl-start").evaluate("""el => {
                     const flow=el.querySelector('#affarsmatch-home-card .fl-match-flow');
@@ -173,9 +219,10 @@ with sync_playwright() as pw:
                     const descriptionSize=font('.fl-match-flow-input span');
                     const desktop=innerWidth>850;
                     const checks={
-                        equalWidth:near(a.width,b.width),
+                        compactWidth:near(d.width,c.width*(desktop ? 0.92 : 1)),
+                        centered:near((c.left+c.right)/2,(d.left+d.right)/2),
                         rightEdge:near(a.right,c.right)&&near(b.right,d.right),
-                        columnAlignment:!desktop||near(a.left,b.left),
+                        columnRatio:!desktop||Math.abs(a.width/c.width-b.width/d.width)<.015,
                         mobileFullWidth:desktop||(near(a.width,card.clientWidth)&&near(b.width,lower.clientWidth)),
                         fillsHeight:!desktop||(near(a.top,c.top)&&near(a.bottom,c.bottom)&&near(b.top,d.top)&&near(b.bottom,d.bottom)),
                         noOverflow:flow.scrollWidth<=flow.clientWidth+1,
@@ -187,7 +234,43 @@ with sync_playwright() as pw:
                         matchColumns:getComputedStyle(flow.parentElement).gridTemplateColumns,
                         photoColumns:getComputedStyle(lower).gridTemplateColumns};
                 }""")
-                assert all(layout["checks"].values()), ("Affärsmatch: fullbredd och läsbar bildtext",width,layout)
+                assert all(layout["checks"].values()), ("Affärsmatch och effektivisering: kolumnproportioner, centrerad bredd och läsbarhet",width,layout)
+                # Website and industry cards: matching palette, compact width and accessible controls.
+                assert page.locator("#fl-start").evaluate("""e => {
+                    const match=e.querySelector('#affarsmatch-home-card');
+                    const web=e.querySelector('.fl-web-home');
+                    const industry=e.querySelector('#fl-industry-home');
+                    const select=industry.querySelector('select');
+                    const button=industry.querySelector('#fl-industry-request');
+                    const a=match.getBoundingClientRect(), b=industry.getBoundingClientRect();
+                    const m=getComputedStyle(match), w=getComputedStyle(web);
+                    const copy=web.querySelector('.fl-web-home-copy');
+                    return m.backgroundImage===w.backgroundImage &&
+                        getComputedStyle(copy.querySelector('h2')).color===getComputedStyle(match.querySelector('h2')).color &&
+                        getComputedStyle(web.querySelector('.fl-inquiry-cta')).backgroundColor===
+                            getComputedStyle(match.querySelector('.fl-inquiry-cta')).backgroundColor &&
+                        (innerWidth<=850 || b.width<=Math.min(a.width*.91,981)) &&
+                        Math.abs((a.left+a.right)-(b.left+b.right))<=4 &&
+                        industry.scrollWidth<=industry.clientWidth+1 &&
+                        select.getBoundingClientRect().height>=44 &&
+                        button.getBoundingClientRect().height>=44;
+                }"""), ("Ljust webbkortsutseende och kompakt branschruta",width)
+                industry_select = page.locator("#fl-industry-select")
+                industry_select.select_option("maleri")
+                expect(page.locator("#fl-industry-result-title")).to_have_text("Måleriföretag")
+                expect(page.locator("#fl-industry-request")).to_have_attribute("data-contact-topic", "digitala lösningar för måleriföretag")
+                industry_select.select_option("vvs")
+                expect(page.locator("#fl-industry-result-title")).to_have_text("VVS- och ventilationsföretag")
+                photo = page.locator(".fl-eff-home-photo")
+                expect(photo.locator("svg")).to_have_count(0)
+                image = photo.locator("img")
+                expect(image).to_have_attribute("src", re.compile(r"/assets/images/effektivisering-ai-agenter\.webp$"))
+                image.scroll_into_view_if_needed()
+                expect(image).to_be_visible()
+                page.wait_for_function("""() => {
+                    const image=document.querySelector('.fl-eff-home-photo img');
+                    return image && image.complete && image.naturalWidth>0;
+                }""")
                 expect(page.get_by_role("heading",name="Fler affärer. Enklare arbetsvardag.",exact=True)).to_be_visible()
                 expect(page.locator("#fl-start .fl-free-intro, #fl-start .fl-resource-promo")).to_have_count(0)
                 for key,label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):
@@ -218,28 +301,19 @@ with sync_playwright() as pw:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
                     founder.screenshot(path=str(dest/f"om-founder-{width}px.png"), animations="disabled")
             if route == "effektiviseringsanalys":
-                # Keep the existing wizard and contact block independent of the editorial section.
                 expect(page.locator("#fl-eff-question-form")).to_be_visible()
-                panel = page.locator("#fl-eff-automation")
-                expect(panel).to_be_visible()
-                assert panel.evaluate("""(e) =>
-                    e.previousElementSibling.id === 'fl-eff-app' &&
-                    e.nextElementSibling.id === 'fl-eff-early-inquiry' &&
-                    e.scrollWidth <= e.clientWidth + 1""")
-                picture = panel.locator("img")
+                expect(page.locator("#fl-eff-automation")).to_have_count(0)
+                expect(page.locator("#fl-eff-early-inquiry")).to_be_visible()
+                assert page.locator("#fl-eff-app").evaluate(
+                    "e => e.nextElementSibling.id === 'fl-eff-early-inquiry'")
+                picture = page.locator(".fl-eff-intro-figure img")
+                expect(picture).to_have_attribute("src", re.compile(
+                    r"/assets/images/effektivisering-arbetsflode\.jpg\?v=turkosbla$"))
                 picture.scroll_into_view_if_needed()
                 page.wait_for_function("""() => {
-                    const image = document.querySelector('#fl-eff-automation img');
-                    return image.complete && image.naturalWidth === 1671 && image.naturalHeight === 941;
-                }""")
-                assert picture.evaluate("""(e) => {
-                    const r=e.getBoundingClientRect();
-                    return r.width > 0 && Math.abs(r.width/r.height - 1671/941) < .02;
-                }""")
-                assert panel.evaluate("""(e) => {
-                    const text = e.querySelector('.fl-eff-automation-copy').getBoundingClientRect();
-                    const photo = e.querySelector('.fl-eff-automation-figure').getBoundingClientRect();
-                    return innerWidth > 850 ? photo.left > text.right : photo.top >= text.bottom;
+                    const image = document.querySelector('.fl-eff-intro-figure img');
+                    return image.complete && image.naturalWidth === 1672 &&
+                        image.naturalHeight === 941;
                 }""")
             if route == "information":
                 info = page.locator("#information-section")

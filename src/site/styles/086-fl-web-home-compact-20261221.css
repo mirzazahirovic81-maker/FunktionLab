@@ -10,7 +10,7 @@
   padding:0!important;
   gap:0!important;
   grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
-  border:1px solid #153f50;
+  border:1px solid #bcdadd;
   border-radius:22px;
   overflow:hidden;
 }
@@ -22,33 +22,33 @@
 }
 #fl-start > .fl-web-home .fl-web-home-copy h2 {
   font-size:clamp(23px,3vw,34px);
-  color:#fff!important;
+  color:#163247!important;
   line-height:1.16;
   margin:0 0 10px!important;
   overflow-wrap:anywhere;
 }
 #fl-start > .fl-web-home .fl-web-home-copy .fl-web-home-lead {
   font-size:clamp(17px,1.65vw,22px);
-  color:#91e1e4!important;
+  color:#345d70!important;
   font-weight:700;
   line-height:1.4;
   margin:0 0 13px;
 }
 #fl-start > .fl-web-home .fl-web-home-offers-label {
   font-weight:650;
-  color:#fff!important;
+  color:#163247!important;
   margin:0 0 5px;
 }
 #fl-start > .fl-web-home .fl-web-home-offers {
   list-style:disc;
-  color:#e0edf1;
+  color:#456174;
   padding:0 0 0 1.2em;
   margin:0;
   font-size:clamp(15px,1.15vw,17px);
   line-height:1.5;
 }
 #fl-start > .fl-web-home .fl-web-home-offers li {margin:0 0 4px; padding:0}
-#fl-start > .fl-web-home .fl-web-home-offers li::marker {color:#91e1e4}
+#fl-start > .fl-web-home .fl-web-home-offers li::marker {color:#176b72}
 #fl-start > .fl-web-home .fl-web-home-actions {margin-top:16px;gap:8px}
 #fl-start > .fl-web-home .fl-web-home-actions > :is(a,button) {
   font-size:14px;

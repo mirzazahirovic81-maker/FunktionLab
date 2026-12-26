@@ -8,6 +8,52 @@ if(heroScrollButton&&startHero&&typeof IntersectionObserver==='function'){
   heroObserver.observe(startHero);
 }
 
+// Animera radarn på Affärsmatch-sidan endast när den är synlig.
+(()=>{
+  const figures=[...document.querySelectorAll('#affarsmatch-page-hero .fl-match-radar-hero')];
+  if(!figures.length||typeof IntersectionObserver!=='function')return;
+  const visible=new Map();
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const radars=figures.map(figure=>({figure,sweep:figure.querySelector('.fl-radar-sweep'),angle:0,last:null,active:false}));
+  let frame=null;
+  // SVG coordinates, not CSS transform-origin: identical pivot in WebKit and Blink.
+  const tick=time=>{
+    frame=null;
+    for(const radar of radars){
+      if(!radar.active||!radar.sweep)continue;
+      if(radar.last!==null)radar.angle=(radar.angle+(time-radar.last)*360/8000)%360;
+      radar.last=time;
+      radar.sweep.setAttribute('transform','rotate('+radar.angle+' 120 120)');
+    }
+    if(radars.some(r=>r.active&&r.sweep))frame=requestAnimationFrame(tick);
+  };
+  const update=()=>{
+    for(const radar of radars){
+      const active=!document.hidden&&!reduced.matches&&visible.get(radar.figure)===true;
+      radar.figure.classList.toggle('fl-radar-visible',active);
+      if(radar.active!==active)radar.last=null;
+      radar.active=active;
+    }
+    if(radars.some(r=>r.active&&r.sweep)){
+      if(frame===null)frame=requestAnimationFrame(tick);
+    }else if(frame!==null){
+      cancelAnimationFrame(frame);
+      frame=null;
+    }
+  };
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      visible.set(entry.target,entry.isIntersecting&&entry.intersectionRatio>=.75);
+    }
+    update();
+  },{threshold:[0,.5,.75,1]});
+  figures.forEach(figure=>observer.observe(figure));
+  document.addEventListener('visibilitychange',update);
+  if(reduced.addEventListener)reduced.addEventListener('change',update);
+  else if(reduced.addListener)reduced.addListener(update);
+})();
+
+
 // One visible photograph at a time, to avoid competing motion while reading.
 (()=>{
   const photos=[...document.querySelectorAll('[data-fl-wave]')];

@@ -7,12 +7,18 @@
   padding:0;
   overflow:hidden;
 }
-/* Båda tjänsterutorna använder samma kolumnmått. */
+/* Båda tjänsterutorna behåller kolumnproportionerna. Effektivisering är något smalare på datorn. */
 #affarsmatch-home-card.fl-match-light,
 #fl-start .fl-eff-home {
   box-sizing:border-box;
   width:100%;
   min-width:0;
+}
+@media(min-width:851px) {
+  #fl-start > .fl-eff-home {
+    width:92%;
+    justify-self:center;
+  }
 }
 #affarsmatch-home-card .fl-match-feature {
   display:grid;

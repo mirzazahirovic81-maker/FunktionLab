@@ -200,28 +200,36 @@ for key, label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys",
     assert re.search(r'<h1\b[^>]*>'+label+r'</h1>', page_markup)
     assert '<span class="fl-main-label">'+label+'</span>' in home_markup
     assert '>'+label+'</a>' in home_markup
-for key in ("hem","affarsmatch"):
-    page_markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
-    assert page_markup.count('class="fl-match-flow"') == 1
-    assert 'class="am-radar"' not in page_markup
-# AI-agents illustration is a separate editorial section, not part of the interactive app.
+match_markup = (DIST/BY_ID["affarsmatch"].output).read_text(encoding="utf-8")
+assert home_markup.count('class="fl-match-flow"') == 1
+assert 'class="am-radar"' not in home_markup
+assert 'class="fl-match-flow"' not in match_markup
+assert match_markup.count('class="fl-match-radar-hero"') == 1
+assert match_markup.count('class="am-radar"') == 1
+assert match_markup.count('class="fl-radar-sweep"') == 1
+# Effektiviseringssidan behåller sin egen herobild och självanalysen, utan AI-kort.
 eff_page = DIST/BY_ID["effektiviseringsanalys"].output
 eff_markup = eff_page.read_text(encoding="utf-8")
-assert eff_markup.index('id="fl-eff-app"') < eff_markup.index('id="fl-eff-automation"') < eff_markup.index('id="fl-eff-early-inquiry"')
-assert eff_markup.count('id="fl-eff-automation"') == 1
-assert "AI-agenter och automatiserade arbetsflöden" in eff_markup
-assert "med mänsklig kontroll där det behövs." in eff_markup
-assert "/assets/images/effektivisering-ai-agenter.webp" in documents[eff_page].refs
-assert "/assets/images/effektivisering-arbetsflode.jpg?v=turkosbla" in documents[eff_page].refs
-assert (DIST/"assets/images/effektivisering-ai-agenter.webp").read_bytes() == (ROOT/"assets/images/effektivisering-ai-agenter.webp").read_bytes()
+assert eff_markup.index('id="fl-eff-app"') < eff_markup.index('id="fl-eff-early-inquiry"')
+assert 'id="fl-eff-automation"' not in eff_markup
+assert "AI-agenter och automatiserade arbetsflöden" not in eff_markup
+eff_image = "/assets/images/effektivisering-arbetsflode.jpg?v=turkosbla"
+assert eff_image in documents[eff_page].refs
+home_image = "/assets/images/effektivisering-ai-agenter.webp"
+assert eff_image not in documents[DIST/BY_ID["hem"].output].refs
+assert home_image in documents[DIST/BY_ID["hem"].output].refs
+assert re.search(r'<div class="fl-eff-home-photo"><img src="/assets/images/effektivisering-ai-agenter.webp"[^>]*></div>', home_markup)
+assert (DIST/home_image.lstrip("/")).read_bytes() == (ROOT/home_image.lstrip("/")).read_bytes()
 for p in PAGES:
-    if p.id != "effektiviseringsanalys":
-        assert "/assets/images/effektivisering-ai-agenter.webp" not in documents[DIST/p.output].refs
+    assert (home_image in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)
 # Targeted editorial and presentation regression checks.
 privacy_markup = (DIST/BY_ID["information"].output).read_text(encoding="utf-8")
 assert "Externa tjänster och överföringar</h2>" not in privacy_markup
 assert "Web3Forms kan även lagra" not in privacy_markup
-assert "Klagomål om personuppgiftshantering" in privacy_markup
+assert "Klagomål om personuppgiftshantering" not in privacy_markup
+assert "eller vill utöva era rättigheter" not in privacy_markup
+assert 'rätt att lämna klagomål till <a href="https://www.imy.se/"' in privacy_markup
+assert 'kontakt@funktionlab.se</a> om ni har frågor.</p>' in privacy_markup
 assert privacy_markup.count('class="info-card"') == 7
 match_markup = (DIST/BY_ID["affarsmatch"].output).read_text(encoding="utf-8")
 assert match_markup.count('id="fl-match-service-promise"') == 1

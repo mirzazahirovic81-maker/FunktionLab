@@ -1,14 +1,14 @@
 
 /* Interaktiva webblösningar: gemensam hero och presentation. */
-.fl-home-showcase.fl-web-home{padding:0!important;gap:0!important;overflow:hidden;align-items:stretch!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;background:linear-gradient(125deg,#102b3e,#174c5a)!important;border-color:#153f50!important;color:#fff}
+.fl-home-showcase.fl-web-home{padding:0!important;gap:0!important;overflow:hidden;align-items:stretch!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;background:linear-gradient(112deg,#fff 28%,#f0f9f8 100%)!important;border-color:#bcdadd!important;color:#163247}
 .fl-web-home .fl-web-home-copy{padding:clamp(22px,3.8vw,48px);min-width:0;align-self:center}
-.fl-web-home .fl-web-home-copy h2{color:#fff!important;font-size:clamp(25px,3.2vw,40px);margin:0 0 12px!important;letter-spacing:-.04em}
-.fl-web-home .fl-web-home-copy p{color:#e0edf1!important;line-height:1.55}
-.fl-web-home .fl-web-home-copy .fl-web-home-lead{font-size:clamp(18px,2.1vw,25px);font-weight:700;color:#fff!important;margin:0 0 12px}
+.fl-web-home .fl-web-home-copy h2{color:#163247!important;font-size:clamp(25px,3.2vw,40px);margin:0 0 12px!important;letter-spacing:-.04em}
+.fl-web-home .fl-web-home-copy p{color:#456174!important;line-height:1.55}
+.fl-web-home .fl-web-home-copy .fl-web-home-lead{font-size:clamp(18px,2.1vw,25px);font-weight:700;color:#345d70!important;margin:0 0 12px}
 .fl-web-home .fl-web-home-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
 .fl-web-home .fl-web-home-actions .fl-modern-cta,.fl-web-home .fl-web-home-actions .fl-inquiry-cta{margin:0!important;max-width:100%;white-space:normal!important;text-align:center;line-height:1.35}
-.fl-web-home .fl-web-home-actions .fl-inquiry-cta{background:transparent!important;color:#fff!important;border:1px solid #d88ab7!important}
-.fl-web-home .fl-web-home-actions .fl-inquiry-cta:hover{background:#ffffff15!important}
+.fl-web-home .fl-web-home-actions .fl-inquiry-cta{background:#fff!important;color:#185a68!important;border:1px solid #a9ced1!important}
+.fl-web-home .fl-web-home-actions .fl-inquiry-cta:hover{background:#e9f6f5!important;color:#124d56!important;border-color:#4b9ca1!important}
 .fl-web-home .fl-web-home-photo{position:relative;min-width:0;min-height:260px;overflow:hidden}
 .fl-web-home .fl-web-home-photo img{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:cover;object-position:58% center}
 .fl-web-home .fl-web-home-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17425255,transparent 28%);pointer-events:none}
