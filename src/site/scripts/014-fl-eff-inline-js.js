@@ -550,3 +550,86 @@
   });
   render();
 })();
+
+// Independently scoped simulation. No integration, network calls or real customer data.
+(() => {
+  'use strict';
+  const demo = document.getElementById('fl-workflow-demo');
+  if (!demo) return;
+  const cases = {
+    invoice: ['Fakturahantering','Leverantörsfaktura','PDF från e-post','Läser fakturauppgifter','Kontrollerar mot register','Ekonomiansvarig','Granskar konteringsförslaget','Granskat fakturaunderlag','Klart för vidare hantering','Skriva in samma uppgifter manuellt och kontrollera varje fält från början.'],
+    quote: ['Kundförfrågningar','Ny kundförfrågan','Uppgifter från webbformulär','Samlar kundens behov','Tar fram prisunderlag','Säljansvarig','Granskar pris och villkor','Granskat offertunderlag','Klart att använda i en offert','Jaga saknade uppgifter och sammanställa varje förfrågan från början.'],
+    report: ['Rapportering','Veckans verksamhetsdata','Data från digitala källor','Samlar och beräknar nyckeltal','Fyller i rapportmallen','Rapportansvarig','Granskar värden och avvikelser','Granskad veckorapport','Klart för intern uppföljning','Kopiera siffror mellan filer och sammanställa samma rapport varje vecka.'],
+    planning: ['Planering','Nytt serviceuppdrag','Digital arbetsorder','Kontrollerar nödvändiga uppgifter','Föreslår en ledig tid','Samordnare','Granskar tid och resurs','Granskat planeringsförslag','Klart för tilldelning','Leta efter lediga tider och sammanställa informationen manuellt.']
+  };
+  const names = ['case-title','input','input-detail','task-a','task-b','review','review-detail','output','output-detail','benefit'];
+  const get = name => document.getElementById('fl-workflow-' + name);
+  const nodes = [...demo.querySelectorAll('[data-workflow-node]')];
+  const links = [...demo.querySelectorAll('[data-workflow-link]')];
+  const tasks = [...demo.querySelectorAll('[data-workflow-task]')];
+  const statuses = [...demo.querySelectorAll('[data-workflow-status]')];
+  const choices = [...demo.querySelectorAll('[data-workflow-case]')];
+  const play = get('play');
+  const reset = get('reset');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phaseLabels = ['Redo att starta','Tar emot underlaget','Bearbetar informationen','Automatiska kontroller pågår','Ansvarig granskar (simulerat)','Godkänt i exemplet, underlaget färdigställs','Simuleringen är klar'];
+  const step = [0,0,1,1,2,3,4];
+  const delays = [0,1350,1600,1300,1900,1100,0];
+  let selected = 'invoice', phase = 0, playing = false, timer = null;
+  function setState(element, state) { element.dataset.state = state; }
+  function stopTimer() { if (timer !== null) clearTimeout(timer); timer = null; }
+  function render() {
+    const active = step[phase];
+    nodes.forEach((node,i) => {
+      const state = phase === 0 ? 'waiting' : i < active ? 'done' : i === active ? 'active' : 'waiting';
+      setState(node,state);
+      statuses[i].textContent = state === 'done' ? 'Klart' : state === 'active' ? (playing ? 'Pågår' : 'Pausad') : 'Väntar';
+    });
+    tasks.forEach((task,i) => setState(task, phase >= 4 || phase === 3 && i === 0 ? 'done' : phase >= 2 ? 'active' : 'waiting'));
+    links.forEach((link,i) => setState(link, active > i+1 ? 'done' : phase > 0 && active === i+1 ? 'active' : 'waiting'));
+    demo.dataset.playing = String(playing);
+    get('state').textContent = !playing && phase > 0 && phase < 6 ? 'Pausad: ' + phaseLabels[phase] : phaseLabels[phase];
+    get('progress').style.width = (phase / 6 * 100) + '%';
+    play.textContent = phase === 6 ? 'Spela igen ↻' : playing ? 'Pausa simulering ‖' : phase ? 'Fortsätt simulering ▶' : 'Starta simulering ▶';
+  }
+  function advance() {
+    if (!playing) return;
+    if (phase < 6) phase++;
+    if (phase === 6) playing = false;
+    render();
+    schedule();
+  }
+  function schedule() {
+    stopTimer();
+    if (playing && phase < 6) timer = setTimeout(advance,delays[phase]);
+  }
+  function select(key) {
+    if (!Object.hasOwn(cases,key)) return;
+    stopTimer();
+    selected = key; phase = 0; playing = false;
+    choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.workflowCase === selected)));
+    names.forEach((name,i) => get(name).textContent = cases[selected][i]);
+    render();
+  }
+  function pause() { playing = false; stopTimer(); render(); }
+  play.addEventListener('click',() => {
+    if (playing) { pause(); return; }
+    if (reduced.matches) { phase = 6; render(); return; }
+    if (phase === 6) phase = 0;
+    playing = true;
+    if (phase === 0) advance();
+    else { render(); schedule(); }
+  });
+  reset.addEventListener('click',() => select(selected));
+  choices.forEach(button => button.addEventListener('click',() => select(button.dataset.workflowCase)));
+  document.addEventListener('visibilitychange',() => { if (document.hidden && playing) pause(); });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting && playing) pause();
+    });
+    observer.observe(demo);
+  }
+  if (reduced.addEventListener) reduced.addEventListener('change',() => { if (reduced.matches && playing) { stopTimer();playing=false;phase=6;render(); } });
+  select(selected);
+  demo.hidden = false;
+})();

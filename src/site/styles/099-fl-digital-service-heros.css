@@ -233,3 +233,93 @@
       #catalog-view.fl-service-page > .fl-service-hero).fl-digital-service-hero > .fl-digital-service-media {border-radius:11px}
 }
 
+
+/* Interaktiv, lokal arbetsflödessimulering på effektiviseringssidan. */
+#fl-workflow-demo {
+  margin:0 0 18px; padding:clamp(18px,2.5vw,32px); box-sizing:border-box;
+  background:#fff; border:1px solid #d5e5e5; border-radius:20px; color:#153448;
+}
+#fl-workflow-demo[hidden] {display:none!important}
+#fl-workflow-demo .fl-workflow-header {display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:18px}
+#fl-workflow-demo .fl-workflow-header > div:first-child {flex:1 1 370px;min-width:0}
+#fl-workflow-demo h3 {margin:0 0 6px;font-size:clamp(21px,2.1vw,29px);line-height:1.2;letter-spacing:-.03em;color:#153448}
+#fl-workflow-demo p {margin:0;color:#456174;line-height:1.5;font-size:14px}
+#fl-workflow-demo .fl-workflow-controls,#fl-workflow-demo .fl-workflow-choices {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#fl-workflow-demo button {
+  font:inherit;font-weight:700;font-size:13px;min-height:44px;padding:10px 14px;cursor:pointer;
+  border:1px solid #bad6d7;border-radius:10px;background:#fff;color:#155e68;
+  box-shadow:none;line-height:1.3;letter-spacing:normal;white-space:normal;
+}
+#fl-workflow-demo button:hover {border-color:#168083;background:#f0f8f6}
+#fl-workflow-demo button:focus-visible {outline:3px solid #157b85;outline-offset:3px}
+#fl-workflow-demo .fl-workflow-play {background:#ca287b;border-color:#ca287b;color:#fff;min-width:170px}
+#fl-workflow-demo .fl-workflow-play:hover {background:#ad1f65;border-color:#ad1f65}
+#fl-workflow-demo .fl-workflow-reset {font-size:21px;padding:4px 13px}
+#fl-workflow-demo .fl-workflow-choices {margin-bottom:16px}
+#fl-workflow-demo .fl-workflow-choices button[aria-pressed="true"] {background:#155c67;color:white;border-color:#155c67}
+#fl-workflow-demo .fl-workflow-board {
+  background:linear-gradient(125deg,#f3faf9,#e3f2ef);
+  border:1px solid #cce1e0;border-radius:16px; padding:clamp(14px,2vw,24px);min-width:0;
+}
+#fl-workflow-demo .fl-workflow-boardhead {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:16px;font-size:13px;color:#37616a}
+#fl-workflow-demo .fl-workflow-boardtitle {font-weight:750;color:#153448;display:flex;align-items:center;gap:8px}
+#fl-workflow-demo .fl-workflow-dot {width:8px;height:8px;background:#188387;border-radius:50%;display:inline-block}
+#fl-workflow-demo .fl-workflow-grid {display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.25fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch}
+#fl-workflow-demo .fl-workflow-node {
+  display:flex;flex-direction:column;min-width:0;padding:13px 11px 15px;gap:6px;border:1px solid #cbdcde;border-radius:12px;
+  background:#fff;color:#183748;transition:border-color .25s,background .25s,box-shadow .25s;
+}
+#fl-workflow-demo .fl-workflow-node-head {display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:5px;flex-wrap:wrap}
+#fl-workflow-demo .fl-workflow-icon,#fl-workflow-demo .fl-workflow-benefit-icon {display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;background:#e6f4f2;border-radius:9px;color:#176c73}
+#fl-workflow-demo svg {display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fl-workflow-demo .fl-workflow-node-state {font-size:11px;font-weight:700;color:#526b76}
+#fl-workflow-demo .fl-workflow-node h4 {font-size:12px;color:#486671;margin:0;font-weight:650;line-height:1.3}
+#fl-workflow-demo .fl-workflow-node strong {font-size:14px;color:#153448;line-height:1.4;overflow-wrap:anywhere}
+#fl-workflow-demo .fl-workflow-node p {font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#fl-workflow-demo .fl-workflow-task {display:flex;gap:7px;align-items:center;font-size:12px;line-height:1.4;padding:7px;background:#f3f8f8;border-radius:7px;min-width:0}
+#fl-workflow-demo .fl-workflow-task>span:first-child {width:10px;height:10px;border:1.5px solid #9db8bb;border-radius:50%;flex:none;box-sizing:border-box}
+#fl-workflow-demo .fl-workflow-task[data-state="active"]>span:first-child {background:#168a89;border-color:#168a89;box-shadow:0 0 0 3px #d5efeb}
+#fl-workflow-demo .fl-workflow-task[data-state="done"]>span:first-child {background:#168a89;border-color:#168a89}
+#fl-workflow-demo .fl-workflow-task[data-state="done"]>span:first-child::after {content:"";display:block;width:4px;height:2px;transform:rotate(-45deg);border-bottom:1px solid white;border-left:1px solid white;margin:2px 1px}
+#fl-workflow-demo .fl-workflow-node[data-state="active"] {border-color:#1b9693;box-shadow:0 0 0 2px #c5e9e5;background:#fbfffe}
+#fl-workflow-demo .fl-workflow-node[data-state="active"] .fl-workflow-node-state {color:#116e71}
+#fl-workflow-demo .fl-workflow-node[data-workflow-node="2"][data-state="active"] {border-color:#ca287b;box-shadow:0 0 0 2px #f4dce8}
+#fl-workflow-demo .fl-workflow-node[data-state="done"] .fl-workflow-node-state {color:#146f6c}
+#fl-workflow-demo .fl-workflow-output[data-state="done"] {background:#dff4e9;border-color:#7fbbad}
+#fl-workflow-demo .fl-workflow-link {position:relative;align-self:center;height:2px;background:#b8d2d3}
+#fl-workflow-demo .fl-workflow-link::after {content:"";position:absolute;right:1px;top:-3px;width:6px;height:6px;border-top:2px solid #83aeb1;border-right:2px solid #83aeb1;transform:rotate(45deg)}
+#fl-workflow-demo .fl-workflow-link[data-state="done"],#fl-workflow-demo .fl-workflow-link[data-state="active"] {background:#239b99}
+#fl-workflow-demo .fl-workflow-link[data-state="done"]::after,#fl-workflow-demo .fl-workflow-link[data-state="active"]::after {border-color:#239b99}
+#fl-workflow-demo .fl-workflow-link i {display:none;position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#21a7a4;box-shadow:0 0 6px #41c8bc}
+#fl-workflow-demo[data-playing="true"] .fl-workflow-link[data-state="active"] i {display:block;animation:fl-workflow-signal .85s linear infinite}
+@keyframes fl-workflow-signal {from{left:0;opacity:.5}to{left:calc(100% - 8px);opacity:1}}
+#fl-workflow-demo .fl-workflow-task {position:relative;overflow:hidden}
+#fl-workflow-demo[data-playing="true"] .fl-workflow-task[data-state="active"]::after {
+  content:"";position:absolute;bottom:0;left:0;width:42%;height:2px;background:#15918c;
+  animation:fl-workflow-task-scan 1.25s ease-in-out infinite alternate;
+}
+@keyframes fl-workflow-task-scan {from{transform:translateX(0)}to{transform:translateX(138%)}}
+#fl-workflow-demo .fl-workflow-progress {height:4px;background:#cbe1df;border-radius:6px;margin:18px 0 15px;overflow:hidden}
+#fl-workflow-demo .fl-workflow-progress span {width:0;display:block;height:100%;background:#168782;border-radius:6px;transition:width .5s ease}
+#fl-workflow-demo .fl-workflow-benefit {display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.5;color:#315b65}
+#fl-workflow-demo .fl-workflow-benefit strong {color:#153448}
+#fl-workflow-demo .fl-workflow-benefit-icon {background:#d6eae7}
+#fl-workflow-demo .fl-workflow-note {font-size:12px;margin:12px 0 0;color:#526b76}
+@media(max-width:1000px) {
+  #fl-workflow-demo .fl-workflow-grid {grid-template-columns:minmax(0,1fr);gap:0}
+  #fl-workflow-demo .fl-workflow-node {padding:12px 15px;gap:5px}
+  #fl-workflow-demo .fl-workflow-node-head {margin-bottom:1px}
+  #fl-workflow-demo .fl-workflow-link {justify-self:center;width:24px;transform:rotate(90deg);height:2px;margin:11px 0}
+  #fl-workflow-demo .fl-workflow-node h4 {font-size:13px}
+  #fl-workflow-demo .fl-workflow-node strong {font-size:15px}
+  #fl-workflow-demo .fl-workflow-node p,#fl-workflow-demo .fl-workflow-task {font-size:13px}
+}
+@media(max-width:450px) {
+  #fl-workflow-demo .fl-workflow-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #fl-workflow-demo .fl-workflow-choices button {padding:8px 5px;overflow-wrap:anywhere}
+  #fl-workflow-demo .fl-workflow-controls {width:100%;flex-wrap:nowrap}
+  #fl-workflow-demo .fl-workflow-play {flex:1;min-width:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  #fl-workflow-demo *,#fl-workflow-demo *::after {animation:none!important;transition:none!important}
+}
