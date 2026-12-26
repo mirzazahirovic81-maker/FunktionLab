@@ -48,8 +48,8 @@ function harness(initial={}){
   assert.match(markup,/Så kan manuella arbetsuppgifter automatiseras/);
   assert.match(markup,/aria-valuemax="2"/);
   assert.equal((n('lanes').innerHTML.match(/class="fl-workflow-lane" data-lane=/g)||[]).length,2);
-  assert.match(n('lanes').innerHTML,/Försäljning/);
-  assert.match(n('lanes').innerHTML,/Rapportering/);
+  assert.match(n('lanes').innerHTML,/Arbetsuppgift: Försäljning/);
+  assert.match(n('lanes').innerHTML,/Arbetsuppgift: Rapportering/);
   assert.doesNotMatch(n('lanes').innerHTML,/Ekonomi|Planering/);
   assert.equal(root.hidden,false);
   assert.equal(timer,null);
@@ -413,7 +413,12 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
     n.getBoundingClientRect=()=>({top:100,bottom:400});
   }
   demo.context.window.innerHeight=844;
-  demo.context.matchMedia=q=>({matches:q==='(prefers-reduced-motion: reduce)'});
+  const delays=[],stages=[];
+  let reducedMotion=false;
+  demo.context.matchMedia=q=>({matches:reducedMotion&&q==='(prefers-reduced-motion: reduce)'});
+  demo.context.setTimeout=(fn,ms)=>{
+    delays.push(ms);stages.push(node('sd-progress-label').textContent);fn();
+  };
   vm.runInContext(source('src/site/scripts/012-block.js'),demo.context);
   assert.equal(report.hidden,true);
   assert.match(status.textContent,/färdigt, fiktivt kundförslag/);
@@ -422,6 +427,9 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.equal(report.hidden,true);
   assert.equal(start.disabled,true);
   await search;
+  assert.deepEqual(delays,[800,2000,2000,2000,2000,2000,4500,3000,3000,3000]);
+  assert.deepEqual(stages,['Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen är klar','Matchar erbjudandet mot affärssignaler','Tar fram kundförslag','Tar fram kundförslag','Tar fram kundförslag']);
+  assert.equal(delays.reduce((sum,ms)=>sum+ms,0),24300);
   assert.equal(report.hidden,false);
   assert.equal(link.hidden,false);
   assert.equal(start.disabled,false);
@@ -441,9 +449,14 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.equal(start.disabled,false);
   assert.equal(progress.dataset.state,'complete');
   assert.ok(fields.every(f=>f.firstElementChild.textContent===f.dataset.example));
+  // Reduced motion still permits the complete example without artificial waiting.
+  reducedMotion=true;delays.length=0;
+  vm.runInContext(source('src/site/scripts/012-block.js'),demo.context);
   await start.events.click();
   assert.equal(report.hidden,false);
   assert.equal(progress.dataset.state,'complete');
   assert.ok(cards.every(c=>!c.hidden));
-  console.log('PASS: Affärsmatch fiktiv kundsökning, kundförslag och omstart.');
+  assert.equal(delays.length,10);
+  assert.ok(delays.every(ms=>ms===0));
+  console.log('PASS: Affärsmatch fiktiv kundsökning, 24,3 s lästid, minskad rörelse, kundförslag och omstart.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

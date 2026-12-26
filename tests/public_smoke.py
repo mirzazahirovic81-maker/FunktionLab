@@ -875,7 +875,7 @@ with sync_playwright() as pw:
         expect(page.locator("#sd-output-status")).to_contain_text("När sökningen är klar")
         page.get_by_role("button",name="Visa ett exempel på kundsökning",exact=True).click()
         expect(page.locator("#affarsmatch-leveransexempel")).not_to_be_visible()
-        page.get_by_text("Exempelsökningen är klar",exact=True).wait_for(state="visible",timeout=30000)
+        page.get_by_text("Exempelsökningen är klar",exact=True).wait_for(state="visible",timeout=45000)
         expect(page.locator("#affarsmatch-leveransexempel")).to_be_visible()
         expect(page.locator("#sd-output-status")).to_contain_text("Nordhamn Fastigheter AB")
         expect(page.locator("#sd-workspace")).to_be_visible()
@@ -936,7 +936,7 @@ with sync_playwright() as pw:
         if width == 1440:
             page.get_by_role("button",name="Sök på nytt ↻",exact=True).click()
             expect(page.locator("#affarsmatch-leveransexempel")).not_to_be_visible()
-            page.get_by_text("Exempelsökningen är klar",exact=True).wait_for(state="visible",timeout=30000)
+            page.get_by_text("Exempelsökningen är klar",exact=True).wait_for(state="visible",timeout=45000)
             expect(page.locator("#affarsmatch-demo .sd-result:visible")).to_have_count(3)
             expect(page.locator("#sd-status")).to_have_text("3 fiktiva kundförslag")
             expect(page.locator("#affarsmatch-leveransexempel")).to_be_visible()
