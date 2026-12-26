@@ -18,6 +18,45 @@ function harness(initial={}){
   const window={addEventListener(){},print(){}};
   return {node,window,context:vm.createContext({document,window,location:{protocol:'http:'},setTimeout:fn=>fn(),clearTimeout(){}})};
 }
+
+// Live web demo: industry selection, example prices, simulated inquiry and comparison.
+{
+  const w=harness({'fl-live-industry':'maleri','fl-live-service':'0','fl-live-time':'Inom en månad'});
+  const n=id=>w.node('fl-live-'+id);
+  for(const id of ['industry','service','quantity','time','receipt','interactive','static','result-title','image']){
+    const x=n(id);x.dataset={};x.attrs={};x.setAttribute=(k,v)=>x.attrs[k]=v;
+    x.replaceChildren=(...children)=>x.children=children;
+    x.focus=()=>{};x.scrollIntoView=()=>{};
+  }
+  w.node('fl-web-live').hidden=true;
+  w.node('fl-business-demo').querySelectorAll=()=>[];
+  w.context.document.createElement=()=>({});
+  w.window.innerWidth=1440;
+  vm.runInContext(source('src/site/scripts/015-fl-web-demo-scroll-js.js'),w.context);
+  assert.equal(w.node('fl-web-live').hidden,false);
+  assert.equal(norm(n('price').textContent),'8 400 kr');
+  n('quantity').value='50';n('quantity').events.input();
+  assert.equal(norm(n('result-price').textContent),'12 000 kr');
+  assert.equal(n('result-quantity').textContent,'50 m²');
+  n('send').events.click();assert.equal(n('receipt').dataset.sent,'true');
+  assert.equal(n('result-label').textContent,'Testförfrågan mottagen');
+  n('static').events.click();assert.equal(n('form').hidden,true);
+  assert.equal(n('result-quantity').textContent,'Ej specificerad');
+  assert.equal(n('complete-value').textContent,'0/4');
+  assert.equal(n('receipt').dataset.sent,'false');
+  n('interactive').events.click();assert.equal(n('form').hidden,false);
+  for(const [industry,price,qty] of [['vvs','3 600 kr','2 st'],['stad','2 400 kr','80 m²'],['konsult','9 500 kr','10 tim']]){
+    n('industry').value=industry;n('industry').events.change();
+    assert.equal(norm(n('result-price').textContent),price);
+    assert.equal(n('result-quantity').textContent,qty);
+  }
+  n('service').value='1';n('service').events.change();
+  assert.equal(norm(n('result-price').textContent),'12 000 kr');
+  n('reset').events.click();assert.equal(n('industry').value,'maleri');
+  assert.equal(norm(n('result-price').textContent),'8 400 kr');
+  console.log('PASS: Webbplatsdemo, fyra branscher, prisberäkning, simulerad förfrågan, jämförelse och omstart.');
+}
+
 const fd=harness({'fd-filter':'all'});
 vm.runInContext(source('verktyg/forandringar/logic.js'),fd.context);
 function compare(a,b){

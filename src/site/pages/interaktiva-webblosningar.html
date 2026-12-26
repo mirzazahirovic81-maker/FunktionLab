@@ -43,6 +43,96 @@
   </article>
 </div>
 <section id="fl-web-demos" class="fl-web-examples" aria-labelledby="fl-web-demos-title" tabindex="-1">
+  <div class="fl-web-live" id="fl-web-live" role="region" aria-labelledby="fl-web-live-title" hidden>
+    <div class="fl-web-live-head">
+      <div>
+        <h3 id="fl-web-live-title">Från webbplatsbesökare till kundförfrågan</h3>
+        <p>Prova en interaktiv företagswebbplats och se vilket underlag företaget får.</p>
+      </div>
+      <label class="fl-web-live-industry" for="fl-live-industry">Välj bransch
+        <select id="fl-live-industry">
+          <option value="maleri">Måleri</option>
+          <option value="vvs">VVS</option>
+          <option value="stad">Städning</option>
+          <option value="konsult">Konsulttjänster</option>
+        </select>
+      </label>
+    </div>
+    <div class="fl-web-live-toolbar">
+      <div class="fl-web-live-switch" role="group" aria-label="Typ av webbplats">
+        <button type="button" id="fl-live-static" aria-pressed="false">Informationswebbplats</button>
+        <button type="button" id="fl-live-interactive" aria-pressed="true">Interaktiv webbplats</button>
+      </div>
+      <button type="button" id="fl-live-reset" class="fl-web-live-reset">Börja om</button>
+    </div>
+    <div class="fl-web-live-grid">
+      <div class="fl-web-live-screen">
+        <div class="fl-web-live-screenbar">
+          <span class="fl-web-live-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Kundens vy</span>
+        </div>
+        <div class="fl-web-live-sitebar">
+          <strong id="fl-live-brand">Exempel Måleri</strong>
+          <span>Fiktiv webbplats</span>
+        </div>
+        <div class="fl-web-live-photo">
+          <img id="fl-live-image" src="assets/images/demo-maleri-hero.webp" alt="Måleriarbete" width="1672" height="941" loading="lazy" decoding="async">
+          <div class="fl-web-live-siteintro"><h4 id="fl-live-heading">Måla om era rum</h4><p id="fl-live-intro">Välj en tjänst och få en första prisbild.</p></div>
+        </div>
+        <div class="fl-web-live-form" id="fl-live-form">
+          <label for="fl-live-service">Vad behöver ni hjälp med?
+            <select id="fl-live-service"><option value="0">Invändig målning</option><option value="1">Målning och förarbete</option></select>
+          </label>
+          <label for="fl-live-quantity" class="fl-web-live-quantity-label"><span id="fl-live-unit-label">Yta att måla</span><output id="fl-live-quantity-value" for="fl-live-quantity">35 m²</output></label>
+          <input type="range" id="fl-live-quantity" min="10" max="100" step="5" value="35">
+          <label for="fl-live-time">Önskad start
+            <select id="fl-live-time">
+              <option>Så snart som möjligt</option>
+              <option selected>Inom en månad</option>
+              <option>Inom tre månader</option>
+              <option>Flexibelt</option>
+            </select>
+          </label>
+          <div class="fl-web-live-estimate">
+            <div><span>Uppskattat exempelpris</span><strong id="fl-live-price">8 400 kr</strong></div>
+            <small>Fiktiva priser</small>
+          </div>
+        </div>
+        <div class="fl-web-live-static-copy" id="fl-live-static-copy" hidden>
+          <p>Kontakta oss för att berätta vad ni behöver hjälp med och få ett prisförslag.</p>
+          <div class="fl-web-live-message"><span>Exempel på meddelande</span><p>Hej! Vad skulle det kosta att anlita er?</p></div>
+        </div>
+        <div class="fl-web-live-submit">
+          <button type="button" id="fl-live-send">Testa att skicka förfrågan <span aria-hidden="true">→</span></button>
+          <small>Endast en simulering. Inga uppgifter skickas.</small>
+        </div>
+      </div>
+      <div class="fl-web-live-receipt" id="fl-live-receipt">
+        <div class="fl-web-live-screenbar fl-web-live-result-bar">
+          <span class="fl-web-live-envelope" aria-hidden="true">✉</span><span>Företagets vy</span>
+        </div>
+        <div class="fl-web-live-receipt-inner">
+          <div class="fl-web-live-result-top">
+            <div><span class="fl-web-live-result-label" id="fl-live-result-label">Förhandsvisning</span><h4 id="fl-live-result-title" tabindex="-1">Kundförfrågan</h4></div>
+            <span class="fl-web-live-result-icon" aria-hidden="true" id="fl-live-result-icon">↳</span>
+          </div>
+          <div class="fl-web-live-message fl-web-live-result-message" id="fl-live-result-message" hidden><span>Meddelande från kunden</span><p>Hej! Vad skulle det kosta att anlita er?</p></div>
+          <dl class="fl-web-live-details">
+            <div><dt>Tjänst</dt><dd id="fl-live-result-service">Invändig målning</dd></div>
+            <div><dt>Omfattning</dt><dd id="fl-live-result-quantity">35 m²</dd></div>
+            <div><dt>Önskad start</dt><dd id="fl-live-result-time">Inom en månad</dd></div>
+            <div><dt>Prisbild</dt><dd id="fl-live-result-price">8 400 kr</dd></div>
+          </dl>
+          <div class="fl-web-live-completeness" id="fl-live-completeness">
+            <div><strong id="fl-live-complete-title">Specificerade uppgifter</strong><span id="fl-live-complete-value">4/4</span></div>
+            <div class="fl-web-live-meter" aria-hidden="true"><span id="fl-live-meter-fill"></span></div>
+            <p id="fl-live-benefit">Med tjänst, omfattning, önskad start och prisbild kan företaget enklare bedöma uppdraget och återkomma med en offert.</p>
+          </div>
+          <p class="fl-web-live-status" id="fl-live-status" role="status" aria-live="polite">Prova att ändra kundens val. Underlaget uppdateras direkt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="fl-web-examples-intro">
     <h3 id="fl-web-demos-title">Prova offertassistenterna</h3>
     <p>Era kunder väljer vad de behöver och får en ungefärlig prisbild. Ni får bättre uppgifter när ni ska skriva en offert.</p>

@@ -225,6 +225,13 @@ assert "Webbplatserna utvecklas med grundläggande sökmotoroptimering" not in w
 assert "Inspireras gärna av de kostnadsfria verktygen" not in web_markup
 assert web_markup.index('class="fl-web-offerings"') < web_markup.index('id="fl-web-demos"')
 assert web_markup.count('class="fl-web-example-card"') == 2
+assert web_markup.count('id="fl-web-live"') == 1
+assert web_markup.index('id="fl-web-live"') < web_markup.index('class="fl-web-examples-intro"')
+for demo_id in ("industry","static","interactive","quantity","service","time","send","receipt","status"):
+    assert web_markup.count('id="fl-live-'+demo_id+'"') == 1
+assert "Endast en simulering. Inga uppgifter skickas." in web_markup
+for filename in ("demo-maleri-hero.webp","demo-vvs-hero.webp","bransch-stad.jpg","bransch-ekonomi.jpg"):
+    assert (DIST/"assets/images"/filename).is_file()
 for key, label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):
     page_markup = (DIST/BY_ID[key].output).read_text(encoding="utf-8")
     assert re.search(r'<h1\b[^>]*>'+label+r'</h1>', page_markup)

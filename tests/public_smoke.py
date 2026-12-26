@@ -176,6 +176,31 @@ with sync_playwright() as pw:
                     expect(offers.get_by_role("heading", name=title, exact=True)).to_be_visible()
                 expect(page.locator("#fl-web-benefits")).to_have_count(0)
                 expect(page.locator("#fl-web-demos .fl-web-example-card")).to_have_count(2)
+                live = page.locator("#fl-web-live")
+                expect(live).to_be_visible()
+                expect(live.locator("#fl-live-result-price")).to_contain_text("8")
+                live.locator("#fl-live-quantity").fill("50")
+                assert live.locator("#fl-live-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "12 000 kr"
+                expect(live.locator("#fl-live-result-quantity")).to_have_text("50 m²")
+                live.locator("#fl-live-send").click()
+                expect(live.locator("#fl-live-result-label")).to_have_text("Testförfrågan mottagen")
+                expect(live.locator("#fl-live-status")).to_contain_text("Ingen verklig")
+                live.locator("#fl-live-static").click()
+                expect(live.locator("#fl-live-form")).to_be_hidden()
+                expect(live.locator("#fl-live-result-quantity")).to_have_text("Ej specificerad")
+                expect(live.locator("#fl-live-complete-value")).to_have_text("0/4")
+                expect(live.locator("#fl-live-result-message")).to_be_visible()
+                live.locator("#fl-live-interactive").click()
+                live.locator("#fl-live-industry").select_option("vvs")
+                expect(live.locator("#fl-live-result-quantity")).to_have_text("2 st")
+                expect(live.locator("#fl-live-result-service")).to_have_text("Byta blandare")
+                assert live.locator("#fl-live-image").evaluate("async e=>{await e.decode();return e.naturalWidth>0}")
+                live.locator("#fl-live-service").select_option("1")
+                assert live.locator("#fl-live-result-price").inner_text().replace("\xa0"," ").replace("\u202f"," ") == "6 400 kr"
+                live.locator("#fl-live-reset").click()
+                expect(live.locator("#fl-live-industry")).to_have_value("maleri")
+                expect(live.locator("#fl-live-complete-value")).to_have_text("4/4")
+                assert live.evaluate("e => e.scrollWidth <= e.clientWidth+1 && [...e.querySelectorAll('.fl-web-live-screen,.fl-web-live-receipt')].every(c => c.scrollWidth<=c.clientWidth+1)"), ("Webbdemo: ingen overflow",width)
                 assert offers.evaluate("""e => {
                     const [first,second]=e.querySelectorAll('.fl-web-offering');
                     const a=first.getBoundingClientRect(), b=second.getBoundingClientRect();
