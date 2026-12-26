@@ -439,7 +439,8 @@
     const isResult=state.step>=titles.length;
     const earlyInquiry=document.getElementById('fl-eff-early-inquiry');
     if(earlyInquiry)earlyInquiry.hidden=isResult;
-    root.innerHTML=!isResult?'<div class="fl-eff-wizard">'+journey()+'<div class="fl-eff-panel fl-eff-question-panel">'+progress()+'<form id="fl-eff-question-form">'+contents()+'<p class="fl-eff-error" role="alert" hidden></p><div class="fl-eff-actions">'+(state.step?'<button type="button" class="fl-eff-button" data-eff-action="back">← Tillbaka</button>':'<span></span>')+'<button type="submit" class="fl-eff-button primary">'+(state.step===titles.length-1?'Visa resultatet':'Nästa fråga')+' →</button></div></form></div></div>':'<div class="fl-eff-panel fl-eff-report-panel">'+resultHtml(lastResult=calculate())+'</div>';
+    const analysisHeading='<header class="fl-eff-analysis-heading"><h3 id="fl-eff-analysis-title">Kostnadsfri självanalys</h3>'+(!isResult?'<p>Kartlägg era arbetsuppgifter och få ett räkneexempel på möjlig tidsbesparing.</p>':'')+'</header>';
+    root.innerHTML=analysisHeading+(!isResult?'<div class="fl-eff-wizard">'+journey()+'<div class="fl-eff-panel fl-eff-question-panel">'+progress()+'<form id="fl-eff-question-form">'+contents()+'<p class="fl-eff-error" role="alert" hidden></p><div class="fl-eff-actions">'+(state.step?'<button type="button" class="fl-eff-button" data-eff-action="back">← Tillbaka</button>':'<span></span>')+'<button type="submit" class="fl-eff-button primary">'+(state.step===titles.length-1?'Visa resultatet':'Nästa fråga')+' →</button></div></form></div></div>':'<div class="fl-eff-panel fl-eff-report-panel">'+resultHtml(lastResult=calculate())+'</div>');
     if(focus){
       const heading=root.querySelector('#fl-eff-question');
       heading?.focus({preventScroll:true});
@@ -556,80 +557,149 @@
   'use strict';
   const demo = document.getElementById('fl-workflow-demo');
   if (!demo) return;
-  const cases = {
-    invoice: ['Fakturahantering','Leverantörsfaktura','PDF från e-post','Läser fakturauppgifter','Kontrollerar mot register','Ekonomiansvarig','Granskar konteringsförslaget','Granskat fakturaunderlag','Klart för vidare hantering','Skriva in samma uppgifter manuellt och kontrollera varje fält från början.'],
-    quote: ['Kundförfrågningar','Ny kundförfrågan','Uppgifter från webbformulär','Samlar kundens behov','Tar fram prisunderlag','Säljansvarig','Granskar pris och villkor','Granskat offertunderlag','Klart att använda i en offert','Jaga saknade uppgifter och sammanställa varje förfrågan från början.'],
-    report: ['Rapportering','Veckans verksamhetsdata','Data från digitala källor','Samlar och beräknar nyckeltal','Fyller i rapportmallen','Rapportansvarig','Granskar värden och avvikelser','Granskad veckorapport','Klart för intern uppföljning','Kopiera siffror mellan filer och sammanställa samma rapport varje vecka.'],
-    planning: ['Planering','Nytt serviceuppdrag','Digital arbetsorder','Kontrollerar nödvändiga uppgifter','Föreslår en ledig tid','Samordnare','Granskar tid och resurs','Granskat planeringsförslag','Klart för tilldelning','Leta efter lediga tider och sammanställa informationen manuellt.']
-  };
-  const names = ['case-title','input','input-detail','task-a','task-b','review','review-detail','output','output-detail','benefit'];
   const get = name => document.getElementById('fl-workflow-' + name);
-  const nodes = [...demo.querySelectorAll('[data-workflow-node]')];
-  const links = [...demo.querySelectorAll('[data-workflow-link]')];
-  const tasks = [...demo.querySelectorAll('[data-workflow-task]')];
-  const statuses = [...demo.querySelectorAll('[data-workflow-status]')];
-  const choices = [...demo.querySelectorAll('[data-workflow-case]')];
-  const play = get('play');
-  const reset = get('reset');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const phaseLabels = ['Redo att starta','Tar emot underlaget','Bearbetar informationen','Automatiska kontroller pågår','Ansvarig granskar (simulerat)','Godkänt i exemplet, underlaget färdigställs','Simuleringen är klar'];
-  const step = [0,0,1,1,2,3,4];
-  const delays = [0,1350,1600,1300,1900,1100,0];
-  let selected = 'invoice', phase = 0, playing = false, timer = null;
-  function setState(element, state) { element.dataset.state = state; }
-  function stopTimer() { if (timer !== null) clearTimeout(timer); timer = null; }
-  function render() {
-    const active = step[phase];
-    nodes.forEach((node,i) => {
-      const state = phase === 0 ? 'waiting' : i < active ? 'done' : i === active ? 'active' : 'waiting';
-      setState(node,state);
-      statuses[i].textContent = state === 'done' ? 'Klart' : state === 'active' ? (playing ? 'Pågår' : 'Pausad') : 'Väntar';
+  const icons = {
+    invoice:'<path d="M6 3h12l2 2v16l-3-2-3 2-2-2-2 2-2-2-2 2V3Z"/><path d="M9 8h6m-6 4h6m-6 4h3"/>',
+    quote:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+    report:'<path d="M5 20V4m0 16h15M9 16v-4m4 4V8m4 8V5"/>',
+    planning:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/>'
+  };
+  const flow = [
+    {key:'invoice',title:'Ekonomi',offset:250, jobs:[
+      {input:'Leverantörsfaktura 1042',source:'PDF via e-post',steps:['Läser fakturauppgifter','Hämtar registeruppgifter'],output:'Fakturaunderlag 1042',check:'Konteringsförslag granskas',durations:[3000,3800,1700]},
+      {input:'Leverantörsfaktura 1043',source:'Digital faktura',steps:['Läser fakturauppgifter','Hämtar beställningsunderlag'],output:'Fakturaunderlag 1043',check:'Avvikelse: belopp granskas',exception:true,durations:[2700,3400,2500]}]},
+    {key:'quote',title:'Försäljning',offset:550,jobs:[
+      {input:'Offert: kontorsstädning',source:'Webbformulär',steps:['Samlar kundens behov','Hämtar prisuppgifter'],output:'Offert: kontorsstädning',check:'Pris och villkor granskas',durations:[2700,4500,1600]},
+      {input:'Offert: lokalvård',source:'E-postförfrågan',steps:['Samlar kundens behov','Hämtar prisuppgifter'],output:'Offert: lokalvård',check:'Pris och villkor granskas',durations:[3100,3800,1600]}]},
+    {key:'report',title:'Rapportering',offset:850,jobs:[
+      {input:'Veckans verksamhetsdata',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Förbereder rapportmall'],output:'Veckorapport',check:'Värden och avvikelser granskas',durations:[4100,3500,1800]},
+      {input:'Månadens uppföljning',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Förbereder rapportmall'],output:'Månadsrapport',check:'Värden och avvikelser granskas',durations:[4200,3000,1600]}]},
+    {key:'planning',title:'Planering',offset:1150,jobs:[
+      {input:'Serviceuppdrag 208',source:'Digital arbetsorder',steps:['Kontrollerar uppgifter','Söker ledig tid'],output:'Planeringsförslag 208',check:'Tid och resurs granskas',durations:[2500,3200,1500]},
+      {input:'Serviceuppdrag 209',source:'Digital arbetsorder',steps:['Kontrollerar uppgifter','Söker ledig tid'],output:'Planeringsförslag 209',check:'Tid och resurs granskas',durations:[2900,3900,1700]}]}
+  ];
+  const clamp = n => Math.max(0,Math.min(1,n));
+  const acceptMs = 700, deliverMs = 650, nextMs = 550;
+  const total = flow.reduce((sum,lane)=>sum+lane.jobs.length,0);
+  let length = 0;
+  flow.forEach(lane=>{
+    let start = lane.offset;
+    lane.jobs.forEach(job=>{
+      job.start = start;
+      job.processAt = start+acceptMs;
+      job.reviewAt = job.processAt+Math.max(job.durations[0],job.durations[1]);
+      job.deliverAt = job.reviewAt+job.durations[2];
+      job.end = job.deliverAt+deliverMs;
+      start = job.end+nextMs;
+      length = Math.max(length,job.end);
     });
-    tasks.forEach((task,i) => setState(task, phase >= 4 || phase === 3 && i === 0 ? 'done' : phase >= 2 ? 'active' : 'waiting'));
-    links.forEach((link,i) => setState(link, active > i+1 ? 'done' : phase > 0 && active === i+1 ? 'active' : 'waiting'));
-    demo.dataset.playing = String(playing);
-    get('state').textContent = !playing && phase > 0 && phase < 6 ? 'Pausad: ' + phaseLabels[phase] : phaseLabels[phase];
-    get('progress').style.width = (phase / 6 * 100) + '%';
-    play.textContent = phase === 6 ? 'Spela igen ↻' : playing ? 'Pausa simulering ‖' : phase ? 'Fortsätt simulering ▶' : 'Starta simulering ▶';
-  }
-  function advance() {
-    if (!playing) return;
-    if (phase < 6) phase++;
-    if (phase === 6) playing = false;
-    render();
-    schedule();
-  }
-  function schedule() {
-    stopTimer();
-    if (playing && phase < 6) timer = setTimeout(advance,delays[phase]);
-  }
-  function select(key) {
-    if (!Object.hasOwn(cases,key)) return;
-    stopTimer();
-    selected = key; phase = 0; playing = false;
-    choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.workflowCase === selected)));
-    names.forEach((name,i) => get(name).textContent = cases[selected][i]);
-    render();
-  }
-  function pause() { playing = false; stopTimer(); render(); }
-  play.addEventListener('click',() => {
-    if (playing) { pause(); return; }
-    if (reduced.matches) { phase = 6; render(); return; }
-    if (phase === 6) phase = 0;
-    playing = true;
-    if (phase === 0) advance();
-    else { render(); schedule(); }
   });
-  reset.addEventListener('click',() => select(selected));
-  choices.forEach(button => button.addEventListener('click',() => select(button.dataset.workflowCase)));
-  document.addEventListener('visibilitychange',() => { if (document.hidden && playing) pause(); });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting && playing) pause();
+  const htmlIcon = key=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';
+  const jobHtml = (job,i) => '<div class="fl-workflow-queue-item" data-job="'+i+'" data-state="waiting"><i aria-hidden="true"></i><div><strong>'+job.input+'</strong><small>'+job.source+'</small></div><span data-queue-status>Väntar</span></div>';
+  const outputHtml = (job,i) => '<div class="fl-workflow-result" data-result="'+i+'" data-state="waiting"><i aria-hidden="true">✓</i><div><strong>'+job.output+'</strong><small data-result-status>Inväntar bearbetning</small></div></div>';
+  get('lanes').innerHTML = flow.map(lane=>'<div class="fl-workflow-lane" data-lane="'+lane.key+'">'+
+    '<div class="fl-workflow-queue"><div class="fl-workflow-lane-title"><span class="fl-workflow-icon">'+htmlIcon(lane.key)+'</span><strong>'+lane.title+'</strong></div>'+lane.jobs.map(jobHtml).join('')+'</div>'+
+    '<div class="fl-workflow-link" data-link="input" data-state="waiting" aria-hidden="true"><i></i></div>'+
+    '<div class="fl-workflow-worker" data-state="waiting"><div class="fl-workflow-worker-head"><div class="fl-workflow-ring" aria-hidden="true"><span data-ring-value>0%</span></div><div class="fl-workflow-worker-info"><strong data-active-job>Redo att ta emot</strong><small data-worker-status>Digitalt arbetsflöde</small></div><span class="fl-workflow-worker-state" data-worker-chip>Väntar</span></div>'+
+    '<div class="fl-workflow-tasks">'+[0,1].map((n)=>'<div class="fl-workflow-task" data-task="'+n+'" data-state="waiting"><div><span class="fl-workflow-task-mark" aria-hidden="true"></span><span data-task-label>'+lane.jobs[0].steps[n]+'</span></div><div class="fl-workflow-task-track" aria-hidden="true"><i></i></div></div>').join('')+'</div></div>'+
+    '<div class="fl-workflow-link" data-link="output" data-state="waiting" aria-hidden="true"><i></i></div>'+
+    '<div class="fl-workflow-results"><div class="fl-workflow-lane-title fl-workflow-review-title"><span class="fl-workflow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 20v-3a6 6 0 0 1 11-3m1 3 2 2 4-5"/></svg></span><strong>Granskning</strong></div>'+lane.jobs.map(outputHtml).join('')+'</div></div>').join('');
+  const lanes = flow.map(lane=>{
+    const row=demo.querySelector('[data-lane="'+lane.key+'"]');
+    const find=selector=>row.querySelector(selector);
+    return {...lane, row, worker:find('.fl-workflow-worker'),ring:find('.fl-workflow-ring'),ringValue:find('[data-ring-value]'),
+      activeJob:find('[data-active-job]'),workerStatus:find('[data-worker-status]'),chip:find('[data-worker-chip]'),
+      inputLink:find('[data-link="input"]'),outputLink:find('[data-link="output"]'),
+      queue:lane.jobs.map((_,i)=>({el:find('[data-job="'+i+'"]'),status:find('[data-job="'+i+'"] [data-queue-status]')})),
+      results:lane.jobs.map((_,i)=>({el:find('[data-result="'+i+'"]'),status:find('[data-result="'+i+'"] [data-result-status]')})),
+      tasks:[0,1].map(i=>({el:find('[data-task="'+i+'"]'),label:find('[data-task="'+i+'"] [data-task-label]'),bar:find('[data-task="'+i+'"] .fl-workflow-task-track i')}))};
+  });
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const play=get('play'),reset=get('reset'),progress=get('progress');
+  let elapsed=0, playing=false, timer=null, last=0, started=false, autoAllowed=true, resumeOnVisible=false;
+  function setText(el,text){if(el.textContent!==text)el.textContent=text;}
+  function setState(el,state){if(el.dataset.state!==state)el.dataset.state=state;}
+  function stateAt(job,t){
+    if(t<job.start)return 'waiting';
+    if(t<job.processAt)return 'receiving';
+    if(t<job.reviewAt)return 'processing';
+    if(t<job.deliverAt)return 'review';
+    if(t<job.end)return 'delivering';
+    return 'done';
+  }
+  function stopTimer(){if(timer!==null)clearInterval(timer);timer=null;}
+  function render(){
+    const counts={waiting:0,processing:0,review:0,done:0};
+    lanes.forEach(lane=>{
+      const phases=lane.jobs.map(job=>stateAt(job,elapsed));
+      let current=phases.findIndex(state=>state!=='waiting'&&state!=='done');
+      const allDone=phases.every(state=>state==='done');
+      lane.jobs.forEach((job,i)=>{
+        const phase=phases[i];
+        counts[phase==='receiving'||phase==='delivering'?'processing':phase]++;
+        const queue=lane.queue[i],result=lane.results[i];
+        setState(queue.el,phase==='waiting'?'waiting':phase==='done'?'done':'active');
+        setText(queue.status,phase==='waiting'?'Väntar':phase==='done'?'Klar':'Pågår');
+        const resultState=phase==='review'?(job.exception?'exception':'review'):phase==='delivering'?'delivering':phase==='done'?'done':'waiting';
+        setState(result.el,resultState);
+        setText(result.status,phase==='review'?job.check:phase==='delivering'?'Färdigställs':phase==='done'?(job.exception?'Klar efter kontroll':'Granskat och klart'):'Inväntar bearbetning');
+      });
+      const idx=current>=0?current:allDone?lane.jobs.length-1:phases.findIndex(state=>state==='waiting');
+      const job=lane.jobs[idx],phase=phases[idx];
+      setState(lane.worker,phase);
+      setState(lane.inputLink,phase==='receiving'?'active':phase==='waiting'?'waiting':'done');
+      setState(lane.outputLink,phase==='review'||phase==='delivering'?'active':phase==='done'?'done':'waiting');
+      setText(lane.activeJob,allDone?'Båda ärendena klara':phase==='waiting'?'Redo att ta emot':job.input);
+      setText(lane.workerStatus,phase==='receiving'?'Tar emot underlaget':phase==='processing'?'Två moment bearbetas parallellt':phase==='review'?'Överlämnat för mänsklig kontroll':phase==='delivering'?'Sammanställer granskat underlag':phase==='done'?'Arbetsflödet slutfört':'Digitalt arbetsflöde');
+      setText(lane.chip,phase==='waiting'?'Väntar':phase==='receiving'?'Tar emot':phase==='processing'?'Bearbetar':phase==='review'?'Kontroll':phase==='delivering'?'Levererar':'Klart');
+      let progressSum=0;
+      lane.tasks.forEach((task,i)=>{
+        const value=clamp((elapsed-job.processAt)/job.durations[i]);
+        progressSum+=value;
+        setText(task.label,job.steps[i]);
+        setState(task.el,value===1?'done':phase==='processing'?'active':'waiting');
+        task.bar.style.width=(value*100).toFixed(1)+'%';
+      });
+      const pct=Math.round(progressSum*50);
+      lane.ring.style.setProperty('--fl-worker-progress',pct+'%');
+      setText(lane.ringValue,pct+'%');
     });
+    setText(get('queued'),String(counts.waiting));
+    setText(get('processing'),String(counts.processing));
+    setText(get('reviewing'),String(counts.review));
+    const completed=get('completed');
+    if(completed.firstChild.nodeValue!==String(counts.done))completed.firstChild.nodeValue=String(counts.done);
+    setText(get('count'),counts.done+' av '+total+' klara');
+    progress.style.width=(counts.done/total*100)+'%';
+    progress.parentElement.setAttribute('aria-valuenow',String(counts.done));
+    demo.dataset.playing=String(playing);
+    setText(get('state'),elapsed>=length?'Alla exempelärenden klara':playing?'Simulering pågår':elapsed>0?'Simulering pausad':'Redo att starta');
+    setText(play,elapsed>=length?'Spela igen ↻':playing?'Pausa simulering ‖':elapsed>0?'Fortsätt simulering ▶':'Starta simulering ▶');
+  }
+  function updateTime(){const now=performance.now();elapsed=Math.min(length,elapsed+Math.max(0,now-last));last=now;}
+  function tick(){if(!playing)return;updateTime();if(elapsed>=length){playing=false;stopTimer();}render();}
+  function start(){
+    if(playing)return;
+    started=true;
+    if(elapsed>=length)elapsed=0;
+    if(reduced.matches){elapsed=length;render();return;}
+    playing=true;last=performance.now();render();timer=setInterval(tick,85);
+  }
+  function pause(){if(playing)updateTime();playing=false;stopTimer();render();}
+  play.addEventListener('click',()=>{autoAllowed=false;resumeOnVisible=false;if(playing)pause();else start();});
+  reset.addEventListener('click',()=>{autoAllowed=false;resumeOnVisible=false;playing=false;stopTimer();elapsed=0;render();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){resumeOnVisible=false;pause();}});
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting&&playing){pause();resumeOnVisible=elapsed<length;}
+      else if(entries[0].isIntersecting&&!document.hidden&&!reduced.matches){
+        if(!started&&autoAllowed){autoAllowed=false;start();}
+        else if(resumeOnVisible){resumeOnVisible=false;start();}
+      }
+    },{threshold:0.22});
     observer.observe(demo);
   }
-  if (reduced.addEventListener) reduced.addEventListener('change',() => { if (reduced.matches && playing) { stopTimer();playing=false;phase=6;render(); } });
-  select(selected);
-  demo.hidden = false;
+  if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches&&playing){stopTimer();playing=false;elapsed=length;render();}});
+  render();
+  demo.hidden=false;
 })();

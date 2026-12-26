@@ -13,53 +13,35 @@
 </div>
 <section id="fl-workflow-demo" class="fl-workflow-demo" aria-labelledby="fl-workflow-title" hidden>
   <div class="fl-workflow-header">
-    <div><h3 id="fl-workflow-title">Så kan en arbetsuppgift automatiseras</h3><p>Välj ett exempel och följ hur information bearbetas, kontrolleras och blir ett färdigt underlag.</p></div>
+    <div><h3 id="fl-workflow-title">Så kan flera arbetsuppgifter automatiseras samtidigt</h3><p>Följ hur digitala arbetsflöden hanterar olika ärenden parallellt, från inkommande information till granskade underlag.</p></div>
     <div class="fl-workflow-controls">
       <button type="button" class="fl-workflow-play" id="fl-workflow-play">Starta simulering <span aria-hidden="true">▶</span></button>
       <button type="button" class="fl-workflow-reset" id="fl-workflow-reset" aria-label="Återställ simuleringen" title="Återställ simuleringen">↺</button>
     </div>
   </div>
-  <div class="fl-workflow-choices" role="group" aria-label="Välj arbetsuppgift">
-    <button type="button" data-workflow-case="invoice" aria-pressed="true">Fakturahantering</button>
-    <button type="button" data-workflow-case="quote" aria-pressed="false">Kundförfrågningar</button>
-    <button type="button" data-workflow-case="report" aria-pressed="false">Rapportering</button>
-    <button type="button" data-workflow-case="planning" aria-pressed="false">Planering</button>
-  </div>
   <div class="fl-workflow-board">
-    <div class="fl-workflow-boardhead">
-      <span class="fl-workflow-boardtitle"><span class="fl-workflow-dot" aria-hidden="true"></span> <span id="fl-workflow-case-title">Fakturahantering</span></span>
-      <span id="fl-workflow-state" role="status" aria-live="polite">Redo att starta</span>
-    </div>
-    <div class="fl-workflow-grid" aria-label="Arbetsflöde">
-      <div class="fl-workflow-node" data-workflow-node="0" data-state="waiting">
-        <div class="fl-workflow-node-head"><span class="fl-workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="fl-workflow-node-state" data-workflow-status="0">Väntar</span></div>
-        <h4>Inkommande</h4>
-        <strong id="fl-workflow-input">Leverantörsfaktura</strong><p id="fl-workflow-input-detail">PDF från e-post</p>
+    <div class="fl-workflow-top">
+      <div class="fl-workflow-boardhead">
+        <div class="fl-workflow-boardtitle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4m-4 5h4m4-5h2m-2 5h2"/></svg><strong>Digital arbetscentral</strong></div>
+        <span id="fl-workflow-live"><i aria-hidden="true"></i><span id="fl-workflow-state" role="status" aria-live="polite">Redo att starta</span></span>
       </div>
-      <div class="fl-workflow-link" data-workflow-link="0" aria-hidden="true"><i></i></div>
-      <div class="fl-workflow-node fl-workflow-engine" data-workflow-node="1" data-state="waiting">
-        <div class="fl-workflow-node-head"><span class="fl-workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="fl-workflow-node-state" data-workflow-status="1">Väntar</span></div>
-        <h4>Automatisering</h4>
-        <div class="fl-workflow-task" data-workflow-task="0"><span aria-hidden="true"></span><span id="fl-workflow-task-a">Läser fakturauppgifter</span></div>
-        <div class="fl-workflow-task" data-workflow-task="1"><span aria-hidden="true"></span><span id="fl-workflow-task-b">Kontrollerar mot register</span></div>
-      </div>
-      <div class="fl-workflow-link" data-workflow-link="1" aria-hidden="true"><i></i></div>
-      <div class="fl-workflow-node" data-workflow-node="2" data-state="waiting">
-        <div class="fl-workflow-node-head"><span class="fl-workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="3"/><path d="M4 20v-3a6 6 0 0 1 11-3m1 3 2 2 4-5"/></svg></span><span class="fl-workflow-node-state" data-workflow-status="2">Väntar</span></div>
-        <h4>Mänsklig kontroll</h4>
-        <strong id="fl-workflow-review">Ekonomiansvarig</strong><p id="fl-workflow-review-detail">Granskar konteringsförslaget</p>
-      </div>
-      <div class="fl-workflow-link" data-workflow-link="2" aria-hidden="true"><i></i></div>
-      <div class="fl-workflow-node fl-workflow-output" data-workflow-node="3" data-state="waiting">
-        <div class="fl-workflow-node-head"><span class="fl-workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span class="fl-workflow-node-state" data-workflow-status="3">Väntar</span></div>
-        <h4>Resultat</h4>
-        <strong id="fl-workflow-output">Granskat fakturaunderlag</strong><p id="fl-workflow-output-detail">Klart för vidare hantering</p>
+      <div class="fl-workflow-metrics" aria-label="Status för exempelärendena">
+        <div><span class="fl-workflow-metric-dot waiting" aria-hidden="true"></span><span>I arbetskö</span><strong id="fl-workflow-queued">8</strong></div>
+        <div><span class="fl-workflow-metric-dot processing" aria-hidden="true"></span><span>Bearbetas</span><strong id="fl-workflow-processing">0</strong></div>
+        <div><span class="fl-workflow-metric-dot review" aria-hidden="true"></span><span>Granskas</span><strong id="fl-workflow-reviewing">0</strong></div>
+        <div><span class="fl-workflow-metric-dot done" aria-hidden="true"></span><span>Klara underlag</span><strong id="fl-workflow-completed">0<span> / 8</span></strong></div>
       </div>
     </div>
-    <div class="fl-workflow-progress" aria-hidden="true"><span id="fl-workflow-progress"></span></div>
-    <div class="fl-workflow-benefit"><span class="fl-workflow-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span><div><strong>Vad ni slipper:</strong> <span id="fl-workflow-benefit">Skriva in samma uppgifter manuellt och kontrollera varje fält från början.</span></div></div>
+    <div class="fl-workflow-body">
+      <div class="fl-workflow-column-head" aria-hidden="true"><span>Arbetskö</span><span></span><span>Parallell bearbetning</span><span></span><span>Kontroll och resultat</span></div>
+      <div id="fl-workflow-lanes" aria-label="Fyra parallella arbetsflöden"></div>
+      <div class="fl-workflow-bottom">
+        <div class="fl-workflow-overall"><div><strong>Bearbetade ärenden</strong><span id="fl-workflow-count">0 av 8 klara</span></div><div class="fl-workflow-progress" role="progressbar" aria-label="Färdiga underlag" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="fl-workflow-progress"></span></div></div>
+        <div class="fl-workflow-human"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 20v-3a6 6 0 0 1 11-3m1 3 2 2 4-5"/></svg><span>Digitala funktioner tar fram underlag. <strong>Ansvarig granskar och fattar beslut.</strong></span></div>
+      </div>
+    </div>
   </div>
-  <p class="fl-workflow-note">Illustrativ simulering med fiktiva uppgifter. Inga uppgifter skickas eller åtgärder utförs i externa system.</p>
+  <p class="fl-workflow-note">Simulering med fiktiva ärenden. Ingen information skickas och inga verkliga åtgärder utförs.</p>
 </section>
-<div id="fl-eff-app" tabindex="-1"><noscript>Aktivera JavaScript i webbläsaren för att göra analysen.</noscript></div>
+<div id="fl-eff-app" tabindex="-1" role="region" aria-labelledby="fl-eff-analysis-title"><noscript><h3 id="fl-eff-analysis-title">Kostnadsfri självanalys</h3>Aktivera JavaScript i webbläsaren för att göra analysen.</noscript></div>
 <div id="fl-eff-early-inquiry" class="fl-inquiry-panel"><div><h3>Vad tar onödig tid i ert företag?</h3><p>Berätta vilka arbetsuppgifter ni vill förenkla, så får ni en bedömning av möjliga lösningar.</p></div><button type="button" class="fl-inquiry-cta" data-contact-trigger data-contact-topic="Effektivisering">Skicka förfrågan</button></div><p class="fl-eff-disclaimer">Svaren skickas inte från analysen om ni inte själva väljer att kontakta FunktionLab.</p><nav class="fl-end-nav" aria-label="Fortsätt navigera"><a data-go="hem" href="#hem">← Till startsidan</a><a data-go="verktyg" href="#verktyg">Utforska kostnadsfria verktyg →</a></nav></section>
