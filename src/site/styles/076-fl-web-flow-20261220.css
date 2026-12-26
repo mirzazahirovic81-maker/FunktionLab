@@ -202,8 +202,10 @@
 #fl-web-live .fl-web-live-deduction-details dl>div {display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #fl-web-live .fl-web-live-deduction-details dt {min-width:0;font-weight:500;line-height:1.35}
 #fl-web-live .fl-web-live-deduction-details dd {margin:0;white-space:nowrap;font-weight:700;color:#153448;font-variant-numeric:tabular-nums}
+#fl-web-live .fl-web-live-deduction-details .fl-web-live-subtotal {border-top:1px solid #d5e6e5;padding-top:6px;margin-top:2px;color:#153448}
+#fl-web-live .fl-web-live-deduction-details .fl-web-live-subtotal dt {font-weight:750}
 #fl-web-live .fl-web-live-deduction-details dl>div:last-child dd {color:#11666a}
-#fl-web-live .fl-web-live-deduction-details small {display:block;margin-top:6px;color:#456174;font-size:11px;line-height:1.4}
+#fl-web-live .fl-web-live-deduction-note {display:block;margin-top:-4px;color:#456174;font-size:11px;line-height:1.4}
 #fl-web-live .fl-web-live-estimate {display:flex;justify-content:space-between;align-items:center;gap:8px;background:#edf8f6;padding:10px 11px;border:1px solid #cfe7e4;border-radius:8px}
 #fl-web-live .fl-web-live-estimate span {font-size:12px;color:#305e67;font-weight:650}
 #fl-web-live .fl-web-live-estimate strong {font-size:22px;color:#106b70;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}

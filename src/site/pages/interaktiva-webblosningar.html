@@ -112,16 +112,17 @@
             <button type="button" id="fl-live-deduction-toggle" aria-pressed="false" aria-controls="fl-live-deduction-details">Visa pris med ROT-avdrag</button>
             <div class="fl-web-live-deduction-details" id="fl-live-deduction-details" hidden>
               <dl>
-                <div><dt>Exempelpris före avdrag</dt><dd id="fl-live-price-before"></dd></div>
-                <div><dt>Arbetskostnad (exempel)</dt><dd id="fl-live-labour"></dd></div>
-                <div><dt id="fl-live-deduction-label">ROT-avdrag (30 %)</dt><dd id="fl-live-deduction-amount"></dd></div>
+                <div><dt>Arbetskostnad</dt><dd id="fl-live-labour"></dd></div>
+                <div><dt>Material och övriga kostnader</dt><dd id="fl-live-other-costs"></dd></div>
+                <div class="fl-web-live-subtotal"><dt>Totalt före avdrag</dt><dd id="fl-live-price-before"></dd></div>
+                <div><dt id="fl-live-deduction-label">ROT-avdrag (30 % av arbetskostnaden)</dt><dd id="fl-live-deduction-amount"></dd></div>
               </dl>
-              <small>Avdraget är ett räkneexempel och förutsätter att villkoren är uppfyllda.</small>
             </div>
           </div>
           <div class="fl-web-live-estimate" role="status" aria-live="polite">
             <span id="fl-live-price-label">Uppskattat exempelpris</span><strong id="fl-live-price">8 400 kr</strong>
           </div>
+          <small class="fl-web-live-deduction-note" id="fl-live-deduction-note" hidden>Beloppen är exempel. Avdraget förutsätter att villkoren är uppfyllda.</small>
           <div class="fl-web-live-bottom">
             <button type="button" class="fl-web-live-primary" id="fl-live-preview" aria-expanded="false" aria-controls="fl-live-selection">Visa mitt tjänsteval <span aria-hidden="true">→</span></button>
             <div class="fl-web-live-selection" id="fl-live-selection" hidden>

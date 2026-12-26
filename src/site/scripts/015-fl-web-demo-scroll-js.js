@@ -41,12 +41,14 @@
     const price=money(total-reduction);
     get('deduction').hidden=!deduction;
     get('deduction-details').hidden=!applied;
+    get('deduction-note').hidden=!applied;
     get('deduction-toggle').setAttribute('aria-pressed',String(applied));
     if(deduction){
       write('deduction-toggle','Visa pris med '+deduction.kind+'-avdrag');
-      write('deduction-label',deduction.kind+'-avdrag ('+deduction.rate+' %)');
+      write('deduction-label',deduction.kind+'-avdrag ('+deduction.rate+' % av arbetskostnaden)');
       write('price-before',money(total));
       write('labour',money(labour));
+      write('other-costs',money(total-labour));
       write('deduction-amount','−'+money(reduction));
     }
     write('price-label',applied?'Exempelpris efter '+deduction.kind:'Uppskattat exempelpris');

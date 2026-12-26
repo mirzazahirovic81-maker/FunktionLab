@@ -146,6 +146,9 @@ function harness(initial={}){
   n('deduction-toggle').events.click();
   assert.equal(n('deduction-details').hidden,false);
   assert.equal(norm(n('labour').textContent),'5 880 kr');
+  assert.equal(norm(n('other-costs').textContent),'2 520 kr');
+  assert.equal(n('deduction-label').textContent,'ROT-avdrag (30 % av arbetskostnaden)');
+  assert.equal(n('deduction-note').hidden,false);
   assert.equal(norm(n('deduction-amount').textContent),'−1 764 kr');
   assert.equal(norm(n('price').textContent),'6 636 kr');
   n('deduction-toggle').events.click();
@@ -158,6 +161,7 @@ function harness(initial={}){
   n('deduction-toggle').events.click();
   assert.equal(norm(n('price-before').textContent),'13 800 kr');
   assert.equal(norm(n('labour').textContent),'9 660 kr');
+  assert.equal(norm(n('other-costs').textContent),'4 140 kr');
   assert.equal(norm(n('price').textContent),'10 902 kr');
   n('deduction-toggle').events.click();
   n('preview').events.click();
@@ -168,6 +172,15 @@ function harness(initial={}){
   assert.equal(n('service-1').attrs['aria-pressed'],'true');
   assert.equal(n('service-description').textContent,n('static-description-1').textContent);
   assert.equal(norm(n('summary-price').textContent),'20 700 kr');
+  n('quantity').value='60';n('quantity').events.input();
+  n('deduction-toggle').events.click();
+  assert.equal(norm(n('price-before').textContent),'24 840 kr');
+  assert.equal(norm(n('labour').textContent),'17 388 kr');
+  assert.equal(norm(n('other-costs').textContent),'7 452 kr');
+  assert.equal(norm(n('deduction-amount').textContent),'−5 216 kr');
+  assert.equal(norm(n('price').textContent),'19 624 kr');
+  assert.equal(norm(n('summary-price').textContent),'19 624 kr');
+  n('deduction-toggle').events.click();
   n('preview').events.click();assert.equal(n('selection').hidden,true);
   n('contact').events.click();assert.equal(n('contact-details').hidden,false);
   n('contact').events.click();assert.equal(n('contact-details').hidden,true);
@@ -193,6 +206,8 @@ function harness(initial={}){
       assert.equal(n('deduction-toggle').textContent,'Visa pris med '+kind+'-avdrag');
       n('deduction-toggle').events.click();
       assert.equal(norm(n('price').textContent),net);
+      assert.equal(norm(n('other-costs').textContent),industry==='vvs'?'2 340 kr':'0 kr');
+      assert.equal(n('deduction-label').textContent,kind+'-avdrag ('+(kind==='ROT'?30:50)+' % av arbetskostnaden)');
       assert.equal(norm(n('summary-price').textContent),net);
       assert.equal(n('summary-price-label').textContent,'Exempelpris efter '+kind);
     }
@@ -204,6 +219,7 @@ function harness(initial={}){
   assert.equal(n('selection').hidden,true);
   assert.equal(n('contact-details').hidden,true);
   assert.equal(n('deduction-details').hidden,true);
+  assert.equal(n('deduction-note').hidden,true);
   assert.equal(n('deduction-toggle').attrs['aria-pressed'],'false');
   console.log('PASS: Webbplatser sida vid sida, fyra branscher, lokala tjänsteval, ROT/RUT, pris, förhandsvisning och återställning.');
 }
