@@ -117,6 +117,40 @@ with sync_playwright() as pw:
         page.wait_for_url(BASE.rstrip("/") + BY_ID["chart"].path)
         go("verktyg")
         expect(page.locator("#catalog-results article")).to_have_count(12)
+        # Check responsive card geometry and photo/label separation.
+        page.locator("#catalog-results .fl-card-photo").evaluate_all(
+            "(imgs) => Promise.all(imgs.map(img => { img.loading = 'eager'; return img.decode(); }))")
+        assert page.locator("#catalog-results").evaluate("""el => {
+            const rect = node => node.getBoundingClientRect();
+            const cards = [...el.querySelectorAll(".tool-card")];
+            const rows = new Map();
+            for (const card of cards) {
+                const r = rect(card), media = card.querySelector(".fl-catalog-media");
+                const image = media.querySelector("img"), m = rect(media);
+                const c = rect(card.querySelector(".fl-catalog-category"));
+                const footer = rect(card.querySelector(".card-foot"));
+                const button = rect(card.querySelector(".open-tool"));
+                if (r.width <= 0 || !image.naturalWidth || Math.abs(m.width / m.height - 2) > .05 ||
+                    c.top < m.bottom || button.height < 43 || button.right > r.right + 1 ||
+                    r.left < 0 || r.right > innerWidth + 1 ||
+                    card.scrollWidth > card.clientWidth + 1 ||
+                    getComputedStyle(media, "::after").content !== "none") return false;
+                const row = Math.round(r.top);
+                if (rows.has(row)) {
+                    const previous = rows.get(row);
+                    if (Math.abs(previous.height - r.height) > 2 || Math.abs(previous.bottom - footer.bottom) > 2)
+                        return false;
+                } else rows.set(row, {height:r.height, bottom:footer.bottom});
+            }
+            return true;
+        }"""), ("Katalog: enhetliga fotografier och kort", width)
+        card_width = page.locator("#catalog-results article").first.bounding_box()["width"]
+        page.locator('#filters [data-filter="Ekonomi & beslut"]').click()
+        expect(page.locator('#filters [data-filter="Ekonomi & beslut"]')).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#catalog-results article:visible")).to_have_count(2)
+        assert abs(page.locator("#catalog-results article:visible").first.bounding_box()["width"] - card_width) < 2
+        page.locator('#filters [data-filter="Alla"]').click()
+        expect(page.locator("#catalog-results article:visible")).to_have_count(12)
         page.locator("#search").fill("zzzz-inget-resultat")
         expect(page.locator("#catalog-empty")).to_be_visible()
         page.locator("#search").fill("")

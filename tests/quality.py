@@ -280,6 +280,19 @@ for preserved in (
     'href="#lab-tools">Utforska arbetsverktygen',
 ):
     assert preserved in catalog_markup, preserved
+# All 12 tool cards share a photo, a separate category, and their native link.
+assert catalog_markup.count('class="fl-catalog-media"') == len(TOOLS)
+assert catalog_markup.count('class="fl-catalog-content"') == len(TOOLS)
+assert catalog_markup.count('class="fl-catalog-category"') == len(TOOLS)
+assert 'class="lab-card-top"' not in catalog_markup
+assert catalog_markup.count('class="tag">') == sum(bool(t.meta.get("status")) for t in TOOLS)
+catalog_text = unescape(catalog_markup)
+for tool in TOOLS:
+    photo = f"assets/tool-photos/{tool.id}.jpg"
+    assert f'/{photo}' in documents[DIST/BY_ID["verktyg"].output].refs
+    assert (DIST/photo).read_bytes() == (ROOT/photo).read_bytes()
+    assert tool.meta["name"] in catalog_text and tool.meta["description"] in catalog_text
+    assert f'data-go="{tool.id}" href="{tool.path}" aria-label=' in catalog_markup
 # Targeted editorial and presentation regression checks.
 privacy_markup = (DIST/BY_ID["information"].output).read_text(encoding="utf-8")
 assert "Externa tjänster och överföringar</h2>" not in privacy_markup

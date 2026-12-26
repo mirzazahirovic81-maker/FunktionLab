@@ -251,16 +251,3 @@
   border-radius:12px;
   box-shadow:none;
 }
-/* Katalogens arbetskort: ljus innehållsyta, oförändrade foton och funktioner. */
-#catalog-view.fl-service-page .lab-heading h2 {color:#153448}
-#catalog-view.fl-service-page .tool-card {
-  background:#fff;
-  color:#153448;
-  border:1px solid #dce7ed;
-}
-#catalog-view.fl-service-page .tool-card.fl-photo-card {border-radius:18px}
-#catalog-view.fl-service-page .tool-card h3 {color:#153448}
-#catalog-view.fl-service-page .tool-card p {color:#456174}
-#catalog-view.fl-service-page .tool-card .tag {color:#227780}
-#catalog-view.fl-service-page .tool-card .card-foot {border-top:1px solid #dce7ed}
-#catalog-view.fl-service-page .tool-card .open-tool:focus-visible {outline-color:#227780}

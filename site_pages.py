@@ -102,12 +102,14 @@ def catalog_cards():
         m = page.meta
         search = " ".join(str(m.get(k,"")) for k in ("name","category","description","keywords"))
         icon = icons.get(page.id,'<path d="M4 4h16v16H4zM8 12h8M12 8v8"/>')
+        status = f'<span class="tag">{esc(m["status"])}</span>' if m.get("status") else ""
         cards.append(f'<article class="tool-card fl-photo-card" data-tool-category="{esc(cat(page))}" data-tool-search="{esc(search)}">'
-                     f'<div class="lab-card-top"><img class="fl-card-photo" alt="" src="/assets/tool-photos/{page.id}.jpg">'
-                     f'<div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg></div>'
-                     f'<span>{esc(m["category"])}</span></div><h3>{esc(m["name"])}</h3><p>{esc(m["description"])}</p>'
-                     f'<div class="card-foot"><span class="tag">{esc(m.get("status",""))}</span>'
-                     f'<a class="open-tool" data-go="{page.id}" href="{page.path}">Öppna ↗</a></div></article>')
+                     f'<figure class="fl-catalog-media"><img class="fl-card-photo" alt="" loading="lazy" decoding="async" src="/assets/tool-photos/{page.id}.jpg"></figure>'
+                     f'<div class="fl-catalog-content"><div class="fl-catalog-category">'
+                     f'<span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg></span>'
+                     f'<span>{esc(cat(page))}</span></div><h3>{esc(m["name"])}</h3><p>{esc(m["description"])}</p>'
+                     f'<div class="card-foot">{status}'
+                     f'<a class="open-tool" data-go="{page.id}" href="{page.path}" aria-label="Öppna {esc(m["name"])}">Öppna <span aria-hidden="true">→</span></a></div></div></article>')
     return "\n".join(cards) + '\n<div class="empty" id="catalog-empty" hidden>Inga publicerade verktyg matchar urvalet ännu. Prova ett annat sökord.</div>'
 
 def root_links(markup, page):
