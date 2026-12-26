@@ -559,38 +559,27 @@
   if (!demo) return;
   const get = name => document.getElementById('fl-workflow-' + name);
   const icons = {
-    invoice:'<path d="M6 3h12l2 2v16l-3-2-3 2-2-2-2 2-2-2-2 2V3Z"/><path d="M9 8h6m-6 4h6m-6 4h3"/>',
     quote:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
-    report:'<path d="M5 20V4m0 16h15M9 16v-4m4 4V8m4 8V5"/>',
-    planning:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 3h3"/>'
+    report:'<path d="M5 20V4m0 16h15M9 16v-4m4 4V8m4 8V5"/>'
   };
   const flow = [
-    {key:'invoice',title:'Ekonomi',offset:250, jobs:[
-      {input:'Leverantörsfaktura 1042',source:'PDF via e-post',steps:['Läser fakturauppgifter','Hämtar registeruppgifter'],output:'Fakturaunderlag 1042',check:'Konteringsförslag granskas',durations:[3000,3800,1700]},
-      {input:'Leverantörsfaktura 1043',source:'Digital faktura',steps:['Läser fakturauppgifter','Hämtar beställningsunderlag'],output:'Fakturaunderlag 1043',check:'Avvikelse: belopp granskas',exception:true,durations:[2700,3400,2500]}]},
-    {key:'quote',title:'Försäljning',offset:550,jobs:[
-      {input:'Offert: kontorsstädning',source:'Webbformulär',steps:['Samlar kundens behov','Hämtar prisuppgifter'],output:'Offert: kontorsstädning',check:'Pris och villkor granskas',durations:[2700,4500,1600]},
-      {input:'Offert: lokalvård',source:'E-postförfrågan',steps:['Samlar kundens behov','Hämtar prisuppgifter'],output:'Offert: lokalvård',check:'Pris och villkor granskas',durations:[3100,3800,1600]}]},
-    {key:'report',title:'Rapportering',offset:850,jobs:[
-      {input:'Veckans verksamhetsdata',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Förbereder rapportmall'],output:'Veckorapport',check:'Värden och avvikelser granskas',durations:[4100,3500,1800]},
-      {input:'Månadens uppföljning',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Förbereder rapportmall'],output:'Månadsrapport',check:'Värden och avvikelser granskas',durations:[4200,3000,1600]}]},
-    {key:'planning',title:'Planering',offset:1150,jobs:[
-      {input:'Serviceuppdrag 208',source:'Digital arbetsorder',steps:['Kontrollerar uppgifter','Söker ledig tid'],output:'Planeringsförslag 208',check:'Tid och resurs granskas',durations:[2500,3200,1500]},
-      {input:'Serviceuppdrag 209',source:'Digital arbetsorder',steps:['Kontrollerar uppgifter','Söker ledig tid'],output:'Planeringsförslag 209',check:'Tid och resurs granskas',durations:[2900,3900,1700]}]}
+    {key:'quote',title:'Försäljning',offset:200,jobs:[
+      {input:'Offertförfrågan',source:'Kontorsstädning via webbformulär',steps:['Samlar kundens behov','Beräknar pris och skapar offert'],output:'Offertförslag',check:'Pris och villkor granskas',detail:'Omfattning, pris och villkor',durations:[1550,2200,1650]}]},
+    {key:'report',title:'Rapportering',offset:600,jobs:[
+      {input:'Veckans verksamhetsdata',source:'Digitalt dataunderlag',steps:['Beräknar nyckeltal','Sammanställer rapport'],output:'Veckorapport',check:'Nyckeltal och avvikelser granskas',detail:'Nyckeltal och avvikelser',durations:[1900,2100,1800]}]}
   ];
   const clamp = n => Math.max(0,Math.min(1,n));
-  const acceptMs = 700, deliverMs = 650, nextMs = 550;
+  const acceptMs = 700, deliverMs = 650;
   const total = flow.reduce((sum,lane)=>sum+lane.jobs.length,0);
   let length = 0;
   flow.forEach(lane=>{
-    let start = lane.offset;
+    const start = lane.offset;
     lane.jobs.forEach(job=>{
       job.start = start;
       job.processAt = start+acceptMs;
-      job.reviewAt = job.processAt+Math.max(job.durations[0],job.durations[1]);
+      job.reviewAt = job.processAt+job.durations[0]+job.durations[1];
       job.deliverAt = job.reviewAt+job.durations[2];
       job.end = job.deliverAt+deliverMs;
-      start = job.end+nextMs;
       length = Math.max(length,job.end);
     });
   });
@@ -603,7 +592,7 @@
     '<div class="fl-workflow-worker" data-state="waiting"><div class="fl-workflow-worker-head"><div class="fl-workflow-ring" aria-hidden="true"><span data-ring-value>0%</span></div><div class="fl-workflow-worker-info"><strong data-active-job>Redo att ta emot</strong><small data-worker-status>Digitalt arbetsflöde</small></div><span class="fl-workflow-worker-state" data-worker-chip>Väntar</span></div>'+
     '<div class="fl-workflow-tasks">'+[0,1].map((n)=>'<div class="fl-workflow-task" data-task="'+n+'" data-state="waiting"><div><span class="fl-workflow-task-mark" aria-hidden="true"></span><span data-task-label>'+lane.jobs[0].steps[n]+'</span></div><div class="fl-workflow-task-track" aria-hidden="true"><i></i></div></div>').join('')+'</div></div>'+
     '<div class="fl-workflow-link" data-link="output" data-state="waiting" aria-hidden="true"><i></i></div>'+
-    '<div class="fl-workflow-results"><div class="fl-workflow-lane-title fl-workflow-review-title"><span class="fl-workflow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 20v-3a6 6 0 0 1 11-3m1 3 2 2 4-5"/></svg></span><strong>Granskning</strong></div>'+lane.jobs.map(outputHtml).join('')+'</div></div>').join('');
+    '<div class="fl-workflow-results"><div class="fl-workflow-lane-title fl-workflow-review-title"><span class="fl-workflow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 20v-3a6 6 0 0 1 11-3m1 3 2 2 4-5"/></svg></span><strong>Granskning och resultat</strong></div>'+lane.jobs.map(outputHtml).join('')+'</div></div>').join('');
   const lanes = flow.map(lane=>{
     const row=demo.querySelector('[data-lane="'+lane.key+'"]');
     const find=selector=>row.querySelector(selector);
@@ -616,7 +605,7 @@
   });
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const play=get('play'),reset=get('reset'),progress=get('progress');
-  let elapsed=0, playing=false, timer=null, last=0, started=false, autoAllowed=true, resumeOnVisible=false;
+  let elapsed=0, playing=false, timer=null, last=0;
   function setText(el,text){if(el.textContent!==text)el.textContent=text;}
   function setState(el,state){if(el.dataset.state!==state)el.dataset.state=state;}
   function stateAt(job,t){
@@ -629,73 +618,64 @@
   }
   function stopTimer(){if(timer!==null)clearInterval(timer);timer=null;}
   function render(){
-    const counts={waiting:0,processing:0,review:0,done:0};
+    let completed=0;
     lanes.forEach(lane=>{
       const phases=lane.jobs.map(job=>stateAt(job,elapsed));
-      let current=phases.findIndex(state=>state!=='waiting'&&state!=='done');
+      const current=phases.findIndex(state=>state!=='waiting'&&state!=='done');
       const allDone=phases.every(state=>state==='done');
       lane.jobs.forEach((job,i)=>{
         const phase=phases[i];
-        counts[phase==='receiving'||phase==='delivering'?'processing':phase]++;
+        if(phase==='done')completed++;
         const queue=lane.queue[i],result=lane.results[i];
         setState(queue.el,phase==='waiting'?'waiting':phase==='done'?'done':'active');
         setText(queue.status,phase==='waiting'?'Väntar':phase==='done'?'Klar':'Pågår');
-        const resultState=phase==='review'?(job.exception?'exception':'review'):phase==='delivering'?'delivering':phase==='done'?'done':'waiting';
+        const resultState=phase==='review'?'review':phase==='delivering'?'delivering':phase==='done'?'done':'waiting';
         setState(result.el,resultState);
-        setText(result.status,phase==='review'?job.check:phase==='delivering'?'Färdigställs':phase==='done'?(job.exception?'Klar efter kontroll':'Granskat och klart'):'Inväntar bearbetning');
+        setText(result.status,phase==='review'?job.check:phase==='delivering'?'Färdigställs':phase==='done'?job.detail+' · Granskat och klart':'Inväntar bearbetning');
       });
       const idx=current>=0?current:allDone?lane.jobs.length-1:phases.findIndex(state=>state==='waiting');
       const job=lane.jobs[idx],phase=phases[idx];
       setState(lane.worker,phase);
       setState(lane.inputLink,phase==='receiving'?'active':phase==='waiting'?'waiting':'done');
       setState(lane.outputLink,phase==='review'||phase==='delivering'?'active':phase==='done'?'done':'waiting');
-      setText(lane.activeJob,allDone?'Båda ärendena klara':phase==='waiting'?'Redo att ta emot':job.input);
-      setText(lane.workerStatus,phase==='receiving'?'Tar emot underlaget':phase==='processing'?'Två moment bearbetas parallellt':phase==='review'?'Överlämnat för mänsklig kontroll':phase==='delivering'?'Sammanställer granskat underlag':phase==='done'?'Arbetsflödet slutfört':'Digitalt arbetsflöde');
+      setText(lane.activeJob,allDone?'Underlaget är klart':phase==='waiting'?'Redo att ta emot':job.input);
+      setText(lane.workerStatus,phase==='receiving'?'Tar emot underlaget':phase==='processing'?'Utför arbetsmoment automatiskt':phase==='review'?'Ansvarig granskar underlaget':phase==='delivering'?'Sammanställer granskat underlag':phase==='done'?'Arbetsflödet slutfört':'Digitalt arbetsflöde');
       setText(lane.chip,phase==='waiting'?'Väntar':phase==='receiving'?'Tar emot':phase==='processing'?'Bearbetar':phase==='review'?'Kontroll':phase==='delivering'?'Levererar':'Klart');
       let progressSum=0;
       lane.tasks.forEach((task,i)=>{
-        const value=clamp((elapsed-job.processAt)/job.durations[i]);
+        const stepStart=job.processAt+(i===0?0:job.durations[0]);
+        const value=clamp((elapsed-stepStart)/job.durations[i]);
         progressSum+=value;
         setText(task.label,job.steps[i]);
-        setState(task.el,value===1?'done':phase==='processing'?'active':'waiting');
+        setState(task.el,value===1?'done':phase==='processing'&&elapsed>=stepStart?'active':'waiting');
         task.bar.style.width=(value*100).toFixed(1)+'%';
       });
       const pct=Math.round(progressSum*50);
       lane.ring.style.setProperty('--fl-worker-progress',pct+'%');
       setText(lane.ringValue,pct+'%');
     });
-    setText(get('queued'),String(counts.waiting));
-    setText(get('processing'),String(counts.processing));
-    setText(get('reviewing'),String(counts.review));
-    const completed=get('completed');
-    if(completed.firstChild.nodeValue!==String(counts.done))completed.firstChild.nodeValue=String(counts.done);
-    setText(get('count'),counts.done+' av '+total+' klara');
-    progress.style.width=(counts.done/total*100)+'%';
-    progress.parentElement.setAttribute('aria-valuenow',String(counts.done));
+    setText(get('count'),completed+' av '+total+' klara');
+    progress.style.width=(completed/total*100)+'%';
+    progress.parentElement.setAttribute('aria-valuenow',String(completed));
     demo.dataset.playing=String(playing);
-    setText(get('state'),elapsed>=length?'Alla exempelärenden klara':playing?'Simulering pågår':elapsed>0?'Simulering pausad':'Redo att starta');
-    setText(play,elapsed>=length?'Spela igen ↻':playing?'Pausa simulering ‖':elapsed>0?'Fortsätt simulering ▶':'Starta simulering ▶');
+    setText(get('state'),elapsed>=length?'Båda underlagen klara':playing?'Demonstration pågår':elapsed>0?'Demonstration pausad':'Redo att starta');
+    setText(play,elapsed>=length?'Spela igen ↻':playing?'Pausa ‖':elapsed>0?'Fortsätt ▶':'Starta demonstrationen ▶');
   }
   function updateTime(){const now=performance.now();elapsed=Math.min(length,elapsed+Math.max(0,now-last));last=now;}
   function tick(){if(!playing)return;updateTime();if(elapsed>=length){playing=false;stopTimer();}render();}
   function start(){
     if(playing)return;
-    started=true;
     if(elapsed>=length)elapsed=0;
     if(reduced.matches){elapsed=length;render();return;}
     playing=true;last=performance.now();render();timer=setInterval(tick,85);
   }
   function pause(){if(playing)updateTime();playing=false;stopTimer();render();}
-  play.addEventListener('click',()=>{autoAllowed=false;resumeOnVisible=false;if(playing)pause();else start();});
-  reset.addEventListener('click',()=>{autoAllowed=false;resumeOnVisible=false;playing=false;stopTimer();elapsed=0;render();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){resumeOnVisible=false;pause();}});
+  play.addEventListener('click',()=>{if(playing)pause();else start();});
+  reset.addEventListener('click',()=>{playing=false;stopTimer();elapsed=0;render();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){pause();}});
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
-      if(!entries[0].isIntersecting&&playing){pause();resumeOnVisible=elapsed<length;}
-      else if(entries[0].isIntersecting&&!document.hidden&&!reduced.matches){
-        if(!started&&autoAllowed){autoAllowed=false;start();}
-        else if(resumeOnVisible){resumeOnVisible=false;start();}
-      }
+      if(!entries[0].isIntersecting&&playing)pause();
     },{threshold:0.22});
     observer.observe(demo);
   }

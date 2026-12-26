@@ -19,6 +19,80 @@ function harness(initial={}){
   return {node,window,context:vm.createContext({document,window,location:{protocol:'http:'},setTimeout:fn=>fn(),clearTimeout(){}})};
 }
 
+// Automation principle: both examples stay idle until explicitly started.
+{
+  const w=harness(), root=w.node('fl-workflow-demo');
+  const n=id=>w.node('fl-workflow-'+id);
+  const elements=new Map(), listeners={};
+  let now=0,timer=null,observerCallback=null,reduced=false,mediaChange=null;
+  function element(key){
+    if(!elements.has(key))elements.set(key,{textContent:'',dataset:{},style:{setProperty(k,v){this[k]=v}}});
+    return elements.get(key);
+  }
+  root.hidden=true;root.dataset={};
+  root.querySelector=selector=>({querySelector:child=>element(selector+' '+child)});
+  n('progress').parentElement={setAttribute(k,v){this[k]=v}};
+  w.context.document.addEventListener=(type,fn)=>listeners[type]=fn;
+  w.context.document.hidden=false;
+  w.context.performance={now:()=>now};
+  w.context.setInterval=fn=>{assert.equal(timer,null);timer=fn;return 1;};
+  w.context.clearInterval=()=>{timer=null;};
+  w.window.matchMedia=()=>({get matches(){return reduced;},addEventListener(type,fn){mediaChange=fn;}});
+  w.window.IntersectionObserver=w.context.IntersectionObserver=class {
+    constructor(fn){observerCallback=fn;}
+    observe(target){assert.equal(target,root);}
+  };
+  const script=source('src/site/scripts/014-fl-eff-inline-js.js');
+  vm.runInContext(script.slice(script.indexOf('// Independently scoped simulation.')),w.context);
+  const markup=source('src/site/pages/effektivisering.html');
+  assert.match(markup,/Så kan manuella arbetsuppgifter automatiseras/);
+  assert.match(markup,/aria-valuemax="2"/);
+  assert.equal((n('lanes').innerHTML.match(/class="fl-workflow-lane" data-lane=/g)||[]).length,2);
+  assert.match(n('lanes').innerHTML,/Försäljning/);
+  assert.match(n('lanes').innerHTML,/Rapportering/);
+  assert.doesNotMatch(n('lanes').innerHTML,/Ekonomi|Planering/);
+  assert.equal(root.hidden,false);
+  assert.equal(timer,null);
+  assert.equal(root.dataset.playing,'false');
+  assert.equal(n('count').textContent,'0 av 2 klara');
+  observerCallback([{isIntersecting:true}]);
+  assert.equal(timer,null);
+  const tick=t=>{now=t;assert.ok(timer);timer();};
+  const sel=(lane,child)=>element('[data-lane="'+lane+'"] '+child);
+  n('play').events.click();
+  assert.equal(root.dataset.playing,'true');
+  tick(1000);
+  assert.equal(sel('quote','[data-task="0"]').dataset.state,'active');
+  assert.equal(sel('quote','[data-task="1"]').dataset.state,'waiting');
+  tick(2600);
+  assert.equal(sel('quote','[data-task="0"]').dataset.state,'done');
+  assert.equal(sel('quote','[data-task="1"]').dataset.state,'active');
+  assert.equal(sel('report','[data-task="0"]').dataset.state,'active');
+  tick(5500);
+  assert.equal(sel('quote','[data-result="0"]').dataset.state,'review');
+  assert.equal(sel('report','[data-result="0"]').dataset.state,'review');
+  observerCallback([{isIntersecting:false}]);
+  assert.equal(timer,null);
+  observerCallback([{isIntersecting:true}]);
+  assert.equal(timer,null); // no automatic resume
+  n('play').events.click();
+  tick(8000);
+  assert.equal(n('count').textContent,'2 av 2 klara');
+  assert.equal(n('progress').parentElement['aria-valuenow'],'2');
+  assert.match(sel('quote','[data-result="0"] [data-result-status]').textContent,/Omfattning, pris och villkor/);
+  assert.match(sel('report','[data-result="0"] [data-result-status]').textContent,/Nyckeltal och avvikelser/);
+  assert.equal(timer,null);
+  n('reset').events.click();
+  assert.equal(n('count').textContent,'0 av 2 klara');
+  assert.equal(sel('quote','[data-task="0"]').dataset.state,'waiting');
+  reduced=true;mediaChange();
+  assert.equal(n('count').textContent,'0 av 2 klara');
+  n('play').events.click();
+  assert.equal(n('count').textContent,'2 av 2 klara');
+  assert.equal(timer,null);
+  console.log('PASS: Automatisering med två exempel, manuell start, bearbetning i ordning, granskning, paus, omstart och reducerad rörelse.');
+}
+
 // Live web demo: industry selection, realistic staged simulation and quote calculation.
 {
   const w=harness({'fl-live-industry':'maleri','fl-live-service':'0','fl-live-time':'Inom en månad','fl-live-extra':'0'});
