@@ -240,7 +240,7 @@ web_features = re.findall(r'<ul class="fl-web-offering-features">(.*?)</ul>', we
 assert [part.count("<li>") for part in web_features] == [3, 2]
 for point in (
     "Presentera era tjänster modernt och interaktivt",
-    "Responsiv design för dator och mobil.",
+    "Responsiv design för dator och mobil",
     "Funktioner för prisberäkning, kundförfrågningar m.m.",
 ):
     assert point in web_features[0]
