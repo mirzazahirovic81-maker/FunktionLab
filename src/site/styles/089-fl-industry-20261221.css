@@ -1,8 +1,8 @@
 
 #fl-start > .fl-industry-home {
   box-sizing:border-box;
-  width:90%;
-  max-width:980px;
+  width:100%;
+  max-width:100%;
   justify-self:center;
   min-width:0;
   display:grid;

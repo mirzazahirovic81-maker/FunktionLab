@@ -7,18 +7,12 @@
   padding:0;
   overflow:hidden;
 }
-/* Båda tjänsterutorna behåller kolumnproportionerna. Effektivisering är något smalare på datorn. */
+/* Tjänstekorten har gemensamma ytterkanter och kolumnproportioner. */
 #affarsmatch-home-card.fl-match-light,
 #fl-start .fl-eff-home {
   box-sizing:border-box;
   width:100%;
   min-width:0;
-}
-@media(min-width:851px) {
-  #fl-start > .fl-eff-home {
-    width:92%;
-    justify-self:center;
-  }
 }
 #affarsmatch-home-card .fl-match-feature {
   display:grid;
@@ -58,7 +52,7 @@
   background:radial-gradient(ellipse at 50% 30%,#225a65,#102d40 78%);
   color:#e4f1f3;
 }
-/* Samma bildkolumn och höjdgrund som effektiviseringskortet. */
+/* Affärsmatchflödet fyller hela bildkolumnen. */
 #affarsmatch-home-card .fl-match-flow {
   max-width:none;
   align-self:stretch;
@@ -80,9 +74,11 @@
   aspect-ratio:auto;
 }
 @media(min-width:851px) {
-  #affarsmatch-home-card .fl-match-flow,
-  #fl-start .fl-eff-home-photo {
-    min-height:clamp(310px,25vw,360px);
+  #affarsmatch-home-card .fl-match-flow {min-height:clamp(310px,25vw,360px)}
+  /* Samma bredd, något lägre kort. Innehållet får växa vid behov. */
+  #fl-start .fl-eff-home-photo {min-height:clamp(270px,22vw,318px)}
+  #fl-start .fl-eff-home-copy {
+    padding:clamp(18px,2.4vw,30px) clamp(22px,3.8vw,42px);
   }
 }
 .fl-match-flow .fl-match-flow-inputs {

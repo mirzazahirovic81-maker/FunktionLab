@@ -130,26 +130,25 @@ with sync_playwright() as pw:
         page.go_forward(wait_until="load")
         expect(page.locator("#chart-view")).to_be_visible()
 
-        bridge_type = None
         for route,selector in VIEWS.items():
             go(route)
-            if route in ("hem","foretag"):
-                bridge = page.locator(".fl-home-benefits" if route == "hem" else "#fl-web-benefits")
-                typography = bridge.evaluate("""e => {
-                    const h=e.querySelector('h2,h3'), p=e.querySelector('p');
-                    return [getComputedStyle(h).fontSize,getComputedStyle(p).fontSize,
-                        getComputedStyle(h).lineHeight,getComputedStyle(p).lineHeight];
-                }""")
-                if route == "hem":
-                    bridge_type = typography
-                else:
-                    assert typography == bridge_type, ("Samma textstorlek i båda luftiga avsnitten",width,bridge_type,typography)
             if route=="foretag":
                 page.get_by_role("heading",name="Utveckla er webbplats",exact=True).first.wait_for(state="visible")
-                expect(page.locator(".fl-web-offerings, .fl-web-offering")).to_have_count(0)
+                offers = page.locator(".fl-web-offerings")
+                expect(offers).to_be_visible()
+                expect(offers.locator(".fl-web-offering")).to_have_count(2)
+                for title in ("Kompletta interaktiva webbplatser", "Interaktiva funktioner och interna verktyg"):
+                    expect(offers.get_by_role("heading", name=title, exact=True)).to_be_visible()
+                expect(page.locator("#fl-web-benefits")).to_have_count(0)
                 expect(page.locator("#fl-web-demos .fl-web-example-card")).to_have_count(2)
-                assert page.locator("#fl-web-benefits").evaluate(
-                    "e => e.nextElementSibling.id === 'fl-web-demos'")
+                assert offers.evaluate("""e => {
+                    const [first,second]=e.querySelectorAll('.fl-web-offering');
+                    const a=first.getBoundingClientRect(), b=second.getBoundingClientRect();
+                    return e.nextElementSibling.id==='fl-web-demos' &&
+                        e.scrollWidth<=e.clientWidth+1 &&
+                        (innerWidth>850 ? b.left>=a.right-1 && Math.abs(a.top-b.top)<=1 :
+                            b.top>=a.bottom-1 && Math.abs(a.left-b.left)<=1);
+                }"""), ("Återställda webberbjudanden",width)
             else:
                 page.locator(selector).wait_for(state="visible")
             if route == "hem":
@@ -219,8 +218,9 @@ with sync_playwright() as pw:
                     const descriptionSize=font('.fl-match-flow-input span');
                     const desktop=innerWidth>850;
                     const checks={
-                        compactWidth:near(d.width,c.width*(desktop ? 0.92 : 1)),
-                        centered:near((c.left+c.right)/2,(d.left+d.right)/2),
+                        equalWidth:near(d.width,c.width),
+                        sameEdges:near(c.left,d.left)&&near(c.right,d.right),
+                        compactHeight:!desktop||d.height<c.height,
                         rightEdge:near(a.right,c.right)&&near(b.right,d.right),
                         columnRatio:!desktop||Math.abs(a.width/c.width-b.width/d.width)<.015,
                         mobileFullWidth:desktop||(near(a.width,card.clientWidth)&&near(b.width,lower.clientWidth)),
@@ -234,27 +234,28 @@ with sync_playwright() as pw:
                         matchColumns:getComputedStyle(flow.parentElement).gridTemplateColumns,
                         photoColumns:getComputedStyle(lower).gridTemplateColumns};
                 }""")
-                assert all(layout["checks"].values()), ("Affärsmatch och effektivisering: kolumnproportioner, centrerad bredd och läsbarhet",width,layout)
-                # Website and industry cards: matching palette, compact width and accessible controls.
+                assert all(layout["checks"].values()), ("Affärsmatch och effektivisering: kolumnproportioner, gemensamma ytterkanter, lägre effektiviseringskort och läsbarhet",width,layout)
+                # Website and industry cards: matching palette, common edges and accessible controls.
                 assert page.locator("#fl-start").evaluate("""e => {
                     const match=e.querySelector('#affarsmatch-home-card');
                     const web=e.querySelector('.fl-web-home');
                     const industry=e.querySelector('#fl-industry-home');
                     const select=industry.querySelector('select');
                     const button=industry.querySelector('#fl-industry-request');
-                    const a=match.getBoundingClientRect(), b=industry.getBoundingClientRect();
+                    const a=match.getBoundingClientRect(), b=industry.getBoundingClientRect(), c=web.getBoundingClientRect();
+                    const near=(x,y)=>Math.abs(x-y)<=2;
                     const m=getComputedStyle(match), w=getComputedStyle(web);
                     const copy=web.querySelector('.fl-web-home-copy');
                     return m.backgroundImage===w.backgroundImage &&
                         getComputedStyle(copy.querySelector('h2')).color===getComputedStyle(match.querySelector('h2')).color &&
                         getComputedStyle(web.querySelector('.fl-inquiry-cta')).backgroundColor===
                             getComputedStyle(match.querySelector('.fl-inquiry-cta')).backgroundColor &&
-                        (innerWidth<=850 || b.width<=Math.min(a.width*.91,981)) &&
-                        Math.abs((a.left+a.right)-(b.left+b.right))<=4 &&
+                        near(a.left,b.left) && near(a.right,b.right) &&
+                        near(a.left,c.left) && near(a.right,c.right) &&
                         industry.scrollWidth<=industry.clientWidth+1 &&
                         select.getBoundingClientRect().height>=44 &&
                         button.getBoundingClientRect().height>=44;
-                }"""), ("Ljust webbkortsutseende och kompakt branschruta",width)
+                }"""), ("Ljust webbkortsutseende och gemensamma ytterkanter",width)
                 industry_select = page.locator("#fl-industry-select")
                 industry_select.select_option("maleri")
                 expect(page.locator("#fl-industry-result-title")).to_have_text("Måleriföretag")

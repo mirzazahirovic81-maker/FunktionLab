@@ -1,7 +1,6 @@
 
 /* En luftig redaktionell brygga, direkt efter huvudheron. */
 #fl-start > .fl-home-benefits,
-#fl-business-demo > .fl-web-benefits,
 #about-section > .fl-about-working {
   text-align:center;
   padding:clamp(34px,5vw,68px) clamp(10px,4vw,36px) clamp(24px,3vw,38px);
@@ -10,7 +9,6 @@
   min-width:0;
 }
 #fl-start > .fl-home-benefits h2,
-#fl-business-demo > .fl-web-benefits h3,
 #about-section > .fl-about-working h3 {
   max-width:860px;
   margin:0 auto;
@@ -22,7 +20,6 @@
   text-wrap:balance;
 }
 #fl-start > .fl-home-benefits .fl-home-benefits-line,
-#fl-business-demo > .fl-web-benefits .fl-home-benefits-line,
 #about-section > .fl-about-working .fl-home-benefits-line {
   display:block;
   width:52px;
@@ -32,7 +29,6 @@
   background:var(--fl-brand-accent,#d12c82);
 }
 #fl-start > .fl-home-benefits p,
-#fl-business-demo > .fl-web-benefits p,
 #about-section > .fl-about-working p {
   max-width:710px;
   margin:0 auto;
@@ -158,15 +154,12 @@
 }
 @media (max-width:730px) {
   #fl-start > .fl-home-benefits,
-  #fl-business-demo > .fl-web-benefits,
   #about-section > .fl-about-working {
     padding:32px 13px 22px;
   }
   #fl-start > .fl-home-benefits h2,
-  #fl-business-demo > .fl-web-benefits h3,
   #about-section > .fl-about-working h3 {font-size:clamp(26px,7vw,35px)}
   #fl-start > .fl-home-benefits p,
-  #fl-business-demo > .fl-web-benefits p,
   #about-section > .fl-about-working p {font-size:16px;line-height:1.6}
   #affarsmatch-section #affarsmatch-intro-hero .sd-signature-deck {padding:18px;gap:18px}
   #affarsmatch-section #affarsmatch-intro-hero .fl-match-action-row {padding:20px;gap:20px}
@@ -177,13 +170,9 @@
   #fl-start > .fl-home-benefits .fl-home-benefits-next {transition:none}
 }
 
-/* Samma kompakta typografi för startsidans och webbsidans redaktionella bryggor. */
-#fl-start > .fl-home-benefits,
-#fl-business-demo > .fl-web-benefits {padding:clamp(18px,2.7vw,34px) 16px 12px}
-#fl-start > .fl-home-benefits h2,
-#fl-business-demo > .fl-web-benefits h3 {max-width:740px;font-size:clamp(21px,2.5vw,31px);line-height:1.24;letter-spacing:-.03em}
-#fl-start > .fl-home-benefits .fl-home-benefits-line,
-#fl-business-demo > .fl-web-benefits .fl-home-benefits-line {margin:13px auto;width:42px}
-#fl-start > .fl-home-benefits p,
-#fl-business-demo > .fl-web-benefits p {max-width:680px;font-size:clamp(14px,1.35vw,16px);line-height:1.6}
+/* Kompakt typografi för startsidans redaktionella brygga. */
+#fl-start > .fl-home-benefits {padding:clamp(18px,2.7vw,34px) 16px 12px}
+#fl-start > .fl-home-benefits h2 {max-width:740px;font-size:clamp(21px,2.5vw,31px);line-height:1.24;letter-spacing:-.03em}
+#fl-start > .fl-home-benefits .fl-home-benefits-line {margin:13px auto;width:42px}
+#fl-start > .fl-home-benefits p {max-width:680px;font-size:clamp(14px,1.35vw,16px);line-height:1.6}
 #fl-start > .fl-home-benefits .fl-home-benefits-next {margin:7px auto 0}
