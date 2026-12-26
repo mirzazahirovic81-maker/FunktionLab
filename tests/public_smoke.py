@@ -171,7 +171,10 @@ with sync_playwright() as pw:
                 page.get_by_role("heading",name="Utveckla er webbplats",exact=True).first.wait_for(state="visible")
                 offers = page.locator(".fl-web-offerings")
                 expect(offers).to_be_visible()
+                expect(offers.get_by_role("heading",name="Våra tjänster inom webbutveckling",exact=True)).to_be_visible()
                 expect(offers.locator(".fl-web-offering")).to_have_count(2)
+                expect(offers.locator(".fl-web-offering-icon")).to_have_count(2)
+                expect(offers.locator(".fl-web-offering-audience")).to_have_text(["För er som behöver en ny webbplats.","För er som redan har en webbplats."])
                 for title in ("Komplett interaktiv webbplats", "Interaktiva funktioner"):
                     expect(offers.get_by_role("heading", name=title, exact=True)).to_be_visible()
                 expect(page.locator("#fl-web-benefits")).to_have_count(0)
@@ -223,6 +226,8 @@ with sync_playwright() as pw:
                     const [first,second]=e.querySelectorAll('.fl-web-offering');
                     const a=first.getBoundingClientRect(), b=second.getBoundingClientRect();
                     const buttons=[first,second].map(c=>c.querySelector('.fl-web-offering-cta').getBoundingClientRect());
+                    const features=[first,second].map(c=>c.querySelector('.fl-web-offering-features').getBoundingClientRect());
+                    const descriptions=[first,second].map(c=>c.querySelector('.fl-web-offering-heading + p').getBoundingClientRect());
                     const same=(x,y)=>Math.abs(x-y)<=2;
                     return e.nextElementSibling.id==='fl-web-demos' &&
                         e.scrollWidth<=e.clientWidth+1 &&
@@ -231,7 +236,11 @@ with sync_playwright() as pw:
                             c.querySelectorAll('.fl-web-offering-cta').length===1) &&
                         same(a.width,b.width) && buttons.every(c=>c.height>=48) &&
                         (innerWidth>850 ? b.left>=a.right-1 && same(a.top,b.top) && same(a.height,b.height) &&
-                            same(buttons[0].bottom,buttons[1].bottom) :
+                            same(buttons[0].bottom,buttons[1].bottom) &&
+                            (!CSS.supports('grid-template-rows','subgrid') ||
+                                (same(descriptions[0].top,descriptions[1].top) &&
+                                 same(features[0].top,features[1].top) &&
+                                 same(features[0].height,features[1].height))) :
                             b.top>=a.bottom-1 && same(a.left,b.left));
                 }"""), ("Enhetliga webberbjudanden med säljknappar",width)
                 for option,subject,heading in (

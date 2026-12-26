@@ -223,7 +223,13 @@ assert "Hitta nya kunder och affärsmöjligheter." in home_markup
 assert "Spara tid och förenkla arbetsvardagen." in home_markup
 web_markup = (DIST/BY_ID["foretag"].output).read_text(encoding="utf-8")
 assert web_markup.count('class="fl-web-offerings"') == 1
+assert 'aria-labelledby="fl-web-offerings-title"' in web_markup
+assert "Våra tjänster inom webbutveckling" in web_markup
 assert web_markup.count('class="fl-web-offering"') == 2
+assert web_markup.count('class="fl-web-offering-icon"') == 2
+assert web_markup.count('class="fl-web-offering-audience"') == 2
+assert "För er som behöver en ny webbplats." in web_markup
+assert "För er som redan har en webbplats." in web_markup
 assert '<h3 id="fl-web-complete-title">Komplett interaktiv webbplats</h3>' in web_markup
 assert '<h3 id="fl-web-function-title">Interaktiva funktioner</h3>' in web_markup
 assert web_markup.count('class="fl-web-offering-features"') == 2

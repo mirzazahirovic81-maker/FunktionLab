@@ -4,8 +4,28 @@
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:stretch;
-  gap:18px;
+  gap:14px 18px;
   margin:0 0 24px;
+}
+#fl-business-demo.fl-service-page .fl-web-offerings-heading {
+  grid-column:1/-1;
+  text-align:center;
+  padding:clamp(5px,1vw,12px) 8px 5px;
+}
+#fl-business-demo.fl-service-page .fl-web-offerings-heading h2 {
+  margin:0 0 6px;
+  color:#153448;
+  font-size:clamp(23px,2.4vw,32px);
+  line-height:1.2;
+  letter-spacing:-.03em;
+  font-weight:800;
+}
+#fl-business-demo.fl-service-page .fl-web-offerings-heading p {
+  margin:0 auto;
+  max-width:65ch;
+  color:#456174;
+  font-size:clamp(14px,1.3vw,17px);
+  line-height:1.45;
 }
 #fl-business-demo.fl-service-page .fl-web-offering {
   min-width:0;
@@ -20,9 +40,31 @@
   align-items:stretch;
   gap:12px;
 }
+#fl-business-demo.fl-service-page .fl-web-offering-heading {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+#fl-business-demo.fl-service-page .fl-web-offering-heading>div {min-width:0}
+#fl-business-demo.fl-service-page .fl-web-offering-icon {
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border:1px solid #cfe7e2;
+  border-radius:12px;
+  background:#e4f3ef;
+  color:#187b80;
+}
+#fl-business-demo.fl-service-page .fl-web-offering-icon svg {
+  display:block;
+  width:27px;
+  height:27px;
+}
 #fl-business-demo.fl-service-page .fl-web-offering h3 {
   color:#153448;
-  font-size:clamp(21px,2.1vw,27px);
+  font-size:clamp(21px,2vw,27px);
   line-height:1.2;
   font-weight:800;
   letter-spacing:-.03em;
@@ -35,10 +77,18 @@
   font-size:clamp(15px,1.3vw,17px);
   line-height:1.55;
 }
+#fl-business-demo.fl-service-page .fl-web-offering .fl-web-offering-audience {
+  margin:5px 0 0;
+  color:#17676d;
+  font-size:clamp(13px,1.15vw,15px);
+  font-weight:650;
+  line-height:1.4;
+}
 #fl-business-demo.fl-service-page .fl-web-offering-features {
   box-sizing:border-box;
   list-style:none;
   display:grid;
+  align-content:start;
   gap:11px;
   margin:3px 0 0;
   padding:14px;
@@ -122,8 +172,24 @@
 #fl-business-demo.fl-service-page .fl-offering-link:hover,
 #catalog-view.fl-service-page .fl-offering-link:hover {color:#227780}
 #catalog-view.fl-service-page .fl-offering-link:focus-visible {outline:3px solid #2ba5ae;outline-offset:3px}
+/* Shared row sizes keep headings, descriptions, feature panels and buttons aligned.
+   Older browsers keep the existing equally tall flex cards. */
+@supports (grid-template-rows:subgrid) {
+  @media(min-width:851px) {
+    #fl-business-demo.fl-service-page .fl-web-offering {
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:subgrid;
+      grid-row:span 4;
+      row-gap:14px;
+    }
+    #fl-business-demo.fl-service-page .fl-web-offering-footer {margin-top:0}
+    #fl-business-demo.fl-service-page .fl-web-offering-cta {margin-top:auto}
+  }
+}
 @media(max-width:850px) {
   #fl-business-demo.fl-service-page .fl-web-offerings {grid-template-columns:1fr}
+  #fl-business-demo.fl-service-page .fl-web-offerings-heading {padding-inline:0}
 }
 @media(max-width:650px) {
   #fl-business-demo.fl-service-page .fl-web-offering {border-radius:17px;padding:18px}
