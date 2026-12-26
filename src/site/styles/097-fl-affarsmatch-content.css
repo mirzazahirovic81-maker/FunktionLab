@@ -166,21 +166,6 @@
   border-radius:10px;
   font-size:14px;
 }
-#affarsmatch-section .fl-am-demo-skip {
-  min-height:46px;
-  border:1px solid #b8d2d3;
-  background:#fff;
-  border-radius:10px;
-  padding:10px 15px;
-  color:var(--am-new-teal);
-  font:inherit;
-  font-size:14px;
-  font-weight:700;
-  line-height:1.35;
-  cursor:pointer;
-  white-space:normal;
-}
-#affarsmatch-section .fl-am-demo-skip:hover {background:#e8f4f1;border-color:#80b5b3;}
 @media (max-width:760px) {
   #affarsmatch-section .fl-am-example #affarsmatch-demo .sd-demo-heading .fl-am-demo-description {
     grid-template-columns:minmax(0,1fr);

@@ -324,7 +324,9 @@ assert match_markup.index('id="fl-match-service-promise"') < match_markup.index(
 assert "fornamn.efternamn@nordhamn.example" in match_markup and "Karin Ek" not in match_markup
 assert "Hej Karin!" not in match_markup and "karin.ek@nordhamn.example" not in match_markup
 assert match_markup.index('class="fl-am-demo-flow"') < match_markup.index('id="affarsmatch-demo"') < match_markup.index('id="sd-output"') < match_markup.index('id="affarsmatch-leveransexempel"')
-assert 'id="sd-skip"' in match_markup and 'Visa hur vi hittar kunder' in match_markup
+assert 'id="sd-skip"' not in match_markup and 'Visa kundförslaget direkt' not in match_markup
+assert 'Visa ett exempel på kundsökning</button>' in match_markup
+assert match_markup.count('data-sd-start') == 1
 assert "Så hittar vi nya kunder åt er" in match_markup
 assert "Följ ett fiktivt exempel" in match_markup
 assert 'class="fl-am-demo-stage fl-am-demo-stage-input"' in match_markup
