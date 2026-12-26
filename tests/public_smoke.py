@@ -171,10 +171,11 @@ with sync_playwright() as pw:
                 page.get_by_role("heading",name="Utveckla er webbplats",exact=True).first.wait_for(state="visible")
                 offers = page.locator(".fl-web-offerings")
                 expect(offers).to_be_visible()
-                expect(offers.get_by_role("heading",name="Våra tjänster inom webbutveckling",exact=True)).to_be_visible()
+                expect(offers.get_by_role("heading",name="Våra webbtjänster",exact=True)).to_be_visible()
                 expect(offers.locator(".fl-web-offering")).to_have_count(2)
                 expect(offers.locator(".fl-web-offering-icon")).to_have_count(2)
-                expect(offers.locator(".fl-web-offering-audience")).to_have_text(["För er som behöver en ny webbplats.","För er som redan har en webbplats."])
+                expect(offers.locator(".fl-web-offering-audience")).to_have_count(0)
+                expect(page.locator(".fl-web-adaptation")).to_have_count(0)
                 for title in ("Komplett interaktiv webbplats", "Interaktiva funktioner"):
                     expect(offers.get_by_role("heading", name=title, exact=True)).to_be_visible()
                 expect(page.locator("#fl-web-benefits")).to_have_count(0)
