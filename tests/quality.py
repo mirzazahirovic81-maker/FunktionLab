@@ -258,6 +258,7 @@ digital_heroes = (
     ("affarsmatch", "affarsmatch-digital-hero.webp"),
     ("effektiviseringsanalys", "effektivisering-digital-hero.webp"),
     ("foretag", "webbplatser-digital-hero.webp"),
+    ("verktyg", "kostnadsfria-verktyg-digital-hero.webp"),
 )
 for key, filename in digital_heroes:
     image_ref = "/assets/images/" + filename
@@ -270,6 +271,15 @@ for key, filename in digital_heroes:
     for p in PAGES:
         assert (image_ref in documents[DIST/p.output].refs) == (p.output == BY_ID[key].output)
     assert 'data-fl-wave="inner-' not in markup
+catalog_markup = (DIST/BY_ID["verktyg"].output).read_text(encoding="utf-8")
+for preserved in (
+    "Använd direkt. Inspireras till egna lösningar.",
+    "Använd digitala arbetsverktyg utan kostnad och utan konto. Fler verktyg utvecklas utifrån era behov.",
+    "Hittar ni en funktion som skulle passa er verksamhet?",
+    "Behovsanpassade versioner kan utvecklas för ert interna arbete eller integreras på er webbplats till nytta för era kunder.",
+    'href="#lab-tools">Utforska arbetsverktygen',
+):
+    assert preserved in catalog_markup, preserved
 # Targeted editorial and presentation regression checks.
 privacy_markup = (DIST/BY_ID["information"].output).read_text(encoding="utf-8")
 assert "Externa tjänster och överföringar</h2>" not in privacy_markup

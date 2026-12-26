@@ -168,7 +168,7 @@ with sync_playwright() as pw:
                     page.get_by_role("button",name="Stäng rutan",exact=True).click()
             else:
                 page.locator(selector).wait_for(state="visible")
-            if route in ("affarsmatch", "effektiviseringsanalys", "foretag"):
+            if route in ("affarsmatch", "effektiviseringsanalys", "foretag", "verktyg"):
                 hero = page.locator(".fl-digital-service-hero")
                 expect(hero).to_have_count(1)
                 expect(hero.locator("svg.fl-home-wave-light, [data-fl-wave]")).to_have_count(0)
@@ -177,6 +177,7 @@ with sync_playwright() as pw:
                     "affarsmatch": "affarsmatch-digital-hero.webp",
                     "effektiviseringsanalys": "effektivisering-digital-hero.webp",
                     "foretag": "webbplatser-digital-hero.webp",
+                    "verktyg": "kostnadsfria-verktyg-digital-hero.webp",
                 }[route])
                 image.evaluate("img => img.decode()")
                 assert hero.evaluate("""el => {
@@ -203,11 +204,19 @@ with sync_playwright() as pw:
                     const size=e=>parseFloat(getComputedStyle(e).fontSize);
                     return {width:r.width,height:r.height,mediaWidth:media.getBoundingClientRect().width,
                         title:size(heading),body:size(body),padding:parseFloat(getComputedStyle(el).paddingTop),
-                        CTA:deck.querySelector('button').getBoundingClientRect().height};
+                        CTA:deck.querySelector('button,a.fl-modern-cta').getBoundingClientRect().height};
                 }""")
                 assert 28<=hero_metrics[route]["title"]<=45
                 assert 15<=hero_metrics[route]["body"]<=18
                 assert hero_metrics[route]["CTA"]>=54
+                if route=="verktyg":
+                    ref=hero_metrics["effektiviseringsanalys"]
+                    for key in ("title","body","padding"):
+                        assert abs(hero_metrics[route][key]-ref[key])<=2, ("Enhetlig verktygshero",key,width)
+                    expect(hero.locator(".fl-service-copy em")).to_have_text("Använd direkt. Inspireras till egna lösningar.")
+                    expect(hero.locator(".fl-tool-website-inspiration")).to_contain_text("Behovsanpassade versioner")
+                    expect(hero.locator(".fl-modern-cta")).to_have_attribute("href","#lab-tools")
+                    expect(page.locator("#catalog-results article")).to_have_count(12)
                 if len(hero_metrics)==3:
                     ref=hero_metrics["effektiviseringsanalys"]
                     for service,metric in hero_metrics.items():
@@ -219,6 +228,9 @@ with sync_playwright() as pw:
                 if visual_dir:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
                     hero.screenshot(path=str(dest/f"digital-hero-{route}-{width}px.png"), animations="disabled")
+                if route=="verktyg":
+                    hero.locator(".fl-modern-cta").click()
+                    expect(page.locator("#lab-tools")).to_be_in_viewport(timeout=5000)
             if route == "hem":
                 main_hero = page.locator("#fl-start .fl-main-hero")
                 photo = main_hero.locator(".fl-main-hero-photo")
