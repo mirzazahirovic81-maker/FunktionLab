@@ -329,7 +329,8 @@
   display:grid;
   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   align-items:center;
-  gap:clamp(19px,3vw,34px);
+  gap:clamp(14px,2vw,24px);
+  padding:clamp(16px,2vw,25px);
 }
 #affarsmatch-section .fl-am-industry-copy {min-width:0;}
 #affarsmatch-section .fl-am-industry-copy label {
@@ -337,7 +338,7 @@
   color:var(--am-new-teal);
   font-size:14px;
   font-weight:700;
-  margin:20px 0 7px;
+  margin:14px 0 7px;
 }
 #affarsmatch-section .fl-am-select-wrap {position:relative;}
 #affarsmatch-section .fl-am-select-wrap::after {
@@ -374,17 +375,29 @@
 #affarsmatch-section .fl-am-industry-panel {
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  gap:15px;
+  gap:12px;
   align-items:start;
   min-width:0;
-  padding:14px;
+  padding:12px;
   border-radius:15px;
   border:1px solid #d2e5e4;
   background:#eef7f6;
 }
-#affarsmatch-section .fl-am-industry-media {min-width:0;margin:0;align-self:stretch;border-radius:10px;overflow:hidden;position:relative;min-height:0;aspect-ratio:16/9;background:#dce9e8;}
+#affarsmatch-section .fl-am-industry-media {min-width:0;margin:0;align-self:stretch;border-radius:10px;overflow:hidden;position:relative;min-height:0;aspect-ratio:2.2/1;background:#dce9e8;}
 #affarsmatch-section .fl-am-industry-media img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;}
-#affarsmatch-section .fl-am-industry-result {min-width:0;padding:2px 6px 6px;}
+#affarsmatch-section .fl-am-industry-result {min-width:0;padding:2px 4px 4px;overflow-wrap:break-word;}
+/* Behåll kortets fulla bredd, men placera foto och branschtext bredvid
+   varandra på breda skärmar. Höjden får följa innehållet. */
+@media(min-width:1101px) {
+  #affarsmatch-section .fl-am-industry-panel {
+    grid-template-columns:minmax(116px,.8fr) minmax(0,1.2fr);
+    align-items:center;
+  }
+  #affarsmatch-section .fl-am-industry-media {
+    aspect-ratio:auto;
+    min-height:150px;
+  }
+}
 #affarsmatch-section .fl-am-industry-result h3 {margin:0 0 9px;color:var(--am-new-teal);font-size:clamp(18px,1.65vw,22px);line-height:1.24;overflow-wrap:anywhere;}
 #affarsmatch-section .fl-am-industry-result p {font-size:15px;line-height:1.5;}
 #affarsmatch-section .fl-am-faq {background:#fcfefe;}
@@ -456,8 +469,8 @@
   #affarsmatch-section .fl-am-report-company .fl-am-icon {width:40px;height:40px;flex-basis:40px;}
   #affarsmatch-section .fl-am-report-context {flex-basis:100%;max-width:none;}
   #affarsmatch-section .fl-am-report-note {padding:12px 14px;}
-  #affarsmatch-section .fl-am-industry-panel {grid-template-columns:minmax(0,1fr);gap:13px;}
-  #affarsmatch-section .fl-am-industry-media img {aspect-ratio:4/3;}
+  #affarsmatch-section .fl-am-industry.fl-am-section {padding:16px;}
+  #affarsmatch-section .fl-am-industry-panel {grid-template-columns:minmax(0,1fr);gap:10px;}
   #affarsmatch-section .fl-am-industry-result {padding:2px 3px 5px;}
   #affarsmatch-section .fl-am-questions summary {padding-top:15px;padding-bottom:15px;}
   #affarsmatch-section .fl-am-questions details p {padding-right:10px;}

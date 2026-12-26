@@ -170,9 +170,13 @@
   #fl-start > .fl-home-benefits .fl-home-benefits-next {transition:none}
 }
 
-/* Kompakt typografi för startsidans redaktionella brygga. */
-#fl-start > .fl-home-benefits {padding:clamp(18px,2.7vw,34px) 16px 12px}
-#fl-start > .fl-home-benefits h2 {max-width:740px;font-size:clamp(21px,2.5vw,31px);line-height:1.24;letter-spacing:-.03em}
-#fl-start > .fl-home-benefits .fl-home-benefits-line {margin:13px auto;width:42px}
-#fl-start > .fl-home-benefits p {max-width:680px;font-size:clamp(14px,1.35vw,16px);line-height:1.6}
+/* Samma kompakta typografi på startsidan och Om FunktionLab. */
+#fl-start > .fl-home-benefits,
+#about-section > .fl-about-working {padding:clamp(18px,2.7vw,34px) 16px 12px}
+#fl-start > .fl-home-benefits h2,
+#about-section > .fl-about-working h3 {max-width:740px;font-size:clamp(21px,2.5vw,31px);line-height:1.24;letter-spacing:-.03em}
+#fl-start > .fl-home-benefits .fl-home-benefits-line,
+#about-section > .fl-about-working .fl-home-benefits-line {margin:13px auto;width:42px}
+#fl-start > .fl-home-benefits p,
+#about-section > .fl-about-working p {max-width:680px;font-size:clamp(14px,1.35vw,16px);line-height:1.6}
 #fl-start > .fl-home-benefits .fl-home-benefits-next {margin:7px auto 0}

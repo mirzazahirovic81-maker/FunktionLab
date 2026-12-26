@@ -196,6 +196,8 @@ assert "<h3>Kompletta interaktiva webbplatser</h3>" in web_markup
 assert "Kompletta interaktiva webbplatser" in home_markup
 assert 'id="fl-web-benefits"' not in web_markup
 assert "Från information till interaktion" not in web_markup
+assert "Webbplatserna utvecklas med grundläggande sökmotoroptimering" not in web_markup
+assert "Inspireras gärna av de kostnadsfria verktygen" not in web_markup
 assert web_markup.index('class="fl-web-offerings"') < web_markup.index('id="fl-web-demos"')
 assert web_markup.count('class="fl-web-example-card"') == 2
 for key, label in (("affarsmatch","Hitta nya kunder"),("effektiviseringsanalys","Effektivisera arbetet"),("foretag","Utveckla er webbplats")):

@@ -13,8 +13,8 @@
 #fl-business-demo.fl-service-page .fl-web-offering p {
   margin:0;color:#456174;font-size:clamp(15px,1.35vw,18px);line-height:1.6;
 }
-#fl-business-demo.fl-service-page .fl-web-offering .fl-web-seo-copy {margin-top:12px;}
-.fl-web-offering .fl-web-offering-note {
+#fl-business-demo.fl-service-page .fl-web-offering p + p {margin-top:12px;}
+#fl-business-demo.fl-service-page .fl-web-offering .fl-web-offering-note {
   margin-top:16px;padding-top:14px;border-top:1px solid #dce7ed;width:100%;
 }
 #fl-business-demo.fl-service-page .fl-offering-link,

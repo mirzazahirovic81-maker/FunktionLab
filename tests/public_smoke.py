@@ -677,6 +677,12 @@ with sync_playwright() as pw:
             if width <= 900:
                 assert image.evaluate("(img) => getComputedStyle(img).position") == "static"
             assert page.locator(".fl-am-industry-panel").evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
+            if width > 1100:
+                assert page.locator(".fl-am-industry-panel").evaluate("""e => {
+                    const image=e.querySelector('.fl-am-industry-media').getBoundingClientRect();
+                    const text=e.querySelector('.fl-am-industry-result').getBoundingClientRect();
+                    return text.left>=image.right-1 && image.height>=150;
+                }"""), ("Kompakt branschkortsbild bredvid texten",width,value)
         for question in page.locator(".fl-am-questions details").all():
             question.locator("summary").click()
             expect(question.locator("p")).to_be_visible()
