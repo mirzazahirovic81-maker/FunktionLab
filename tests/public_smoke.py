@@ -179,6 +179,10 @@ with sync_playwright() as pw:
                 for title in ("Komplett interaktiv webbplats", "Interaktiva funktioner"):
                     expect(offers.get_by_role("heading", name=title, exact=True)).to_be_visible()
                 expect(page.locator("#fl-web-benefits")).to_have_count(0)
+                positioning=page.locator("#fl-web-positioning")
+                expect(positioning.get_by_role("heading",name="Interaktiva webbplatser",exact=True)).to_be_visible()
+                expect(positioning.get_by_text("Nästa steg i webbutvecklingen",exact=True)).to_be_visible()
+                expect(page.locator("[data-fl-web-scroll]")).to_have_attribute("aria-controls","fl-web-positioning")
                 expect(page.locator("#fl-web-demos .fl-web-example-card")).to_have_count(2)
                 live = page.locator("#fl-web-live")
                 expect(live).to_be_visible()
@@ -230,7 +234,8 @@ with sync_playwright() as pw:
                     const features=[first,second].map(c=>c.querySelector('.fl-web-offering-features').getBoundingClientRect());
                     const descriptions=[first,second].map(c=>c.querySelector('.fl-web-offering-heading + p').getBoundingClientRect());
                     const same=(x,y)=>Math.abs(x-y)<=2;
-                    return e.nextElementSibling.id==='fl-web-demos' &&
+                    return e.nextElementSibling.id==='fl-web-positioning' &&
+                        e.nextElementSibling.nextElementSibling.id==='fl-web-demos' &&
                         e.scrollWidth<=e.clientWidth+1 &&
                         [first,second].every(c=>c.scrollWidth<=c.clientWidth+1 &&
                             c.querySelectorAll('.fl-web-offering-features li').length===(c===first?3:2) &&

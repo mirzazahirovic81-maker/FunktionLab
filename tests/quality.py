@@ -255,7 +255,10 @@ assert 'id="fl-web-benefits"' not in web_markup
 assert "Från information till interaktion" not in web_markup
 assert "Webbplatserna utvecklas med grundläggande sökmotoroptimering" not in web_markup
 assert "Inspireras gärna av de kostnadsfria verktygen" not in web_markup
-assert web_markup.index('class="fl-web-offerings"') < web_markup.index('id="fl-web-demos"')
+assert web_markup.index('class="fl-web-offerings"') < web_markup.index('id="fl-web-positioning"') < web_markup.index('id="fl-web-demos"')
+assert '<h2 id="fl-web-positioning-title">Interaktiva webbplatser</h2>' in web_markup
+assert '<p>Nästa steg i webbutvecklingen</p>' in web_markup
+assert 'data-fl-web-scroll aria-controls="fl-web-positioning"' in web_markup
 assert web_markup.count('class="fl-web-example-card"') == 2
 assert web_markup.count('id="fl-web-live"') == 1
 assert web_markup.index('id="fl-web-live"') < web_markup.index('class="fl-web-examples-intro"')

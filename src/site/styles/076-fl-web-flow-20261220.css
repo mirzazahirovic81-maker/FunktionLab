@@ -1,5 +1,42 @@
 
 /* Samlad tjänstepresentation. Heroformatet delas med övriga tjänstesidor. */
+#fl-business-demo.fl-service-page .fl-web-positioning {
+  box-sizing:border-box;
+  min-width:0;
+  text-align:center;
+  padding:clamp(26px,3.8vw,48px) 16px clamp(30px,4vw,48px);
+  margin:0;
+  scroll-margin-top:100px;
+}
+#fl-business-demo.fl-service-page .fl-web-positioning h2 {
+  max-width:740px;
+  margin:0 auto;
+  color:#153448;
+  font-size:clamp(21px,2.5vw,31px);
+  line-height:1.24;
+  font-weight:750;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+#fl-business-demo.fl-service-page .fl-web-positioning p {
+  margin:8px auto 0;
+  max-width:680px;
+  color:#17676d;
+  font-size:clamp(17px,1.8vw,22px);
+  line-height:1.4;
+  font-weight:650;
+  text-wrap:balance;
+}
+#fl-business-demo.fl-service-page .fl-web-positioning-line {
+  display:block;
+  width:42px;
+  height:3px;
+  margin:16px auto 0;
+  border-radius:999px;
+  background:var(--fl-brand-accent,#d12c82);
+}
+#fl-business-demo.fl-service-page .fl-web-positioning:focus:not(:focus-visible) {outline:none}
+#fl-business-demo.fl-service-page .fl-web-positioning:focus-visible {outline:2px solid #258c94;outline-offset:3px;border-radius:12px}
 #fl-business-demo.fl-service-page .fl-web-examples {
   margin:0 0 24px;
   padding:clamp(20px,3vw,30px);
