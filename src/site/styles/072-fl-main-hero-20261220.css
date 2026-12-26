@@ -171,3 +171,13 @@
   background:linear-gradient(90deg,#e6f7f5,#d5f1ee);
 }
 #fl-start .fl-main-hero-photo img {object-fit:contain;}
+/* SVG och fyrkantigt bildmotiv delar samma ospända contain-geometri. */
+#fl-start .fl-main-hero-photo {position:relative;}
+#fl-start .fl-main-hero-photo > .fl-main-hero-orbit {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}

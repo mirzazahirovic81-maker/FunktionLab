@@ -182,10 +182,12 @@ for page in PAGES:
     assert ("Filter only the public resource directory" in scripts) == (page.id == "resurser")
 home_markup = (DIST/BY_ID["hem"].output).read_text(encoding="utf-8")
 # Huvudbilden är en unik startsidesresurs utan det tidigare ljusöverlägget.
-main_hero_image = "/assets/images/funktionlab-huvudhero-digital.webp"
+main_hero_image = "/assets/images/funktionlab-huvudhero-cirkel.webp"
 assert main_hero_image in documents[DIST/BY_ID["hem"].output].refs
 assert (DIST/main_hero_image.lstrip("/")).read_bytes() == (ROOT/main_hero_image.lstrip("/")).read_bytes()
-assert re.search(r'<figure class="fl-main-hero-photo">\s*<img src="' + re.escape(main_hero_image) + r'"[^>]*>\s*</figure>', home_markup)
+assert re.search(r'<figure class="fl-main-hero-photo">\s*<img src="' + re.escape(main_hero_image) + r'"[^>]*>\s*<svg class="fl-main-hero-orbit"', home_markup)
+assert 'class="fl-main-hero-orbit-ring" cx="700" cy="535" r="310"' in home_markup
+assert 'preserveAspectRatio="xMidYMid meet"' in home_markup
 assert 'data-fl-wave="hero"' not in home_markup
 for p in PAGES:
     assert (main_hero_image in documents[DIST/p.output].refs) == (p.output == BY_ID["hem"].output)

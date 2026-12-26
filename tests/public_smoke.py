@@ -130,6 +130,7 @@ with sync_playwright() as pw:
         page.go_forward(wait_until="load")
         expect(page.locator("#chart-view")).to_be_visible()
 
+        hero_metrics = {}
         for route,selector in VIEWS.items():
             go(route)
             if route=="foretag":
@@ -176,22 +177,28 @@ with sync_playwright() as pw:
                         el.scrollWidth<=el.clientWidth+1 &&
                         (innerWidth>1050 ? b.left>=a.right-1 : b.top>=a.bottom-1);
                 }"""), ("Digital tjänstehero: ordning, bildformat och layout", route, width)
-                if route in ("affarsmatch", "foretag"):
-                    assert hero.evaluate("""el => {
-                        const deck=el.querySelector('.fl-digital-service-deck');
-                        const copy=deck.querySelector('.sd-signature-copy,.fl-service-copy');
-                        const heading=copy.querySelector('h1,h2');
-                        const lead=copy.querySelector('.fl-match-service-lead,.fl-web-hero-lead');
-                        const body=copy.querySelector('p:not(.fl-match-service-lead):not(.fl-web-hero-lead)');
-                        const size=e=>parseFloat(getComputedStyle(e).fontSize);
-                        const buttons=[...deck.querySelectorAll('button')];
-                        return size(heading)>=25 && size(heading)<=32 &&
-                            size(lead)>=16 && size(lead)<=18 &&
-                            size(body)===15 &&
-                            parseFloat(getComputedStyle(el).paddingTop)<=28 &&
-                            buttons.length>0 && buttons.every(b=>b.getBoundingClientRect().height>=44) &&
-                            deck.scrollWidth<=deck.clientWidth+1;
-                    }"""), ("Kompakt tjänstehero: typografi, luft och knappar",route,width)
+                hero_metrics[route] = hero.evaluate("""el => {
+                    const deck=el.querySelector('.fl-digital-service-deck');
+                    const copy=deck.querySelector('.sd-signature-copy,.fl-service-copy');
+                    const heading=copy.querySelector('h1,h2');
+                    const body=copy.querySelector('p');
+                    const media=el.querySelector('.fl-digital-service-media');
+                    const r=el.getBoundingClientRect();
+                    const size=e=>parseFloat(getComputedStyle(e).fontSize);
+                    return {width:r.width,height:r.height,mediaWidth:media.getBoundingClientRect().width,
+                        title:size(heading),body:size(body),padding:parseFloat(getComputedStyle(el).paddingTop),
+                        CTA:deck.querySelector('button').getBoundingClientRect().height};
+                }""")
+                assert 28<=hero_metrics[route]["title"]<=45
+                assert 15<=hero_metrics[route]["body"]<=18
+                assert hero_metrics[route]["CTA"]>=54
+                if len(hero_metrics)==3:
+                    ref=hero_metrics["effektiviseringsanalys"]
+                    for service,metric in hero_metrics.items():
+                        for key in ("width","mediaWidth","title","body","padding"):
+                            assert abs(metric[key]-ref[key])<=2, ("Enhetlig tjänstehero",service,key,metric,ref)
+                        if width>1050:
+                            assert abs(metric["height"]-ref["height"])<=24, ("Enhetlig desktophero",service,metric,ref)
                 visual_dir=os.environ.get("FL_TEST_PDF_DIR")
                 if visual_dir:
                     dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
@@ -199,9 +206,15 @@ with sync_playwright() as pw:
             if route == "hem":
                 main_hero = page.locator("#fl-start .fl-main-hero")
                 photo = main_hero.locator(".fl-main-hero-photo")
-                expect(photo.locator("svg, [data-fl-wave]")).to_have_count(0)
+                expect(photo.locator("[data-fl-wave]")).to_have_count(0)
+                expect(photo.locator("svg.fl-main-hero-orbit")).to_have_count(1)
+                expect(photo.locator("circle.fl-main-hero-orbit-ring")).to_have_count(1)
+                assert photo.locator("circle.fl-main-hero-orbit-ring").evaluate("""e => {
+                    const r=e.getBoundingClientRect();
+                    return r.width>0 && Math.abs(r.width-r.height)<0.5;
+                }"""), ("Ljusbanan ska vara en perfekt cirkel",width)
                 image = photo.locator("img")
-                expect(image).to_have_attribute("src", "/assets/images/funktionlab-huvudhero-digital.webp")
+                expect(image).to_have_attribute("src", "/assets/images/funktionlab-huvudhero-cirkel.webp")
                 image.evaluate("img => img.decode()")
                 assert main_hero.evaluate("""el => {
                     const copy=el.querySelector('.fl-main-hero-copy');
@@ -685,9 +698,9 @@ with sync_playwright() as pw:
             const button=el.querySelector('.sd-request-cta');
             const r=el.getBoundingClientRect(), c=copy.getBoundingClientRect(), b=button.getBoundingClientRect();
             const style=getComputedStyle(el);
-            return style.backgroundImage.includes('linear-gradient') &&
-                parseFloat(getComputedStyle(heading).fontSize)>=21 &&
-                parseFloat(getComputedStyle(heading).fontSize)<=24 &&
+            return style.backgroundImage==='none' && parseFloat(style.borderLeftWidth)===0 &&
+                parseFloat(getComputedStyle(heading).fontSize)>=17 &&
+                parseFloat(getComputedStyle(heading).fontSize)<=19 &&
                 el.scrollWidth<=el.clientWidth+1 &&
                 c.width>0 && b.width>0 &&
                 b.left>=r.left && b.right<=r.right+1 &&
