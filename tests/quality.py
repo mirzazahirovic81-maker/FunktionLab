@@ -259,7 +259,7 @@ for point in ("Offertassistenter, priskalkylatorer och bokningsfunktioner.",
 assert web_markup.count('class="fl-web-primary fl-web-offering-cta"') == 2
 assert 'data-web-offering="komplett"' in web_markup and 'data-web-offering="funktion"' in web_markup
 assert "kompletta interaktiva webbplatser" in home_markup.casefold()
-assert "funktioner till er befintliga webbplats" in home_markup.casefold()
+assert "vi utvecklar kompletta interaktiva webbplatser som engagerar besökarna och väcker intresse för era tjänster." in home_markup.casefold()
 assert 'id="fl-web-benefits"' not in web_markup
 assert "Från information till interaktion" not in web_markup
 assert "Webbplatserna utvecklas med grundläggande sökmotoroptimering" not in web_markup
