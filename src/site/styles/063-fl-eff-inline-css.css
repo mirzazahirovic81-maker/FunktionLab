@@ -314,13 +314,16 @@
   border-right:1.5px solid #7eb9b6;border-bottom:1.5px solid #7eb9b6;transform:rotate(45deg);
 }
 @container fl-self-flow (min-width:640px) {
-  #effektiviseringsanalys .fl-eff-process-steps {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  #effektiviseringsanalys .fl-eff-process-step {grid-template-columns:minmax(0,1fr);gap:7px;align-content:start}
+  /* The clearance is part of each step, rather than a gap bridged by
+     overflowing pseudo-elements. Arrows stay within the step's box. */
+  #effektiviseringsanalys .fl-eff-process-steps {grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  #effektiviseringsanalys .fl-eff-process-step {grid-template-columns:minmax(0,1fr);gap:7px;align-content:start;box-sizing:border-box}
+  #effektiviseringsanalys .fl-eff-process-step:not(:last-child) {padding-right:18px}
   #effektiviseringsanalys .fl-eff-process-step:not(:last-child)::before {
-    left:38px;right:-12px;top:15px;bottom:auto;border-left:0;border-top:1.5px solid #7eb9b6;
+    left:38px;right:6px;top:15px;bottom:auto;border-left:0;border-top:1.5px solid #7eb9b6;
   }
   #effektiviseringsanalys .fl-eff-process-step:not(:last-child)::after {
-    left:auto;right:-12px;top:12px;bottom:auto;transform:rotate(-45deg);
+    left:auto;right:6px;top:12px;bottom:auto;transform:rotate(-45deg);
   }
 }
 #effektiviseringsanalys .fl-eff-measure {margin-top:auto;border-top:1px solid #e1eaef;padding-top:12px}

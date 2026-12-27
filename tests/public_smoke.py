@@ -569,18 +569,40 @@ with sync_playwright() as pw:
                     app.locator('[name="weeks"]').select_option("44")
                     advance()
                     expect(app.locator(".fl-eff-process")).to_have_count(len(areas))
-                    assert app.locator(".fl-eff-process").evaluate_all("""flows => flows.every(e => {
+                    flow_issues = app.locator(".fl-eff-process").evaluate_all("""flows => flows.flatMap(e => {
                         const steps=[...e.querySelectorAll('.fl-eff-process-step')];
-                        if(steps.length!==4 || !steps.every(s=>s.querySelector('svg')))return false;
+                        const list=e.querySelector('.fl-eff-process-steps');
+                        const card=e.closest('article');
+                        const issues=[];
+                        if(steps.length!==4 || !steps.every(s=>s.querySelector('svg')))issues.push('steps/icons');
                         const rects=steps.map(s=>s.getBoundingClientRect());
                         const vertical=rects.slice(1).every((r,i)=>r.top>=rects[i].bottom-1);
                         const horizontal=rects.slice(1).every((r,i)=>r.left>=rects[i].right-1);
-                        const contentWidth=e.clientWidth-parseFloat(getComputedStyle(e).paddingLeft)-parseFloat(getComputedStyle(e).paddingRight);
-                        return e.clientWidth>0 && e.scrollWidth<=e.clientWidth+1 &&
-                            e.closest('article').scrollWidth<=e.closest('article').clientWidth+1 &&
-                            steps.every(s=>s.scrollWidth<=s.clientWidth+1) && (vertical||horizontal) &&
-                            (contentWidth>=640 ? horizontal : vertical);
-                    })"""), ("Självanalys: flöden utan överlapp eller overflow",width)
+                        // Use the fractional content width, not rounded clientWidth,
+                        // when checking the same breakpoint as the container query.
+                        const contentWidth=list.getBoundingClientRect().width;
+                        const box=el=>({client:el.clientWidth,scroll:el.scrollWidth});
+                        const stepWidths=steps.map(box);
+                        if(e.clientWidth<=0 || e.scrollWidth>e.clientWidth+1)issues.push('flow width');
+                        if(card.scrollWidth>card.clientWidth+1)issues.push('card width');
+                        if(list.scrollWidth>list.clientWidth+1)issues.push('list width');
+                        if(stepWidths.some(s=>s.scroll>s.client+1))issues.push('step width');
+                        if(steps.some(s=>{const t=s.querySelector('div');return !t || t.scrollWidth>t.clientWidth+1;}))issues.push('text width');
+                        if(!(vertical||horizontal) || !(contentWidth>=640 ? horizontal : vertical))issues.push('orientation/overlap');
+                        if(contentWidth>=640 && steps.slice(0,-1).some(s=>{
+                            const line=getComputedStyle(s,'::before');
+                            const arrow=getComputedStyle(s,'::after');
+                            return parseFloat(line.right)<0 || parseFloat(arrow.right)<2;
+                        }))issues.push('horizontal connectors');
+                        return issues.length?[{area:e.dataset.flowArea,issues,contentWidth,
+                            horizontal,vertical,flow:box(e),card:box(card),list:box(list),steps:stepWidths}]:[];
+                    })""")
+                    if flow_issues:
+                        visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                        if visual_dir:
+                            dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                            app.locator(".fl-eff-result-areas").screenshot(path=str(dest/f"självanalys-layoutfel-{width}px.png"),animations="disabled")
+                    assert not flow_issues, ("Självanalys: flöden utan överlapp eller overflow",width,flow_issues)
                     expect(page.locator("#fl-eff-early-inquiry")).to_be_hidden()
                     app.locator(".fl-eff-example summary").click()
                     app.locator("#fl-eff-example-percent").evaluate(
