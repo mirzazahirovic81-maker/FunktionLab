@@ -535,6 +535,106 @@ with sync_playwright() as pw:
                     return image.complete && image.naturalWidth === 1672 &&
                         image.naturalHeight === 941;
                 }""")
+                # The actual form must keep the original six steps and economic model.
+                def self_analysis(people, areas, pattern, digital, overrides=False):
+                    if page.locator('[data-eff-action="reset"]').count():
+                        page.locator('[data-eff-action="reset"]').click()
+                    app = page.locator("#fl-eff-app")
+                    def advance():
+                        app.locator("#fl-eff-question-form button[type=submit]").click()
+                    def answer(name, value):
+                        app.locator(f'input[name="{name}"][value="{value}"]').check()
+                    answer("people", str(people))
+                    advance()
+                    for key, hours in areas:
+                        answer("area", key)
+                    advance()
+                    expect(app.locator("#fl-eff-question")).to_have_text(
+                        "Hur mycket manuell arbetstid lägger ni på dessa arbetsuppgifter varje vecka?")
+                    expect(app.locator(".fl-eff-help")).to_contain_text("samtliga berörda medarbetare")
+                    for key, hours in areas:
+                        answer("time-"+key, str(hours))
+                    advance()
+                    answer("pattern", pattern)
+                    if overrides:
+                        app.locator(".fl-eff-adjust summary").click()
+                        app.locator('[name="patternArea-planering"]').select_option("low")
+                    advance()
+                    answer("digital", digital)
+                    if overrides:
+                        app.locator(".fl-eff-adjust summary").click()
+                        app.locator('[name="digitalArea-planering"]').select_option("low")
+                    advance()
+                    answer("rate", "500")
+                    app.locator('[name="weeks"]').select_option("44")
+                    advance()
+                    expect(app.locator(".fl-eff-process")).to_have_count(len(areas))
+                    assert app.locator(".fl-eff-process").evaluate_all("""flows => flows.every(e => {
+                        const steps=[...e.querySelectorAll('.fl-eff-process-step')];
+                        if(steps.length!==4 || !steps.every(s=>s.querySelector('svg')))return false;
+                        const rects=steps.map(s=>s.getBoundingClientRect());
+                        const vertical=rects.slice(1).every((r,i)=>r.top>=rects[i].bottom-1);
+                        const horizontal=rects.slice(1).every((r,i)=>r.left>=rects[i].right-1);
+                        const contentWidth=e.clientWidth-parseFloat(getComputedStyle(e).paddingLeft)-parseFloat(getComputedStyle(e).paddingRight);
+                        return e.clientWidth>0 && e.scrollWidth<=e.clientWidth+1 &&
+                            e.closest('article').scrollWidth<=e.closest('article').clientWidth+1 &&
+                            steps.every(s=>s.scrollWidth<=s.clientWidth+1) && (vertical||horizontal) &&
+                            (contentWidth>=640 ? horizontal : vertical);
+                    })"""), ("Självanalys: flöden utan överlapp eller overflow",width)
+                    expect(page.locator("#fl-eff-early-inquiry")).to_be_hidden()
+                    app.locator(".fl-eff-example summary").click()
+                    app.locator("#fl-eff-example-percent").evaluate(
+                        "e => {e.value=50; e.dispatchEvent(new Event('input',{bubbles:true}));}")
+                    return app
+                single=self_analysis(2,[("ekonomi",10)],"high","high")
+                expect(single.locator('[data-flow-area="ekonomi"]')).to_have_attribute("data-flow-mode","automated")
+                app=self_analysis(2,[("ekonomi",10),("dokument",5)],"mixed","high")
+                expect(app.locator(".fl-eff-insight h4")).to_have_text("Börja undersöka ekonomi och fakturahantering")
+                expect(app.locator('[data-flow-area="ekonomi"]')).to_have_attribute("data-flow-mode","partial")
+                expect(app.locator('[data-flow-area="dokument"]')).to_have_attribute("data-flow-mode","partial")
+                expect(app.locator('[data-flow-area="ekonomi"]')).to_contain_text("Konteringsförslag tas fram")
+                assert "165 000 kr" in app.locator("#fl-eff-example-result").inner_text().replace("\xa0"," ").replace("\u202f"," ")
+                app=self_analysis(5,[("offert",10),("planering",20)],"high","high",True)
+                expect(app.locator(".fl-eff-insight h4")).to_have_text("Börja undersöka offerter och kundförfrågningar")
+                expect(app.locator(".fl-eff-process").first).to_have_attribute("data-flow-area","offert")
+                expect(app.locator('[data-flow-area="offert"]')).to_have_attribute("data-flow-mode","automated")
+                plan=app.locator('[data-flow-area="planering"]')
+                expect(plan).to_have_attribute("data-flow-mode","prepare")
+                expect(plan).to_contain_text("En gemensam digital arbetslista")
+                expect(plan.locator('[data-flow-step="gear"],[data-flow-step="document"]')).to_have_count(0)
+                assert "110 000 kr" in app.locator("#fl-eff-example-result").inner_text().replace("\xa0"," ").replace("\u202f"," ")
+                with page.expect_download() as downloaded:
+                    app.locator('[data-eff-action="download"]').click()
+                report=Path(downloaded.value.path()).read_text(encoding="utf-8")
+                assert downloaded.value.suggested_filename=="FunktionLab-effektiviseringsanalys.txt"
+                assert "110 000 kr" in report.replace("\xa0"," ").replace("\u202f"," ")
+                assert "Möjligt automatiserat arbetsflöde:" in report and "En gemensam digital arbetslista" in report
+                app.locator('[data-eff-action="contact"]').click()
+                contact=app.locator("#fl-eff-contact-form")
+                expect(contact).to_be_visible()
+                contact.locator("details summary").click()
+                expect(contact.locator(".fl-eff-summary")).to_contain_text("Offertunderlag sätts ihop")
+                # Intercept the existing endpoint: no test submission leaves the browser.
+                action=page.locator("#fl-contact-config").evaluate("e => e.content.querySelector('form').action")
+                requests=[]
+                def mock_self_analysis(route):
+                    requests.append(route.request.post_data or "")
+                    route.fulfill(status=200,headers={"Access-Control-Allow-Origin":"*"},json={"success":True})
+                page.route(action,mock_self_analysis)
+                try:
+                    contact.locator('[name="company"]').fill("Testföretag")
+                    contact.locator('[name="name"]').fill("Testperson")
+                    contact.locator('[name="email"]').fill("test@example.invalid")
+                    contact.locator('button[type="submit"]').click()
+                    expect(contact.locator('[role="status"]')).to_contain_text("analysunderlag har skickats")
+                    assert len(requests)==1 and "Offertunderlag" in requests[0]
+                    assert "110 000 kr" in requests[0].replace("\xa0"," ").replace("\u202f"," ")
+                finally:
+                    page.unroute(action,mock_self_analysis)
+                visual_dir=os.environ.get("FL_TEST_PDF_DIR")
+                if visual_dir:
+                    dest=Path(visual_dir);dest.mkdir(parents=True,exist_ok=True)
+                    app.locator(".fl-eff-result-areas").screenshot(path=str(dest/f"självanalys-arbetsflöden-{width}px.png"),animations="disabled")
             if route == "information":
                 info = page.locator("#information-section")
                 expect(info.locator(".info-card")).to_have_count(7)

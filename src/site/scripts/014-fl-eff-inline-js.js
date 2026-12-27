@@ -328,7 +328,7 @@
     switch(state.step){
       case 0:return question('Hur många arbetar med uppgifterna?','Ange hur många som arbetar med uppgifterna ni vill undersöka. Antalet används för att kontrollera tidsuppskattningen.',list('people',peopleOptions,state.people)+(state.people==='custom'?'<label class="fl-eff-custom">Antal personer <input type="number" min="1" max="100000" step="1" name="customPeople" value="'+esc(state.customPeople)+'" inputmode="numeric" required></label>':'')+'<p class="fl-eff-disclaimer">40 timmar per person och vecka används enbart som en heltidsreferens. Deltid, övertid och olika arbetstider kan påverka jämförelsen.</p>');
       case 1:return question('Vilka arbetsuppgifter tar tid?','Välj en eller flera typer av arbetsuppgifter.', '<div class="fl-eff-options">'+areas.map(a=>option('area',a.id,a.label,state.areas.includes(a.id),'checkbox')).join('')+'</div>');
-      case 2:return question('Hur mycket tid tar arbetet varje vecka?','Räkna ihop tiden för alla som arbetar med uppgifterna. Räkna varje uppgift bara en gång.',chosen().map(a=>'<fieldset class="fl-eff-fieldset"><legend>'+esc(a.label)+'</legend>'+list('time-'+a.id,timeOptions,state.times[a.id],true)+(state.times[a.id]==='custom'?'<label class="fl-eff-custom">Timmar per vecka <input type="number" min="0" max="100000" step="any" name="custom-'+a.id+'" value="'+esc(state.custom[a.id]??'')+'" inputmode="decimal" required></label>':'')+'</fieldset>').join('')+'<div id="fl-eff-time-scope" aria-live="polite">'+scopeInfo(timeScope())+'</div>');
+      case 2:return question('Hur mycket manuell arbetstid lägger ni på dessa arbetsuppgifter varje vecka?','Summera den manuella arbetstiden för samtliga berörda medarbetare, per arbetsområde och vecka. Räkna inte samma arbetstid i flera områden.',chosen().map(a=>'<fieldset class="fl-eff-fieldset"><legend>'+esc(a.label)+'</legend>'+list('time-'+a.id,timeOptions,state.times[a.id],true)+(state.times[a.id]==='custom'?'<label class="fl-eff-custom">Timmar per vecka <input type="number" min="0" max="100000" step="any" name="custom-'+a.id+'" value="'+esc(state.custom[a.id]??'')+'" inputmode="decimal" required></label>':'')+'</fieldset>').join('')+'<div id="fl-eff-time-scope" aria-live="polite">'+scopeInfo(timeScope())+'</div>');
       case 3:return question('Gör ni uppgifterna på ungefär samma sätt varje gång?','Fundera på om ni brukar följa samma steg, använda liknande uppgifter och få samma typ av resultat.',list('pattern',patterns,state.pattern)+areaOverrides('pattern',patterns));
       case 4:return question('Finns uppgifterna ni behöver redan digitalt?','Tänk på till exempel order, dokument, fakturor och mejl. Finns uppgifterna på datorn eller framför allt på papper?',list('digital',digital,state.digital)+areaOverrides('digital',digital));
       case 5:return question('Vill ni se ett räkneexempel i kronor?','Frivilligt. Välj vad en arbetstimme kostar er, inklusive personalkostnader, och antal arbetsveckor. Ni får ett exempel på värdet av en möjlig tidsvinst, inte en säker besparing. Era val påverkar inte övriga resultat.',list('rate',[['350','350 kr/tim'],['500','500 kr/tim'],['700','700 kr/tim'],['custom','Egen timkostnad'],['unknown','Hoppa över kronor']],state.rate)+(state.rate==='custom'?'<label class="fl-eff-custom">Kr per timme <input type="number" min="0" max="100000" step="any" name="customRate" value="'+esc(state.customRate)+'" inputmode="decimal" required></label>':'')+'<div style="margin-top:18px"><label class="fl-eff-field">Arbetsveckor per år<select name="weeks" style="max-width:220px">'+[44,46,48,50,52].map(x=>'<option value="'+x+'" '+(state.weeks===x?'selected':'')+'>'+x+' veckor</option>').join('')+'</select></label></div>');
@@ -388,7 +388,10 @@
         'Digitala underlag: '+lookup(digital,a.digital),
         'Bedömning: '+a.reason,
         'Föreslagen undersökning: '+a.action,
-        'Mätpunkt: '+a.metric,'');
+        'Mätpunkt: '+a.metric);
+      const flow=possibleFlow(a);
+      lines.push('Möjligt automatiserat arbetsflöde: '+flow.note,
+        ...flow.steps.map(([,title,detail],i)=>(i+1)+'. '+title+'. '+detail),'');
     }
     lines.push('RÄKNEFÖRUTSÄTTNINGAR',
       'Arbetsveckor: '+r.weeks+'; intern timkostnad: '+(r.rate===null?'Ej angiven':exact(r.rate)+' kr/tim')+'.');
@@ -400,6 +403,159 @@
   }
   const shortPattern={high:'Återkommande arbetsgång',mixed:'Delvis återkommande',low:'Individuell arbetsgång',unknown:'Arbetsgång okänd'};
   const shortDigital={high:'Digitala underlag',mixed:'Blandade underlag',low:'Främst analoga underlag',unknown:'Underlag okända'};
+  // Illustrative examples only. This content is not used by the assessment or calculation.
+  // Each step is [icon, heading, explanation]; all examples keep people in control.
+  const flowExamples={
+    admin:{
+      digital:['inbox','Digital registrering kommer in','Uppgifter från ett formulär eller ett mejl.'],
+      mixed:['inbox','Uppgifter kommer från flera håll','Mejl, register och anteckningar.'],
+      analog:['file','Blanketter och muntliga uppgifter','Samla de registreringar som ska göras.'],
+      unknown:['search','Hitta registreringsuppgifterna','Undersök vilka register och blanketter som används.'],
+      structure:['list','Bestäm vilka fält som behövs','Skilj standardärenden från undantag.'],
+      prepare:['edit','Gemensamt digitalt formulär','Medarbetaren för in och kontrollerar uppgifterna.'],
+      automatic:['gear','Fält fylls i automatiskt','Kända uppgifter hämtas ur ett register.'],
+      partial:['gear','Standardfält återanvänds','Ofullständiga ärenden markeras för kontroll.'],
+      result:['document','Registreringsförslag tas fram','Färdiga fält och eventuella saknade värden visas.'],
+      support:['list','Digital ärendeöversikt','Visa saknade uppgifter och ett förslag på nästa steg.'],
+      review:['person','Ansvarig kontrollerar','Rätta vid behov och godkänn registreringen.']
+    },
+    ekonomi:{
+      digital:['inbox','Faktura kommer in','Via e-post eller som e-faktura.'],
+      mixed:['inbox','Fakturor och kvitton kommer in','Från e-post, ekonomiprogram och papper.'],
+      analog:['file','Pappersfakturor och kvitton','Samla periodens ekonomiska underlag.'],
+      unknown:['search','Hitta fakturaunderlagen','Undersök mottagningssätt, format och behörigheter.'],
+      structure:['list','Skilj olika fakturatyper åt','Definiera vilka uppgifter och kontroller som behövs.'],
+      prepare:['edit','Underlagen blir digitala','Läs in eller registrera fakturorna och verifiera uppgifterna.'],
+      automatic:['gear','Fakturauppgifter läses av automatiskt','Leverantör, belopp, datum och referens identifieras.'],
+      partial:['gear','Vanliga fakturor läses av','Osäkra värden och avvikande fakturor markeras.'],
+      result:['document','Konteringsförslag tas fram','Förslag utifrån kontoplan och kända konteringsregler.'],
+      support:['list','Kontrollista för fakturor','Visa fakturauppgifter, saknade referenser och möjliga avvikelser.'],
+      review:['person','Ansvarig granskar och godkänner','Kontrollera konto, moms och belopp före bokföring.']
+    },
+    offert:{
+      digital:['inbox','Kundförfrågan kommer in','Kundens val, mängder och önskemål finns digitalt.'],
+      mixed:['inbox','Förfrågningar kommer från flera håll','Webbformulär, mejl och telefonsamtal.'],
+      analog:['file','Kundens behov tas emot','Samtal, mått på papper och egna anteckningar.'],
+      unknown:['search','Hitta offertunderlagen','Undersök var kundkrav, priser och mått sparas.'],
+      structure:['list','Avgränsa ett vanligt uppdrag','Bestäm vilka mått, tillval och villkor som behövs.'],
+      prepare:['edit','En gemensam digital förfrågan','Medarbetaren samlar mått, kundval och priser.'],
+      automatic:['gear','Pris beräknas automatiskt','Mängder och tillval räknas enligt aktuella prislistor.'],
+      partial:['gear','Standarddelar beräknas','Specialpriser och avvikande krav lämnas till säljaren.'],
+      result:['document','Offertunderlag sätts ihop','Omfattning och beräknade priser fylls i offertmallen.'],
+      support:['list','Offertchecklista och prisstöd','Visa vad som saknas och ge säljaren en samlad prisbild.'],
+      review:['person','Säljaren granskar offerten','Kontrollera omfattning, priser och villkor före utskick.']
+    },
+    dokument:{
+      digital:['file','Rapportunderlag finns i filer','Exempelvis veckans verksamhetsdata.'],
+      mixed:['inbox','Rapportuppgifter samlas in','Från filer, anteckningar och manuella listor.'],
+      analog:['file','Anteckningar och pappersbilagor','Samla uppgifter för en återkommande rapport.'],
+      unknown:['search','Hitta rapportens källor','Undersök vilka filer, versioner och mått som används.'],
+      structure:['list','Enas om rapportens innehåll','Skilj fasta tabeller från egna bedömningar.'],
+      prepare:['edit','Underlag samlas i en mall','Medarbetaren för in värden, datum och källor.'],
+      automatic:['gear','Rapportdata bearbetas automatiskt','Fasta nyckeltal beräknas från kontrollerade källor.'],
+      partial:['gear','Återkommande tabeller fylls i','Standardvärden beräknas; avvikelser markeras.'],
+      result:['document','Rapportutkast sammanställs','Tabeller och källhänvisningar placeras i en rapportmall.'],
+      support:['list','Digital rapportstruktur','Visa saknade avsnitt och vilka källor som behöver kontrolleras.'],
+      review:['person','Ansvarig faktagranskar','Gör bedömningar, kontrollera källor och godkänn rapporten.']
+    },
+    kund:{
+      digital:['inbox','Kundfråga kommer in','En fråga via mejl eller webbformulär.'],
+      mixed:['inbox','Kundärenden från olika kanaler','Mejl, samtal och webbformulär.'],
+      analog:['file','Frågor och muntliga besked','Samla vanliga ärenden från kundkontakterna.'],
+      unknown:['search','Hitta gemensamma kunduppgifter','Undersök var svar, villkor och tidigare ärenden finns.'],
+      structure:['list','Skilj olika typer av frågor åt','Avgränsa standardsvar och frågor som kräver omdöme.'],
+      prepare:['edit','En digital kunskapslista','Medarbetaren skriver in och faktagranskar svaren.'],
+      automatic:['gear','Rätt ärendeunderlag hämtas','Vanliga frågor kopplas till godkänd information.'],
+      partial:['gear','Vanliga frågor sorteras','Känsliga och oklara ärenden lämnas till medarbetaren.'],
+      result:['document','Svarsförslag tas fram','Ett utkast baserat på godkänd information, källan visas.'],
+      support:['list','Sökbart kundstöd','Visa relevanta besked och vem som ansvarar för ärendet.'],
+      review:['person','Medarbetaren granskar svaret','Kontrollera att det passar kunden innan det skickas.']
+    },
+    planering:{
+      digital:['inbox','Arbetsuppgifter och tider finns digitalt','En arbetslista eller gemensam kalender.'],
+      mixed:['inbox','Planeringsbesked samlas in','Kalendrar, mejl och muntliga avstämningar.'],
+      analog:['file','Pappersscheman och muntliga besked','Samla uppdrag, resurser och önskade tider.'],
+      unknown:['search','Hitta planeringsunderlaget','Undersök var tider, ansvar och ändringar dokumenteras.'],
+      structure:['list','Sortera behov och beroenden','Bestäm vilka uppgifter varje planering behöver innehålla.'],
+      prepare:['edit','En gemensam digital arbetslista','Medarbetaren för in uppdrag, ansvarig, tid och status.'],
+      automatic:['gear','Tider och uppgifter kontrolleras','Regler kontrollerar förfallna ärenden och tidskrockar.'],
+      partial:['gear','Fasta avstämningar förbereds','Återkommande uppgifter markeras; konflikter lämnas öppna.'],
+      result:['document','Planeringsöversikt tas fram','Visa försenade uppgifter och förslag på påminnelser.'],
+      support:['list','Digital överblick över uppdragen','Visa tillgänglighet, krockar och vad som behöver följas upp.'],
+      review:['person','Ansvarig beslutar om planeringen','Fördela resurser och godkänn eventuella ändringar.']
+    },
+    analys:{
+      digital:['file','Mätvärden och verksamhetsdata finns i filer','Data från register eller regelbundna exporter.'],
+      mixed:['inbox','Värden från flera datakällor','Filer, system och manuella listor.'],
+      analog:['file','Manuella mätningar och listor','Samla de värden ni vill kunna följa upp.'],
+      unknown:['search','Hitta uppföljningens källor','Undersök vilka mått, perioder och enheter som används.'],
+      structure:['list','Definiera ett återkommande mått','Enas om måttenhet, tidsperiod och jämförelse.'],
+      prepare:['edit','En gemensam digital datamall','Medarbetaren registrerar värden och kontrollerar källorna.'],
+      automatic:['gear','Nyckeltal beräknas automatiskt','Kontrollerade värden jämförs med rätt period.'],
+      partial:['gear','Fasta jämförelser beräknas','Oväntade värden markeras för utredning.'],
+      result:['document','Diagram och avvikelser visas','Sammanställ resultatet med spårbara datakällor.'],
+      support:['list','Digitalt analysunderlag','Samla jämförbara värden och markera vad som behöver kontrolleras.'],
+      review:['person','Ansvarig bedömer resultatet','Kontrollera avvikelser och besluta om eventuella åtgärder.']
+    },
+    annat:{
+      digital:['inbox','Digitalt underlag kommer in','Uppgifter för en återkommande uppgift finns tillgängliga.'],
+      mixed:['inbox','Underlag från flera håll','Digitala uppgifter, papper och muntliga besked.'],
+      analog:['file','Manuella underlag samlas in','Ta fram ett vanligt exempel på uppgiften.'],
+      unknown:['search','Hitta uppgiftens underlag','Undersök vad som krävs för ett färdigt resultat.'],
+      structure:['list','Beskriv en konkret arbetsuppgift','Skilj upprepade moment från individuella beslut.'],
+      prepare:['edit','En enkel digital mall','Medarbetaren för in och kontrollerar nödvändiga uppgifter.'],
+      automatic:['gear','Ett upprepat moment utförs','Funktionen följer överenskomna regler.'],
+      partial:['gear','Standardmoment förbereds','Specialfall och saknade uppgifter lämnas till ansvarig.'],
+      result:['document','Ett underlag tas fram','Resultatet sammanställs enligt en överenskommen mall.'],
+      support:['list','Digital checklista','Visa nästa steg och vad som behöver kompletteras.'],
+      review:['person','Ansvarig kontrollerar resultatet','Bedöm underlaget innan nästa åtgärd.']
+    }
+  };
+  const flowIcons={
+    inbox:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+    file:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 14h8m-8 3h6"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+    list:'<path d="m4 6 2 2 3-4m3 3h8M4 13l2 2 3-4m3 3h8m-8 6h8"/>',
+    edit:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+    gear:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/>',
+    document:'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7m-12 5 2 2 4-4"/>',
+    person:'<circle cx="10" cy="7" r="3"/><path d="M4 20v-3a6 6 0 0 1 11-3m1 3 2 2 4-5"/>'
+  };
+  // Reuse the qualitative result and the exact per-area answers; never change priority.
+  function possibleFlow(a){
+    const sample=flowExamples[a.id];
+    const input=sample[{high:'digital',mixed:'mixed',low:'analog',unknown:'unknown'}[a.digital]];
+    const validate=['person','Ansvarig kontrollerar underlaget','Kontrollera att uppgifter och rutiner stämmer innan en lösning provas.'];
+    const decide=['person','Ansvarig väljer nästa steg','Bedöm om och vilken digital funktion som är motiverad.'];
+    if(a.kind==='zero'){
+      return {mode:'map',note:'Ingen manuell tid angiven. Kontrollera behovet innan något utvecklas.',steps:[input,sample.structure,['list','Kartlägg den manuella insatsen','Mät hur ofta momentet görs och hur lång tid det tar.'],decide]};
+    }
+    if(a.kind==='missing'){
+      return {mode:'map',note:'Första steg: komplettera de uppgifter som saknas innan en lösning väljs.',steps:[input,sample.structure,a.digital==='low'||a.digital==='mixed'?sample.prepare:['search','Kontrollera underlagens kvalitet',a.digital==='unknown'?'Ta reda på om uppgifterna är digitala, tillgängliga och användbara.':'Kontrollera att rätt digitala uppgifter är tillgängliga och korrekta.'],decide]};
+    }
+    if(a.digital==='low'){
+      return {mode:'prepare',note:a.pattern==='low'?'Första steg: strukturera det varierande arbetet och digitalisera underlagen.':'Första steg: digitalisera och kvalitetssäkra underlagen.',steps:[input,sample.structure,sample.prepare,validate]};
+    }
+    if(a.pattern==='low'){
+      return {mode:'support',note:'Första steg: skapa digitalt stöd. Ansvarig behåller de individuella besluten.',steps:[input,a.digital==='mixed'?sample.prepare:sample.structure,sample.support,sample.review]};
+    }
+    if(a.digital==='mixed'){
+      return {mode:'partial',note:a.pattern==='mixed'?'Samla underlagen digitalt först. Automatisera sedan endast de återkommande delarna.':'Samla underlagen digitalt först, så att den återkommande rutinen kan förenklas.',steps:[input,sample.prepare,sample.result,sample.review]};
+    }
+    if(a.pattern==='mixed'){
+      return {mode:'partial',note:'Exempel för återkommande arbetsmoment. Undantag hanteras manuellt.',steps:[input,sample.partial,sample.result,sample.review]};
+    }
+    return {mode:'automated',note:'Exempel på en återkommande uppgift med digitala underlag.',steps:[input,sample.automatic,sample.result,sample.review]};
+  }
+  function workflowHtml(a){
+    const flow=possibleFlow(a);
+    const id='fl-eff-process-'+a.id;
+    return '<section class="fl-eff-process" data-flow-area="'+esc(a.id)+'" data-flow-mode="'+esc(flow.mode)+'" aria-labelledby="'+id+'">'+
+      '<h6 id="'+id+'">Möjligt automatiserat arbetsflöde</h6><p class="fl-eff-process-note">'+esc(flow.note)+'</p>'+
+      '<ol class="fl-eff-process-steps">'+flow.steps.map(([icon,title,detail])=>
+        '<li class="fl-eff-process-step" data-flow-step="'+icon+'"><span class="fl-eff-process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+flowIcons[icon]+'</svg></span><div><strong>'+esc(title)+'</strong><span>'+esc(detail)+'</span></div></li>'
+      ).join('')+'</ol></section>';
+  }
   function itemHtml(a,r,i){
     const time=a.base===null?'Tid ej angiven':exact(a.base)+' tim/v';
     const share=a.base===null||r.total<=0?null:Math.max(0,Math.min(100,a.base/r.total*100));
@@ -409,6 +565,7 @@
       '<div class="fl-eff-result-context"><span>'+esc(shortPattern[a.pattern])+'</span><span>'+esc(shortDigital[a.digital])+'</span></div>'+
       '<p class="fl-eff-area-reason">'+esc(a.reason)+'</p>'+
       '<div class="fl-eff-action-block"><strong>Att undersöka</strong><p>'+esc(a.action)+'</p></div>'+
+      workflowHtml(a)+
       '<div class="fl-eff-measure"><strong>Så kan ni mäta nyttan</strong><p>'+esc(a.metric)+'</p></div></article>';
   }
   function resultHtml(r){

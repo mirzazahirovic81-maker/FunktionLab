@@ -386,6 +386,150 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   console.log('PASS: Excel-import med båda datumsystemen, minutprecision och investeringsmallens validering.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
 
+// Self-analysis: exercise the six-question form, per-area choices and result consumers.
+(async()=>{
+  const w=harness(),node=w.node,root=node('fl-eff-app');
+  const wrap=node('#fl-eff-contact-form-wrap'),trigger=node('[data-eff-action=contact]');
+  root.querySelector=selector=>{const n=node(selector);n.focus??=()=>{};return n;};
+  root.getBoundingClientRect=()=>({top:120,bottom:400});
+  root.scrollIntoView=()=>{};
+  w.context.innerHeight=844;
+  wrap.querySelector=selector=>node(selector);
+  for(const n of [node('#fl-eff-question'),node('input[name=company]'),trigger])n.focus=()=>{};
+  const submit=()=>root.events.submit({preventDefault(){},target:{id:'fl-eff-question-form'}});
+  const change=(name,value,checked=true)=>root.events.change({target:{name,value:String(value),checked}});
+  const action=(effAction,b=trigger)=>root.events.click({target:{closest:()=>Object.assign(b,{dataset:{effAction}})}});
+  let exportText='',exportName='',exportClicked=false;
+  w.context.Blob=class {constructor(parts,options){exportText=parts.join('');assert.equal(options.type,'text/plain;charset=utf-8');}};
+  w.context.URL={createObjectURL:()=> 'blob:test',revokeObjectURL:url=>assert.equal(url,'blob:test')};
+  w.context.document.createElement=tag=>tag==='a'?{
+    click(){exportClicked=true;exportName=this.download;},remove(){}
+  }:{setAttribute(){},textContent:''};
+  w.context.FormData=class {
+    constructor(form){this.values=new Map(Object.entries(form?.values||{}));}
+    set(key,value){this.values.set(key,value);}
+    get(key){return this.values.get(key)??null;}
+  };
+  const existing={action:'https://example.invalid/submit',querySelector:()=>({value:'mock-access-key'})};
+  node('fl-contact-config').content={querySelector:()=>existing};
+  vm.runInContext(source('src/site/scripts/014-fl-eff-inline-js.js').split('// Independently scoped simulation.')[0],w.context);
+
+  async function run({people=2,items,pattern,digital,patternAreas={},digitalAreas={}}){
+    action('reset');
+    assert.match(root.innerHTML,/Fråga 1 av 6/);
+    change('people',people);await submit();
+    assert.match(root.innerHTML,/Fråga 2 av 6/);
+    for(const [id] of items)change('area',id);
+    await submit();
+    assert.match(root.innerHTML,/Fråga 3 av 6/);
+    assert.match(root.innerHTML,/Hur mycket manuell arbetstid lägger ni på dessa arbetsuppgifter varje vecka\?/);
+    assert.match(root.innerHTML,/samtliga berörda medarbetare/);
+    assert.match(root.innerHTML,/Räkna inte samma arbetstid i flera områden/);
+    for(const [id,time] of items){
+      if(time===0){change('time-'+id,'custom');root.events.input({target:{name:'custom-'+id,value:'0'}});}
+      else change('time-'+id,time);
+    }
+    await submit();
+    assert.match(root.innerHTML,/Fråga 4 av 6/);change('pattern',pattern);
+    for(const [id,value] of Object.entries(patternAreas))change('patternArea-'+id,value);
+    await submit();
+    assert.match(root.innerHTML,/Fråga 5 av 6/);change('digital',digital);
+    for(const [id,value] of Object.entries(digitalAreas))change('digitalArea-'+id,value);
+    await submit();
+    assert.match(root.innerHTML,/Fråga 6 av 6/);change('rate','500');change('weeks','44');
+    await submit();
+    assert.match(root.innerHTML,/Era första förslag på effektivisering/);
+    assert.equal((root.innerHTML.match(/class="fl-eff-process"/g)||[]).length,items.length);
+    assert.equal((root.innerHTML.match(/Möjligt automatiserat arbetsflöde/g)||[]).length,items.length);
+    assert.equal((root.innerHTML.match(/Så kan ni mäta nyttan/g)||[]).length,items.length);
+    assert.equal((root.innerHTML.match(/<strong>Att undersöka<\/strong>/g)||[]).length,items.length);
+    return root.innerHTML;
+  }
+  function flow(html,id,mode){
+    const block=html.match(new RegExp('<section class="fl-eff-process" data-flow-area="'+id+'" data-flow-mode="'+mode+'"[\\s\\S]*?<\\/section>'))?.[0];
+    assert.ok(block,id+' '+mode+' missing');
+    assert.equal((block.match(/class="fl-eff-process-step"/g)||[]).length,4);
+    assert.equal((block.match(/<svg /g)||[]).length,4);
+    assert.match(block,/data-flow-step="person"/);
+    if(['map','prepare','support'].includes(mode))assert.doesNotMatch(block,/data-flow-step="(?:gear|document)"/);
+    return block;
+  }
+  function checkValue(html,value,hours,annual){
+    const result=norm(html);
+    assert.ok(result.includes('ca '+value+' kr'));
+    assert.ok(result.includes('50 % × '+hours+' tim/vecka × 44 arbetsveckor/år × 500 kr/tim'));
+    assert.ok(result.includes('<strong>'+annual+'</strong><span>timmar per år i exemplet'));
+    root.events.input({target:{name:'examplePercent',value:'50',setAttribute(){}}});
+  }
+
+  const first=await run({items:[['ekonomi',10],['dokument',5]],pattern:'mixed',digital:'high'});
+  assert.match(first,/15 <span class="fl-eff-unit">tim\/v/);
+  assert.match(first,/2 <span class="fl-eff-unit">av 2/);
+  assert.match(first,/Börja undersöka ekonomi och fakturahantering/);
+  assert.match(flow(first,'ekonomi','partial'),/Vanliga fakturor läses av[\s\S]*Konteringsförslag tas fram[\s\S]*Ansvarig granskar och godkänner/);
+  assert.match(flow(first,'dokument','partial'),/Återkommande tabeller fylls i[\s\S]*Rapportutkast sammanställs/);
+  assert.doesNotMatch(first,/data-flow-area="offert"/);
+  checkValue(first,'165 000','15','330');
+
+  // Both result consumers share the unchanged report mechanism; new flow included as readable text.
+  action('download');
+  assert.equal(exportClicked,true);assert.equal(exportName,'FunktionLab-effektiviseringsanalys.txt');
+  assert.match(norm(exportText),/165 000 kr i årligt tidsvärde/);
+  assert.match(exportText,/Möjligt automatiserat arbetsflöde:[\s\S]*Vanliga fakturor läses av/);
+  assert.match(exportText,/Mätpunkt: Mät tid per faktura/);
+  action('contact');
+  assert.equal(wrap.hidden,false);
+  assert.match(wrap.innerHTML,/Visa analysunderlaget som skickas/);
+  assert.match(norm(wrap.innerHTML),/165 000 kr i årligt tidsvärde/);
+  assert.match(wrap.innerHTML,/Konteringsförslag tas fram/);
+  action('cancel');assert.equal(wrap.hidden,true);assert.equal(trigger.hidden,false);
+  action('contact');
+  const send={disabled:false},status={textContent:''};
+  const form={id:'fl-eff-contact-form',values:{company:'Testföretag',name:'Testperson',email:'test@example.invalid',comment:'Test',botcheck:''},
+    reportValidity:()=>true,querySelector:s=>s==='button[type=submit]'?send:status,replaceChildren(){this.cleared=true;},append(el){this.message=el.textContent;}};
+  let posted=null;
+  w.context.fetch=async (url,options)=>{
+    assert.equal(url,existing.action);assert.equal(options.method,'POST');
+    posted=options.body;return {ok:false,json:async()=>({success:false})};
+  };
+  await root.events.submit({preventDefault(){},target:form});
+  assert.equal(send.disabled,false);assert.match(status.textContent,/Underlaget kunde inte skickas/);
+  assert.equal(posted.get('access_key'),'mock-access-key');
+  assert.ok(posted.get('message').includes(exportText));assert.equal(posted.get('company'),'Testföretag');
+  assert.equal(form.cleared,undefined);
+  w.context.fetch=async()=>({ok:true,json:async()=>({success:true})});
+  await root.events.submit({preventDefault(){},target:form});
+  assert.equal(form.cleared,true);assert.match(form.message,/analysunderlag har skickats/);
+
+  const second=await run({people:5,items:[['offert',10],['planering',20]],pattern:'high',digital:'high',patternAreas:{planering:'low'},digitalAreas:{planering:'low'}});
+  assert.match(second,/30 <span class="fl-eff-unit">tim\/v/);
+  assert.match(second,/1 <span class="fl-eff-unit">av 2/);
+  assert.match(second,/Börja undersöka offerter och kundförfrågningar/);
+  assert.ok(second.indexOf('data-flow-area="offert"')<second.indexOf('data-flow-area="planering"'));
+  assert.match(flow(second,'offert','automated'),/Pris beräknas automatiskt[\s\S]*Offertunderlag sätts ihop/);
+  const preparation=flow(second,'planering','prepare');
+  assert.match(preparation,/Pappersscheman och muntliga besked[\s\S]*En gemensam digital arbetslista/);
+  assert.doesNotMatch(preparation,/påminnelser|automatiskt/);
+  checkValue(second,'110 000','10','220');
+  action('download');assert.match(norm(exportText),/110 000 kr i årligt tidsvärde/);
+
+  // The actual form handlers exercise all eight categories and all known/unknown answer pairs.
+  const ids=['admin','ekonomi','offert','dokument','kund','planering','analys','annat'];
+  const values=['high','mixed','low','unknown'];
+  const modes=[['automated','partial','prepare','map'],['partial','partial','prepare','map'],['support','support','prepare','map'],['map','map','map','map']];
+  for(let p=0;p<values.length;p++)for(let d=0;d<values.length;d++){
+    const html=await run({items:ids.map(id=>[id,1]),pattern:values[p],digital:values[d]});
+    for(const id of ids)flow(html,id,modes[p][d]);
+  }
+  const zero=await run({items:[['ekonomi',0]],pattern:'high',digital:'high'});
+  assert.match(flow(zero,'ekonomi','map'),/Ingen manuell tid angiven/);
+  assert.doesNotMatch(zero,/id="fl-eff-example-percent"/);
+  const unknown=await run({items:[['planering','unknown']],pattern:'unknown',digital:'unknown'});
+  assert.match(flow(unknown,'planering','map'),/komplettera de uppgifter som saknas/);
+  assert.doesNotMatch(unknown,/id="fl-eff-example-percent"/);
+  console.log('PASS: Självanalysens sex frågor; 165 000 och 110 000 kr/år, prioritering, åtta områden × 16 kombinationer, noll/okänd tid, export och simulerad kontaktleverans.');
+})().catch(err=>{console.error(err);process.exitCode=1;});
+
 // Affärsmatch: simulated search, finished report and replay.
 (async()=>{
   const demo=harness();
