@@ -668,6 +668,16 @@ with sync_playwright() as pw:
                 assert panel.evaluate("(e) => getComputedStyle(e, '::after').backgroundImage.includes('logo-symbol.webp')")
                 assert panel.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
             if route == "resurser":
+                areas = page.locator("#fl-resources-page .fl-resource-areas")
+                expect(areas).to_have_count(1)
+                expect(areas.locator("h2")).to_have_text("Samverkan med kompletterande kompetenser")
+                expect(areas.locator(".fl-resource-area-grid > article.fl-resource-area")).to_have_count(6)
+                expect(page.locator(".fl-resource-collaboration")).to_have_count(0)
+                cta = areas.locator(".fl-resource-areas-contact a")
+                expect(cta).to_be_visible()
+                expect(cta).to_have_attribute("href", "/kontakt/")
+                assert areas.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1")
+                assert cta.evaluate("(e) => e.getBoundingClientRect().height >= 44")
                 expect(page.locator("#fl-resource-filter")).to_be_visible()
                 expect(page.locator("#fl-resource-results .fl-resource-card:visible")).to_have_count(12)
                 for category in ("starta", "finans", "marknad", "juridik"):

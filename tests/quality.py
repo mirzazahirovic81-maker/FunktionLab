@@ -184,6 +184,15 @@ assert set(re.findall(r'data-resource-category="([^"]+)"', resources_markup)) ==
 resource_links = re.findall(r'class="fl-resource-card"[^>]+href="(https://[^"]+)" target="_blank" rel="noopener noreferrer"', resources_markup)
 assert len(resource_links) == len(set(resource_links)) == 12
 assert resources_doc.active == ["/resurser-for-foretagare/"]
+# The collaboration message shares the existing light competence section.
+assert resources_markup.count('class="fl-resource-areas"') == 1
+assert 'class="fl-resource-collaboration"' not in resources_markup
+areas_markup = resources_markup.split('class="fl-resource-areas"', 1)[1].split("</section>", 1)[0]
+assert areas_markup.count('class="fl-resource-area"') == 6
+assert areas_markup.count("<h2") == 1
+assert 'Samverkan med kompletterande kompetenser</h2>' in areas_markup
+assert 'class="fl-resource-areas-contact"' in areas_markup
+assert 'data-go="forslag" href="/kontakt/">Kontakta FunktionLab' in areas_markup
 for page in PAGES:
     doc = documents[DIST/page.output]
     assert "/resurser-for-foretagare/" in doc.refs
