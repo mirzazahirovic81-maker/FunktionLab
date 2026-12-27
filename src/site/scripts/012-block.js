@@ -13,9 +13,9 @@
     caption=report?.querySelector('.fl-am-report-caption'),reportLink=root.querySelector('.fl-am-demo-report-link');
   if(!buttons.length||!output||!outputStatus||!report||!caption||!reportLink)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
-  // Ge besökaren tid att läsa varje steg, även på en liten skärm.
-  const timing={intro:800,field:2000,profileReady:2000,match:4500,result:3000};
+  // En gemensam, tidsstyrd demo på 10 sekunder. Undvik att stapla fördröjningar.
+  const timing={total:10000,intro:200,typing:5500,fieldGap:100,profileReady:300,match:1700};
+  const matchEnd=timing.intro+timing.typing+timing.profileReady+timing.match;
   let running=false;
   const total=fields.length+1+cards.length;
   // Utan JavaScript är det färdiga exemplet synligt som vanlig sidtext.
@@ -51,6 +51,12 @@
   async function runDemo(){
     if(running)return;
     running=true;
+    const started=performance.now();
+    const waitUntil=elapsed=>{
+      if(reduced)return Promise.resolve();
+      const remaining=started+elapsed-performance.now();
+      return remaining>0?new Promise(resolve=>setTimeout(resolve,remaining)):Promise.resolve();
+    };
     buttons.forEach(button=>{button.disabled=true;button.textContent='Exempelsökning pågår'});
     report.hidden=true;reportLink.hidden=true;
     outputStatus.textContent='Sökningen pågår. Kundförslaget visas här när matchningen är klar.';
@@ -63,24 +69,41 @@
     showStage('Sökprofilen fylls i','Utgår från företagets erbjudande och målgrupp',0,'running');
     progress.focus({preventScroll:true});
     scrollToStage(progress);
-    await wait(timing.intro);
-    let completed=0;
-    for(const f of fields){
-      f.classList.add('active');f.firstElementChild.textContent=f.dataset.example;
+    await waitUntil(timing.intro);
+    const examples=fields.map(f=>Array.from(f.dataset.example||''));
+    const characterCount=examples.reduce((sum,chars)=>sum+chars.length,0);
+    const typingBudget=Math.max(0,timing.typing-fields.length*timing.fieldGap);
+    let completed=0,typed=0;
+    for(const [index,f] of fields.entries()){
+      const chars=examples[index],span=f.firstElementChild;
+      f.classList.add('active');
+      if(reduced){
+        span.textContent=chars.join('');
+        typed+=chars.length;
+      }else{
+        let value='';
+        for(const char of chars){
+          typed++;
+          await waitUntil(timing.intro+Math.round(typed*typingBudget/Math.max(1,characterCount))+index*timing.fieldGap);
+          value+=char;
+          span.textContent=value;
+        }
+      }
       completed++;
       showStage('Sökprofilen fylls i',completed+' av '+fields.length+' uppgifter ifyllda',completed,'running');
-      await wait(timing.field);
+      await waitUntil(timing.intro+Math.round(typed*typingBudget/Math.max(1,characterCount))+completed*timing.fieldGap);
       f.classList.remove('active');
     }
+    await waitUntil(timing.intro+timing.typing);
     profileNote.textContent='Sökprofilen är klar. Nästa steg är att matcha erbjudandet mot affärssignaler.';
     status.textContent='Sökprofilen är klar';
     showStage('Sökprofilen är klar','Samtliga uppgifter är ifyllda',completed,'running');
-    await wait(timing.profileReady);
+    await waitUntil(timing.intro+timing.typing+timing.profileReady);
     profileNote.textContent='Sökprofilen är klar. Nu matchas erbjudandet mot affärssignaler.';
     scan.classList.add('active');wire.classList.add('active');
     status.textContent='Letar efter företag med passande behov…';
     showStage('Matchar erbjudandet mot affärssignaler','Simulerad marknadssökning',completed,'running');
-    await wait(timing.match);
+    await waitUntil(matchEnd);
     wire.classList.remove('active');scan.classList.remove('active');completed++;
     showStage('Tar fram kundförslag','0 av '+cards.length+' fiktiva kundförslag',completed,'running');
     if(matchMedia('(max-width: 720px)').matches&&inView(workspace)&&!inView(resultPanel))scrollToStage(resultPanel);
@@ -89,8 +112,9 @@
       const detail=(i+1)+' av '+cards.length+' fiktiva kundförslag';
       status.textContent=detail;
       showStage('Tar fram kundförslag',detail,completed,'running');
-      await wait(timing.result);
+      await waitUntil(matchEnd+Math.round((i+1)*(timing.total-matchEnd)/Math.max(1,cards.length)));
     }
+    await waitUntil(timing.total);
     finishDemo();
   }
   buttons.forEach(button=>button.addEventListener('click',runDemo));

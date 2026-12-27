@@ -744,8 +744,8 @@
   const htmlIcon = key=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';
   const jobHtml = (job,i) => '<div class="fl-workflow-queue-item" data-job="'+i+'" data-state="waiting"><i aria-hidden="true"></i><div><strong>'+job.input+'</strong><small>'+job.source+'</small></div><span data-queue-status>Väntar</span></div>';
   const outputHtml = (job,i) => '<div class="fl-workflow-result" data-result="'+i+'" data-state="waiting"><i aria-hidden="true">✓</i><div><strong>'+job.output+'</strong><small data-result-status>Inväntar bearbetning</small></div></div>';
-  get('lanes').innerHTML = flow.map(lane=>'<div class="fl-workflow-lane" data-lane="'+lane.key+'">'+
-    '<div class="fl-workflow-queue"><div class="fl-workflow-lane-title"><span class="fl-workflow-icon">'+htmlIcon(lane.key)+'</span><strong>Arbetsuppgift: '+lane.title+'</strong></div>'+lane.jobs.map(jobHtml).join('')+'</div>'+
+  get('lanes').innerHTML = flow.map((lane,index)=>'<div class="fl-workflow-lane" data-lane="'+lane.key+'">'+
+    '<div class="fl-workflow-queue"><div class="fl-workflow-lane-title"><span class="fl-workflow-icon">'+htmlIcon(lane.key)+'</span><strong>Arbetsuppgift '+(index+1)+': '+lane.title+'</strong></div>'+lane.jobs.map(jobHtml).join('')+'</div>'+
     '<div class="fl-workflow-link" data-link="input" data-state="waiting" aria-hidden="true"><i></i></div>'+
     '<div class="fl-workflow-worker" data-state="waiting"><div class="fl-workflow-worker-head"><div class="fl-workflow-ring" aria-hidden="true"><span data-ring-value>0%</span></div><div class="fl-workflow-worker-info"><strong data-active-job>Redo att ta emot</strong><small data-worker-status>Digitalt arbetsflöde</small></div><span class="fl-workflow-worker-state" data-worker-chip>Väntar</span></div>'+
     '<div class="fl-workflow-tasks">'+[0,1].map((n)=>'<div class="fl-workflow-task" data-task="'+n+'" data-state="waiting"><div><span class="fl-workflow-task-mark" aria-hidden="true"></span><span data-task-label>'+lane.jobs[0].steps[n]+'</span></div><div class="fl-workflow-task-track" aria-hidden="true"><i></i></div></div>').join('')+'</div></div>'+

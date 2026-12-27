@@ -45,11 +45,13 @@ function harness(initial={}){
   const script=source('src/site/scripts/014-fl-eff-inline-js.js');
   vm.runInContext(script.slice(script.indexOf('// Independently scoped simulation.')),w.context);
   const markup=source('src/site/pages/effektivisering.html');
-  assert.match(markup,/Så kan manuella arbetsuppgifter automatiseras/);
+  assert.match(markup,/Exempel på hur arbetsuppgifter kan automatiseras/);
+  assert.match(markup,/Följ två fiktiva arbetsflöden, från inkommande information och automatisk bearbetning till färdiga underlag för granskning\./);
+  assert.match(source('src/site/pages/interaktiva-webblosningar.html'),/göra egna val och aktivt utforska ert erbjudande redan före den första personliga kontakten\./);
   assert.match(markup,/aria-valuemax="2"/);
   assert.equal((n('lanes').innerHTML.match(/class="fl-workflow-lane" data-lane=/g)||[]).length,2);
-  assert.match(n('lanes').innerHTML,/Arbetsuppgift: Försäljning/);
-  assert.match(n('lanes').innerHTML,/Arbetsuppgift: Rapportering/);
+  assert.match(n('lanes').innerHTML,/Arbetsuppgift 1: Försäljning/);
+  assert.match(n('lanes').innerHTML,/Arbetsuppgift 2: Rapportering/);
   assert.doesNotMatch(n('lanes').innerHTML,/Ekonomi|Planering/);
   assert.equal(root.hidden,false);
   assert.equal(timer,null);
@@ -536,8 +538,16 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   const node=demo.node;
   const root=node('affarsmatch-demo'),report=node('affarsmatch-leveransexempel');
   const start=node('sd-play-inline'),caption=node('report-caption'),link=node('report-link');
-  const fields=['Demo Energi AB','Energikonsult','Energikartläggning','Fastighetsföretag'].map((example,i)=>{
-    const f=node('demo-field-'+i);f.dataset={example};f.firstElementChild={textContent:''};return f;
+  const examples=[...source('src/site/pages/affarsmatchning.html').matchAll(/class="sd-field" data-example="([^"]*)"/g)].map(m=>m[1]);
+  assert.equal(examples.length,4);
+  const fields=examples.map((example,i)=>{
+    const f=node('demo-field-'+i);f.dataset={example};f.updates=[];
+    let value='';
+    f.firstElementChild={
+      get textContent(){return value;},
+      set textContent(next){value=next;f.updates.push(next);}
+    };
+    return f;
   });
   const cards=[0,1,2].map(i=>node('company-'+i));
   const selectAll={'[data-sd-start]':[start],'.sd-field':fields,'.sd-result':cards};
@@ -558,10 +568,14 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   }
   demo.context.window.innerHeight=844;
   const delays=[],stages=[];
-  let reducedMotion=false;
+  let reducedMotion=false,now=0,timerOverhead=0;
+  demo.context.performance={now:()=>now};
   demo.context.matchMedia=q=>({matches:reducedMotion&&q==='(prefers-reduced-motion: reduce)'});
   demo.context.setTimeout=(fn,ms)=>{
-    delays.push(ms);stages.push(node('sd-progress-label').textContent);fn();
+    delays.push(ms);
+    stages.push(node('sd-progress-label').textContent);
+    now+=ms+timerOverhead;
+    fn();
   };
   vm.runInContext(source('src/site/scripts/012-block.js'),demo.context);
   assert.equal(report.hidden,true);
@@ -571,9 +585,13 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.equal(report.hidden,true);
   assert.equal(start.disabled,true);
   await search;
-  assert.deepEqual(delays,[800,2000,2000,2000,2000,2000,4500,3000,3000,3000]);
-  assert.deepEqual(stages,['Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen fylls i','Sökprofilen är klar','Matchar erbjudandet mot affärssignaler','Tar fram kundförslag','Tar fram kundförslag','Tar fram kundförslag']);
-  assert.equal(delays.reduce((sum,ms)=>sum+ms,0),24300);
+  assert.equal(delays.reduce((sum,ms)=>sum+ms,0),10000);
+  assert.equal(now,10000);
+  assert.deepEqual([...new Set(stages)],['Sökprofilen fylls i','Sökprofilen är klar','Matchar erbjudandet mot affärssignaler','Tar fram kundförslag']);
+  for(const field of fields){
+    const chars=Array.from(field.dataset.example);
+    assert.deepEqual(field.updates,['',...chars.map((_,i)=>chars.slice(0,i+1).join('')),field.dataset.example]);
+  }
   assert.equal(report.hidden,false);
   assert.equal(link.hidden,false);
   assert.equal(start.disabled,false);
@@ -584,11 +602,15 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.match(status.textContent,/Nordhamn Fastigheter AB/);
   assert.ok(cards.every(c=>!c.hidden));
   // A new search resets the report; a second click during the search is ignored.
+  // Timer overhead must not accumulate for every single typed character.
+  timerOverhead=4;
+  const replayStart=now;
   const replay=start.events.click();
   assert.equal(report.hidden,true);
   assert.equal(start.disabled,true);
   await start.events.click();
   await replay;
+  assert.ok(now-replayStart>=10000&&now-replayStart<=10004);
   assert.equal(report.hidden,false);
   assert.equal(start.disabled,false);
   assert.equal(progress.dataset.state,'complete');
@@ -600,7 +622,6 @@ console.log('PASS: informationslänk i kontaktformulär och samtliga tre dialogm
   assert.equal(report.hidden,false);
   assert.equal(progress.dataset.state,'complete');
   assert.ok(cards.every(c=>!c.hidden));
-  assert.equal(delays.length,10);
-  assert.ok(delays.every(ms=>ms===0));
-  console.log('PASS: Affärsmatch fiktiv kundsökning, 24,3 s lästid, minskad rörelse, kundförslag och omstart.');
+  assert.equal(delays.length,0);
+  console.log('PASS: Affärsmatch fiktiv kundsökning, 10 s totalt, teckenvis inmatning, minskad rörelse, kundförslag och omstart.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
